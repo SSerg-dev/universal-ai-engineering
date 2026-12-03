@@ -15,7 +15,7 @@ const options = () => ({ databaseUrl, indexId: `upload-test-${randomUUID()}` });
 describe("Real document library transactions", () => {
   it("previews without persistence, publishes once under concurrency and survives fresh runtime", async () => {
     const config = options(), library = await createLocalDocumentLibrary(config);
-    const preview = UploadPreviewSchema.parse(library.preview(file()));
+    const preview = UploadPreviewSchema.parse(await library.preview(file(), signal()));
     expect(await library.list(signal())).toEqual([]);
     const confirmation = { ...file(), revision: preview.document.revision };
     await Promise.all([library.confirm(confirmation, signal()), library.confirm(confirmation, signal())]);
@@ -28,7 +28,7 @@ describe("Real document library transactions", () => {
   });
   it("searches confirmed content, disables only new retrieval and keeps exact old citations", async () => {
     const config = options(), library = await createLocalDocumentLibrary(config), resources = createRetrievalResources(config);
-    const preview = UploadPreviewSchema.parse(library.preview(file()));
+    const preview = UploadPreviewSchema.parse(await library.preview(file(), signal()));
     await library.confirm({ ...file(), revision: preview.document.revision }, signal());
     const vector = await resources.embeddings.embed("Nebula recovery", signal());
     const found = RetrievalOutputSchema.parse(await resources.repository.search(resources.manifest, vector as never, 3, 0.15, signal()));
@@ -43,7 +43,8 @@ describe("Real document library transactions", () => {
     expect(LibraryListSchema.parse(await library.list(signal()))[0]?.active).toBe(true);
   });
   it("rolls back original, passages and active pointer on failed publication", async () => {
-    const config = options(), library = await createLocalDocumentLibrary(config), preview = UploadPreviewSchema.parse(library.preview(file()));
+    const config = options(), library = await createLocalDocumentLibrary(config),
+      preview = UploadPreviewSchema.parse(await library.preview(file(), signal()));
     const client = new Client({ connectionString: databaseUrl }); await client.connect();
     // Unique index-filtered trigger cannot affect other test fixtures.
     const name = `reject_upload_${randomUUID().replaceAll("-", "")}`;

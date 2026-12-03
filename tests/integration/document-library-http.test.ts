@@ -5,7 +5,7 @@ import { DocumentLibraryError } from "../../src/domain/document-library-contract
 const apps: ReturnType<typeof buildHttpApp>[] = [];
 afterEach(async () => { for (const app of apps.splice(0)) await app.close(); });
 function setup(enabled = true) {
-  const documents = { preview: vi.fn(() => ({ preview: true })), confirm: vi.fn(async () => ({ confirmed: true })),
+  const documents = { preview: vi.fn(async () => ({ preview: true })), confirm: vi.fn(async () => ({ confirmed: true })),
     list: vi.fn(async () => []), read: vi.fn(async () => null), disable: vi.fn(async () => {}) };
   const app = buildHttpApp({ runAgent: vi.fn(), ...(enabled ? { documents } : {}) }); apps.push(app); return { app, documents };
 }
@@ -23,7 +23,7 @@ describe("Opt-in local document HTTP boundary", () => {
   });
   it("bounds request bodies and sanitizes storage exceptions", async () => {
     const { app, documents } = setup();
-    const large = await app.inject({ method: "POST", url: "/api/v1/documents/preview", payload: { text: "x".repeat(360001) } });
+    const large = await app.inject({ method: "POST", url: "/api/v1/documents/preview", payload: { text: "x".repeat(2_900_001) } });
     expect(large.statusCode).toBe(413); expect(documents.preview).not.toHaveBeenCalled();
     documents.confirm.mockRejectedValue(new Error("private original and database credentials"));
     const failed = await app.inject({ method: "POST", url: "/api/v1/documents/confirm", payload: {} });

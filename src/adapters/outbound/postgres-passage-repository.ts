@@ -9,10 +9,9 @@ import {
   type Citation, type Embedding, type IndexedDocument, type IndexedPassage, type IndexManifest,
 } from "../../domain/retrieval-contracts.js";
 import { Sha256ContentIdentity } from "./sha256-content-identity.js";
-import { DocumentLibraryError, LibraryEntrySchema, LibraryListSchema, LibraryDocumentSchema, LibrarySelectionSchema } from "../../domain/document-library-contracts.js";
+import { DocumentLibraryError, LibraryEntrySchema, LibraryListSchema, LibraryDocumentSchema, LibrarySelectionSchema,
+  SourceLocationSchema, UploadFileSchema, type SourceLocation } from "../../domain/document-library-contracts.js";
 import type { DocumentLibraryStorePort, UploadFile } from "../../application/ports/document-library-port.js";
-import { prepareUpload } from "../../application/document-library.js";
-import { decodeUpload } from "./decode-upload.js";
 
 const DDL = `
 CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;
@@ -39,10 +38,18 @@ CREATE TABLE IF NOT EXISTS uaos_retrieval.passages (
 );
 CREATE TABLE IF NOT EXISTS uaos_retrieval.uploads (
  index_id text NOT NULL, document_id text NOT NULL, revision text NOT NULL,
- file_name text NOT NULL, original_base64 text NOT NULL CHECK(length(original_base64)<=349528),
+ file_name text NOT NULL, original_base64 text NOT NULL CHECK(length(original_base64)<=2796204),
+ source_locations jsonb NOT NULL,
  PRIMARY KEY(index_id,document_id),
  FOREIGN KEY(index_id,document_id,revision) REFERENCES uaos_retrieval.documents(index_id,document_id,revision)
-);`;
+);
+ALTER TABLE uaos_retrieval.uploads ADD COLUMN IF NOT EXISTS source_locations jsonb NOT NULL DEFAULT '[]'::jsonb;
+UPDATE uaos_retrieval.uploads u SET source_locations=jsonb_build_array(jsonb_build_object(
+  'kind','document','label','Document','start',0,'end',length(d.content)))
+FROM uaos_retrieval.documents d WHERE u.index_id=d.index_id AND u.document_id=d.document_id AND u.revision=d.revision
+  AND u.source_locations='[]'::jsonb;
+ALTER TABLE uaos_retrieval.uploads DROP CONSTRAINT IF EXISTS uploads_original_base64_check;
+ALTER TABLE uaos_retrieval.uploads ADD CONSTRAINT uploads_original_base64_check CHECK(length(original_base64)<=2796204);`;
 
 const manifestRowSchema = z.object({ index_id: z.string(), profile_id: z.string(), dimensions: z.number(), chunker: z.string() });
 const selectedPassageColumns = `p.index_id AS "indexId", p.document_id AS "documentId", p.revision,
@@ -110,15 +117,17 @@ export class PostgresPassageRepository implements PassageRepositoryPort, Documen
     return this.#replaceDocument(rawManifest, rawDocument, rawPassages, signal);
   }
 
-  async publishUpload(manifest: IndexManifest, document: IndexedDocument, passages: readonly IndexedPassage[], original: UploadFile, signal: AbortSignal): Promise<void> {
+  async publishUpload(manifest: IndexManifest, document: IndexedDocument, passages: readonly IndexedPassage[], original: UploadFile,
+    sourceLocations: readonly SourceLocation[], signal: AbortSignal): Promise<void> {
     LibrarySelectionSchema.parse({ documentId: document.documentId });
-    const decoded = decodeUpload(original), checked = prepareUpload(decoded.file, decoded.text, decoded.bytes, manifest, this.#identity);
-    if (JSON.stringify(checked.document) !== JSON.stringify(IndexedDocumentSchema.parse(document))) throw new DocumentLibraryError("UPLOAD_CONFIRMATION_MISMATCH");
-    return this.#replaceDocument(manifest, document, passages, signal, original);
+    UploadFileSchema.parse(original);
+    const locations = z.array(SourceLocationSchema).min(1).max(1000).parse(sourceLocations);
+    if (locations.some(({ end }) => end > document.content.length)) throw new DocumentLibraryError("UPLOAD_CONFIRMATION_MISMATCH");
+    return this.#replaceDocument(manifest, document, passages, signal, original, locations);
   }
 
   async #replaceDocument(rawManifest: IndexManifest, rawDocument: IndexedDocument,
-    rawPassages: readonly IndexedPassage[], signal: AbortSignal, original?: UploadFile): Promise<void> {
+    rawPassages: readonly IndexedPassage[], signal: AbortSignal, original?: UploadFile, sourceLocations?: readonly SourceLocation[]): Promise<void> {
     signal.throwIfAborted();
     const manifest = IndexManifestSchema.parse(rawManifest);
     const document = IndexedDocumentSchema.parse(rawDocument);
@@ -154,8 +163,9 @@ export class PostgresPassageRepository implements PassageRepositoryPort, Documen
         if (retained.rows[0]?.title !== document.title || retained.rows[0]?.content !== document.content) throw new RetrievalBoundaryError("DOCUMENT_INVALID");
       }
       signal.throwIfAborted();
-      if (original) await client.query(`INSERT INTO uaos_retrieval.uploads VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
-        [manifest.indexId, document.documentId, document.revision, original.fileName, original.base64]);
+      if (original && sourceLocations) await client.query(`INSERT INTO uaos_retrieval.uploads
+        (index_id,document_id,revision,file_name,original_base64,source_locations) VALUES($1,$2,$3,$4,$5,$6::jsonb) ON CONFLICT DO NOTHING`,
+        [manifest.indexId, document.documentId, document.revision, original.fileName, original.base64, JSON.stringify(sourceLocations)]);
       await client.query(`INSERT INTO uaos_retrieval.active_documents VALUES($1,$2,$3)
         ON CONFLICT(index_id,document_id) DO UPDATE SET revision=EXCLUDED.revision`,
         [manifest.indexId, document.documentId, document.revision]);
@@ -178,13 +188,14 @@ export class PostgresPassageRepository implements PassageRepositoryPort, Documen
     LibrarySelectionSchema.parse({ documentId });
     return this.#withClient(signal, async (client) => {
       const rows = await client.query(`SELECT u.document_id AS "documentId",u.revision,d.title,u.file_name AS "fileName",
-        (a.document_id IS NOT NULL) AS active,d.content,u.original_base64 AS base64 FROM uaos_retrieval.uploads u
+        (a.document_id IS NOT NULL) AS active,d.content,u.original_base64 AS base64,u.source_locations AS "sourceLocations" FROM uaos_retrieval.uploads u
         JOIN uaos_retrieval.documents d USING(index_id,document_id,revision)
         LEFT JOIN uaos_retrieval.active_documents a USING(index_id,document_id,revision)
         WHERE u.index_id=$1 AND u.document_id=$2`, [indexId, documentId]);
       if (!rows.rows[0]) return null;
-      const { content, base64, ...entry } = rows.rows[0];
-      return LibraryDocumentSchema.parse({ entry: LibraryEntrySchema.parse(entry), content, original: { fileName: entry.fileName, base64 } });
+      const { content, base64, sourceLocations, ...entry } = rows.rows[0];
+      return LibraryDocumentSchema.parse({ entry: LibraryEntrySchema.parse(entry), content,
+        original: { fileName: entry.fileName, base64 }, sourceLocations });
     });
   }
 

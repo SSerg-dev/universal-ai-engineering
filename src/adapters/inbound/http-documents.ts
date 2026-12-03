@@ -4,7 +4,7 @@ import { DocumentLibraryError, LibraryDocumentSchema } from "../../domain/docume
 
 export function registerDocumentRoutes(app: FastifyInstance, library: DocumentLibraryPort) {
   const route = (path: string, action: (request: FastifyRequest, signal: AbortSignal) => Promise<unknown> | unknown) => {
-    app.post(path, { bodyLimit: 360000 }, async (request, reply) => {
+    app.post(path, { bodyLimit: 2_900_000 }, async (request, reply) => {
       reply.header("cache-control", "no-store");
       if (request.headers.origin !== undefined && request.headers.origin !== `${request.protocol}://${request.headers.host}`) {
         return reply.code(403).send({ error: { code: "LIBRARY_ORIGIN_DENIED" } });
@@ -20,7 +20,7 @@ export function registerDocumentRoutes(app: FastifyInstance, library: DocumentLi
       } finally { clearTimeout(timer); reply.raw.removeListener("close", close); }
     });
   };
-  route("/api/v1/documents/preview", (request) => library.preview(request.body));
+  route("/api/v1/documents/preview", (request, signal) => library.preview(request.body, signal));
   route("/api/v1/documents/confirm", (request, signal) => library.confirm(request.body, signal));
   route("/api/v1/documents/list", (_request, signal) => library.list(signal));
   route("/api/v1/documents/read", (request, signal) => library.read(request.body, signal));
@@ -30,8 +30,11 @@ export function registerDocumentRoutes(app: FastifyInstance, library: DocumentLi
     if (request.headers.origin !== undefined && request.headers.origin !== `${request.protocol}://${request.headers.host}`) return reply.code(403).send();
     try {
       const result = LibraryDocumentSchema.parse(await library.read(request.body, AbortSignal.timeout(5000)));
-      return reply.header("content-disposition", `attachment; filename="${result.entry.documentId}.txt"`)
-        .header("x-content-type-options", "nosniff").type("text/plain; charset=utf-8").send(Buffer.from(result.original.base64, "base64"));
+      const extension = result.entry.fileName.match(/\.(md|txt|pdf|docx)$/iu)?.[1]?.toLowerCase() ?? "txt";
+      const mediaType = extension === "pdf" ? "application/pdf" : extension === "docx"
+        ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "text/plain; charset=utf-8";
+      return reply.header("content-disposition", `attachment; filename="${result.entry.documentId}.${extension}"`)
+        .header("x-content-type-options", "nosniff").type(mediaType).send(Buffer.from(result.original.base64, "base64"));
     } catch { return reply.code(404).send({ error: { code: "LIBRARY_NOT_FOUND" } }); }
   });
 }
