@@ -12,8 +12,8 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 ### Engine Boundaries
 
 - [ ] **ENG-01**: Developer can compile and test the stable engine without importing any domain definition, provider SDK, Fastify, Angular, PostgreSQL client or MCP transport.
-- [ ] **ENG-02**: Developer can execute one typed engine entry point without selecting a historical course iteration.
-- [ ] **ENG-03**: Existing tool, retrieval, state, evaluation, streaming and guard behavior remains available through explicit optional capability bindings.
+- [ ] **ENG-02**: Developer can validate and prepare a domain through one typed engine entry point without selecting a historical course iteration or causing runtime effects.
+- [ ] **ENG-03**: Existing tool, retrieval, state, evaluation, streaming and guard behavior is represented by explicit optional capability descriptors without promoting historical review states.
 
 ### Capability Catalog
 
