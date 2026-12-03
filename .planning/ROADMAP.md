@@ -1,235 +1,112 @@
-# Roadmap: Universal Agentic OS Course
+# Roadmap: Universal Agentic OS Engine — v2.0
 
 ## Overview
 
-One internal-documentation assistant evolves through ten runnable vertical slices. Each phase introduces one capability, preserves earlier behavior, produces tests and evidence, and remains unapproved until explicit human review.
+Milestone v2.0 consolidates the existing ten-iteration implementation into a domain-neutral engine. The historical course remains reviewable under `.planning/milestones/v1.0-phases/`, but it no longer controls active runtime composition. Work proceeds from contracts, through conformance examples, to a guarded Task Analyzer and final migration evidence.
 
 ## Phases
 
-- [x] **Phase 1: Typed Agent Loop** - Establish contracts and deliver one agent, one tool, shared CLI/API, journal, and deterministic tests.
-- [ ] **Phase 2: Typed Tool System** - Generalize the tool boundary with validation and resilience.
-- [ ] **Phase 3: MCP Boundary** - Connect one approved MCP capability safely.
-- [ ] **Phase 4: Grounded Retrieval** - Add PostgreSQL/pgvector ingestion, retrieval, and citations.
-- [ ] **Phase 5: Durable State and Memory** - Resume conversations and control memory writes.
-- [ ] **Phase 6: Evaluation System** - Measure quality and detect regressions.
-- [ ] **Phase 7: End-to-End Observability** - Correlate logs, traces, metrics, and quality evidence.
-- [ ] **Phase 8: Streaming Angular UI** - Stream typed events into an Angular/Tailwind inspector.
-- [ ] **Phase 9: Guardrails and Approval** - Enforce permissions, budgets, validation, and human approval.
-- [ ] **Phase 10: Router and Course Completion** - Unify policies and package the ten-version course.
+- [ ] **Phase 11: Engine, Capability and Domain Contracts** — Define the stable engine boundary, capability catalog, strict domain definitions and deterministic compatibility analysis.
+- [ ] **Phase 12: Domain Composition and Conformance** — Compose approved domains through one runtime and prove reuse with documentation and QA examples.
+- [ ] **Phase 13: Task Analyzer and Universal Workbench** — Convert a task description into a non-executable draft blueprint and expose the same governed state through CLI, HTTP and Angular.
+- [ ] **Phase 14: Consolidation, Removal and Evidence** — Retire proven legacy runtime paths, preserve history and close the milestone with reproducible review evidence.
 
 ## Phase Details
 
-### Phase 1: Typed Agent Loop
+### Phase 11: Engine, Capability and Domain Contracts
 
-**Goal:** Deliver the smallest complete, reviewable Agentic OS slice.
+**Goal:** Establish the smallest stable vocabulary and dependency boundary for a universal engine before changing runtime behavior.
 **Mode:** standard
-**Depends on:** Nothing
-**Requirements:** [FOUND-01, ARCH-01, EDU-02, EDU-03, CORE-01, CORE-02, CORE-03, CORE-04, NFR-01, NFR-02, NFR-03]
+**Depends on:** v1.0 foundation
+**Requirements:** [ENG-01, ENG-02, ENG-03, CAP-01, CAP-02, CAP-03, DOM-01, DOM-02, DOM-03]
+
 **Success Criteria:**
-1. Maintainer can verify the reset inventory and recovery point from RESET-0001 evidence.
-2. Reviewer can inspect stable contracts and dependency boundaries before code review.
-3. Learner can submit the same question through CLI or HTTP and receive an answer from one loop and one tool.
-4. Learner can inspect correlated JSONL events and run deterministic success and failure tests offline.
-5. Evidence distinguishes implemented, reviewed, and approved states.
+1. The stable domain/application core compiles without domain examples, provider SDKs, Fastify, Angular, PostgreSQL clients or MCP transports.
+2. Strict versioned schemas define capability metadata, DomainDefinition, immutable revision identity and validation failures.
+3. A deterministic compatibility analyzer reports admitted, missing, conflicting and unnecessary capabilities and fails closed on unsupported needs.
+4. Existing capabilities are inventoried against the new contracts without silently expanding permissions or claiming approval.
 
-**Plans:** 9/9 implementation plans executed; user approved Phase 1 on 2026-11-09
+**Plans:** 2 planned
 
-Plans:
-**Wave 1**
-- [x] 01-01-PLAN.md — Revalidate reset evidence, decide ADR-0003, and write fail-first reset, architecture, loop, teaching, schema, and event specifications.
+- [ ] 11-01 — Record the dependency inventory, target boundaries, contracts, risks and migration rules.
+- [ ] 11-02 — Implement and verify domain/capability schemas, catalog and compatibility core with deterministic tests.
 
-**Wave 2** *(blocked on Wave 1 completion)*
-- [x] 01-02-PLAN.md — Define strict schemas and five narrow ports, then complete the blocking package-legitimacy and Architecture Review Gate.
+### Phase 12: Domain Composition and Conformance
 
-**Wave 3** *(blocked on Wave 2 completion)*
-- [x] 01-03-PLAN.md — Activate only the human-approved Node.js 24 workspace and prove the provider-neutral core happy tracer.
+**Goal:** Replace iteration-selected product composition with approved domain/capability composition while preserving proven behavior.
+**Mode:** standard
+**Depends on:** Phase 11
+**Requirements:** [COMP-01, COMP-02, COMP-03, COMP-04]
 
-**Wave 4** *(blocked on Wave 3 completion)*
-- [x] 01-04-PLAN.md — Add controlled Markdown search, deterministic teaching model, and deterministic test adapters.
-
-**Wave 5** *(blocked on Wave 4 completion)*
-- [x] 01-05-PLAN.md — Exhaust strict schema and lexical search boundaries without changing the teaching path.
-
-**Wave 6** *(blocked on Wave 5 completion)*
-- [x] 01-06-PLAN.md — Close typed failures, deadlines, cancellation, limits, core compilation, and adapter substitution with fail-fast verification.
-
-**Wave 7** *(blocked on Wave 6 completion)*
-- [x] 01-07-PLAN.md — Add safe per-run JSONL persistence, runtime composition, `uaos ask`, and SIGINT cancellation.
-
-**Wave 8** *(blocked on Wave 7 completion)*
-- [x] 01-08-PLAN.md — Add bounded Fastify parity, disconnect behavior, and concurrent persisted-run isolation.
-
-**Wave 9** *(blocked on Wave 8 completion)*
-- [x] 01-09-PLAN.md — Close teaching documentation, validation, traceability, changelog, and review evidence.
-
-### Phase 2: Typed Tool System
-
-**Goal:** Make tools extensible and failure-aware without complicating the loop.
-**Mode:** mvp
-**Depends on:** Phase 1
-**Requirements:** [TOOL-01, TOOL-02]
 **Success Criteria:**
-1. Developer can add a second Zod-validated tool without editing the loop algorithm.
-2. Validation, timeout, cancellation, permission, and execution failures are distinct typed outcomes.
-3. Existing CLI/API behavior remains compatible.
+1. CLI and HTTP select the same approved domain revision and invoke one shared application use case.
+2. Composition activates only capabilities and adapters declared by that revision.
+3. Internal documentation runs as an optional conformance example rather than an engine default.
+4. A QA-oriented example runs through the same stable engine without changes to engine modules.
 
-**Plans:** 2 plans
+**Plans:** 2 planned
 
-Plans:
-- [x] 02-01: Define tool registry, invocation protocol, schemas, permissions, and error taxonomy.
-- [x] 02-02: Add a second tool, resilience policies, tests, teaching notes, and evidence.
+- [ ] 12-01 — Implement approved-domain composition and migrate the internal-documentation behavior into an optional example.
+- [ ] 12-02 — Add a QA example and prove cross-domain engine conformance, isolation and interface parity.
 
-### Phase 3: MCP Boundary
+### Phase 13: Task Analyzer and Universal Workbench
 
-**Goal:** Demonstrate MCP interoperability without weakening trust boundaries.
-**Mode:** mvp
-**Depends on:** Phase 2
-**Requirements:** [MCP-01]
-**Success Criteria:**
-1. Developer can invoke one allow-listed MCP capability through the existing registry.
-2. Invalid MCP metadata, arguments, results, and failures are rejected or normalized at the adapter.
-3. User consent, cancellation, and audit continuity are testable.
-
-**Plans:** 2 plans
-
-Plans:
-- [x] 03-01: Pin the MCP specification/SDK and define adapter, negotiation, consent, and audit contracts.
-- [x] 03-02: Implement one capability with conformance, adversarial, and failure tests.
-
-### Phase 4: Grounded Retrieval
-
-**Goal:** Answer questions from controlled internal documents with resolvable evidence.
-**Mode:** mvp
-**Depends on:** Phase 3
-**Requirements:** [RAG-01, RAG-02]
-**Success Criteria:**
-1. Maintainer can ingest a controlled document set through replaceable PostgreSQL/pgvector adapters.
-2. User receives answers with citations resolving to exact indexed passages.
-3. Tests detect unsupported answers, missing citations, and retrieval failures.
-
-**Plans:** 2 plans
-
-Plans:
-- [x] 04-01: Define ingestion, chunk, embedding, retrieval, citation, and repository contracts.
-- [x] 04-02: Implement grounded answering with fixtures, quality checks, and evidence.
-
-### Phase 5: Durable State and Memory
-
-**Goal:** Preserve useful state without hidden behavioral mutation.
-**Mode:** mvp
-**Depends on:** Phase 4
-**Requirements:** [MEM-01]
-**Success Criteria:**
-1. User can stop and resume a conversation with its run history intact.
-2. Learner can distinguish run state, conversation state, and learned memory.
-3. Memory writes are explicit, scoped, retained, journaled, and tested.
-
-**Plans:** 2 plans
-
-Plans:
-- [x] 05-01: Define state, checkpoint, memory, retention, and concurrency contracts.
-- [x] 05-02: Implement durable resume and controlled memory writes with evidence.
-
-### Phase 6: Evaluation System
-
-**Goal:** Make quality measurable across versions.
-**Mode:** mvp
-**Depends on:** Phase 5
-**Requirements:** [EVAL-01]
-**Success Criteria:**
-1. Maintainer can run a versioned evaluation dataset locally.
-2. Reports distinguish grounding, retrieval, tool, schema, and outcome quality.
-3. A known regression deterministically fails a gate and links to run evidence.
-
-**Plans:** 2 plans
-
-Plans:
-- [x] 06-01: Define cases, scorers, thresholds, results, and traceability.
-- [x] 06-02: Implement regression commands, reports, fixtures, and evidence.
-
-### Phase 7: End-to-End Observability
-
-**Goal:** Make every run diagnosable without exposing protected content by default.
-**Mode:** mvp
-**Depends on:** Phase 6
-**Requirements:** [OBS-01]
-**Success Criteria:**
-1. Maintainer can follow one correlation ID through model, tools, retrieval, state, and result.
-2. Metrics expose latency, usage, failures, retries, and quality while redacting content.
-3. Learner can diagnose an injected failure using captured telemetry and a runbook.
-
-**Plans:** 2 plans
-
-Plans:
-- [x] 07-01: Define telemetry semantics, correlation, redaction, metrics, and ports.
-- [x] 07-02: Instrument the engine and verify failure diagnosis with evidence.
-
-### Phase 8: Streaming Angular UI
-
-**Goal:** Visualize live execution through the established event protocol.
-**Mode:** mvp
+**Goal:** Help an operator translate a new task into a reviewable blueprint without granting the draft execution authority.
+**Mode:** standard
 **UI hint:** yes
-**Depends on:** Phase 7
-**Requirements:** [STREAM-01, UI-01]
+**AI hint:** yes
+**Depends on:** Phase 12
+**Requirements:** [BLUE-01, BLUE-02, BLUE-03, BLUE-04, UX-01, UX-02, UX-03]
+
 **Success Criteria:**
-1. User receives ordered typed progress and terminal events over the API.
-2. User can ask a question and inspect live steps, citations, and answer in Angular/Tailwind.
-3. Reconnect, cancellation, malformed, duplicate, and terminal events are verified.
+1. Natural-language task input produces a strict draft blueprint containing goals, inputs, capabilities, adapters, policies, evaluations and open decisions.
+2. The result exposes confidence, assumptions and unsupported gaps and is reproducible with an offline deterministic provider.
+3. Drafts cannot execute, install, grant or activate anything before validation and explicit human approval bind an immutable revision.
+4. CLI, HTTP and Angular show the same domain identity, compatibility result, approval state, progress and evidence using domain-neutral terminology.
 
-**Plans:** 2 plans
+**Plans:** 2 planned
 
-Plans:
-- [x] 08-01: Implement the transport-neutral event protocol and streaming API adapter.
-- [x] 08-02: Build the Angular/Tailwind inspector with accessibility and contract tests.
+- [ ] 13-01 — Define and implement provider-neutral Task Analyzer contracts, deterministic fixtures and approval boundary tests.
+- [ ] 13-02 — Adapt CLI, HTTP and Angular into a universal workbench with domain-supplied terminology and parity evidence.
 
-### Phase 9: Guardrails and Approval
+### Phase 14: Consolidation, Removal and Evidence
 
-**Goal:** Make consequential execution constrained, explainable, and interruptible.
-**Mode:** mvp
-**Depends on:** Phase 8
-**Requirements:** [GUARD-01]
+**Goal:** Finish the product pivot without erasing history or treating implemented work as automatically approved or stable.
+**Mode:** standard
+**Depends on:** Phase 13
+**Requirements:** [GOV-01, GOV-02, GOV-03, GOV-04]
+
 **Success Criteria:**
-1. Maintainer can configure tool permissions, budgets, validation, and approval policies outside core.
-2. A consequential action pauses for explicit approval and resumes or terminates without losing audit history.
-3. Denials, exhausted budgets, policy failures, and bypass attempts are typed and tested.
+1. Course plans, ADRs, reviews, threat models and approval states remain discoverable outside active runtime control.
+2. Each migrated capability has compatibility coverage proving preserved behavior and no unreviewed permission expansion.
+3. Course-only and document-product-only runtime paths are removed only with replacement and dependency evidence.
+4. Root, database and UI verification produces a reviewable milestone record that separates implementation, architecture review, human approval and stability.
 
-**Plans:** 2 plans
+**Plans:** 2 planned
 
-Plans:
-- [x] 09-01: Define permission, budget, policy, approval, denial, and threat contracts.
-- [x] 09-02: Implement enforcement and approval flows with adversarial evidence.
+- [ ] 14-01 — Produce dependency/removal evidence, migrate remaining capabilities and remove only proven dead runtime paths.
+- [ ] 14-02 — Run full validation, repair traceability and links, and assemble architecture/review/approval evidence for human review.
 
-### Phase 10: Router and Course Completion
+## Requirement Coverage
 
-**Goal:** Complete one coherent engine and a navigable ten-version course.
-**Mode:** mvp
-**Depends on:** Phase 9
-**Requirements:** [ROUTER-01, EDU-01]
-**Success Criteria:**
-1. Developer can select model, tools, retrieval, and execution policy through typed routing.
-2. Learner can run and compare all ten versions of the same scenario.
-3. Course navigation explains what changed, why, and which contracts remained stable.
-4. Final evidence reports tests, links, requirement coverage, approval states, and known debt.
-
-**Plans:** 2 plans
-
-Plans:
-- [ ] 10-01: Implement typed routing, fallbacks, compatibility tests, and composition.
-- [ ] 10-02: Package the ten versions, comparison guide, final validation, and review evidence.
+| Phase | Requirement IDs | Count |
+|-------|-----------------|------:|
+| 11 | ENG-01, ENG-02, ENG-03, CAP-01, CAP-02, CAP-03, DOM-01, DOM-02, DOM-03 | 9 |
+| 12 | COMP-01, COMP-02, COMP-03, COMP-04 | 4 |
+| 13 | BLUE-01, BLUE-02, BLUE-03, BLUE-04, UX-01, UX-02, UX-03 | 7 |
+| 14 | GOV-01, GOV-02, GOV-03, GOV-04 | 4 |
+| **Total** | **All v2.0 requirements** | **24** |
 
 ## Progress
 
-Phases execute sequentially: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10.
+Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase status is recorded in `.planning/MILESTONES.md` and `.planning/milestones/v1.0-phases/`.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Typed Agent Loop | 9/9 | Approved | 2026-11-09 |
-| 2. Typed Tool System | 2/2 | Implemented; review pending | - |
-| 3. MCP Boundary | 2/2 | Implemented; review pending | - |
-| 4. Grounded Retrieval | 2/2 | Implemented; review pending | - |
-| 5. Durable State and Memory | 2/2 | Implemented; review pending | - |
-| 6. Evaluation System | 2/2 | Implemented; review pending | - |
-| 7. End-to-End Observability | 2/2 | Implemented; review pending | - |
-| 8. Streaming Angular UI | 2/2 | Implemented; review pending | - |
-| 9. Guardrails and Approval | 2/2 | Implemented; review pending | - |
-| 10. Router and Course Completion | 0/2 | Not started | - |
+| 11. Engine, Capability and Domain Contracts | 0/2 | Not started | — |
+| 12. Domain Composition and Conformance | 0/2 | Not started | — |
+| 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
+| 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |
+
+---
+*Roadmap created: 2026-12-03 for milestone v2.0 Universal Engine Consolidation*

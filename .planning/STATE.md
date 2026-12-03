@@ -6,9 +6,9 @@ status: planning
 last_updated: "2026-12-03T09:32:04.538Z"
 last_activity: 2026-12-03
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
-  total_plans: 0
+  total_plans: 8
   completed_plans: 0
   percent: 0
 ---
@@ -17,21 +17,22 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-15)
+See: .planning/PROJECT.md (updated 2026-12-03)
 
-**Core value:** A learner can understand, build, test, and review a reusable Agentic OS one working iteration at a time.
-**Current focus:** PDF/DOCX extraction through the reviewed document-library flow; Phase UAOS-10 integration remains pending
+**Core value:** A new task can become a validated, human-approved Agentic OS configuration without rewriting the engine.
+**Current focus:** Phase 11 engine, capability and domain contracts
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-12-03 — Milestone v2.0 started
+Phase: 11 of 14 — Engine, Capability and Domain Contracts
+Plan: Not started
+Status: Roadmap defined; phase planning next
+Last activity: 2026-12-03 — v2.0 requirements and roadmap defined
 
 ## Performance Metrics
 
-- Total plans completed: 25
+- Current milestone plans completed: 0 of 8
+- Historical v1.0 plans completed: 25
 - Average duration: -
 - Total execution time: Not tracked; no cumulative duration claim
 
@@ -50,6 +51,11 @@ Last activity: 2026-12-03 — Milestone v2.0 started
 ## Accumulated Context
 
 ### Decisions
+
+- [Milestone v2.0]: The product is the Universal Agentic OS Engine; the documentation assistant is an optional conformance example and the ten-iteration course is retained as historical evidence.
+- [Milestone v2.0]: Runtime architecture separates stable engine contracts, optional capabilities and strict versioned domain definitions.
+- [Milestone v2.0]: Task analysis produces a non-executable draft with explicit assumptions and gaps; schema validation and human approval are required before activation.
+- [Milestone v2.0]: Consolidation is incremental. Legacy runtime code is removed only after replacement paths, dependency evidence and compatibility tests exist.
 
 - Greenfield reset authorized and recorded in ADR-0002.
 - TypeScript/Node.js with a provider-neutral core.
@@ -86,12 +92,13 @@ Last activity: 2026-12-03 — Milestone v2.0 started
 
 ### Pending Todos
 
-Review Phase 2–9 evidence. Phase 10 contracts and routing core are implemented; concrete runtime composition, CLI/HTTP integration, ten-version compatibility and course packaging remain pending. New Phase 10 implementation was paused for the user-requested cross-phase audit/browser preview on 2026-11-17. Preserve metadata-only journal/telemetry, existing public error vocabularies and earlier iteration selection. The proposed seven-day local retention preference remains open; Phase 5 requires explicit retention and activates no automatic default.
+Plan and execute Phase 11. Preserve existing public behavior as capability evidence, inventory its dependencies, and define contracts before moving composition. Review of historical Phases 2–9 remains pending and is not converted into approval by the v2.0 pivot.
 
 ### Blockers/Concerns
 
-- Phase 1 approval is recorded in ITERATION-01-approval.json. Stability and the historical reset governance records are tracked separately.
-- Run validation with Node.js 24 first on PATH. Current verification uses bundled Node.js 24.22.1.
+- Phase 1 approval is recorded in the archived v1.0 evidence. Stability and historical reset governance remain separate.
+- Historical Phases 2–9 are implemented but not human-approved; migration must preserve that distinction.
+- Active runtime validation uses Node.js 26.x, verified on 26.11.1. Node.js 24 references are historical evidence only.
 
 ## Deferred Items
 
@@ -101,9 +108,9 @@ Review Phase 2–9 evidence. Phase 10 contracts and routing core are implemented
 
 ## Session Continuity
 
-Last session: 2026-11-24
-Stopped at: Session resumed, proceeding to the PDF/DOCX document-library quick task
-Resume file: none; the completed Markdown/TXT handoff was consumed
+Last session: 2026-12-03
+Stopped at: Milestone v2.0 roadmap created; Phase 11 planning is next
+Resume file: none
 
 ## Quick Tasks Completed
 
