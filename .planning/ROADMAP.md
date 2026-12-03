@@ -27,8 +27,10 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 4. Existing capabilities are inventoried against the new contracts without silently expanding permissions or claiming approval.
 
 **Plans:** 2 planned
-
+**Wave 1**
 - [ ] 11-01 — Record the dependency inventory, target boundaries, contracts, risks and migration rules.
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 11-02 — Implement and verify domain/capability schemas, catalog and compatibility core with deterministic tests.
 
 ### Phase 12: Domain Composition and Conformance
