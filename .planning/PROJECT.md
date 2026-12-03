@@ -1,14 +1,22 @@
-# Universal Agentic OS Course
+# Universal Agentic OS Engine
 
 ## What This Is
 
-A personal educational course and reference implementation that builds one internal-documentation assistant through ten runnable TypeScript iterations. Each iteration adds one major Agentic OS capability while keeping the core small, typed, testable, and understandable.
-
-The stable walkthrough is: question → document search → tools → answer → state → quality evaluation.
+A configurable Agentic OS Engine that turns a reviewed task definition into a typed composition of capabilities, adapters, policies and evaluations. The existing internal-documentation assistant is retained only as an optional conformance example; the former ten-iteration course is historical engineering context.
 
 ## Core Value
 
-A learner can understand, build, test, and review a reusable Agentic OS one working iteration at a time.
+A new task can become a validated, human-approved Agentic OS configuration without rewriting the engine.
+
+## Current Milestone: v2.0 Universal Engine Consolidation
+
+**Goal:** Separate engine, capabilities and domain definitions, then prove that a reviewed task can become a safe runnable configuration without rewriting the engine.
+
+**Target features:**
+- Stable engine/capability boundaries and strict DomainDefinition contracts.
+- Task Analyzer compatibility report and human-approved blueprint activation.
+- Internal-docs as an optional conformance example plus one second small domain.
+- Universal CLI/API/workbench terminology without course-specific runtime assumptions.
 
 ## Requirements
 
@@ -18,24 +26,28 @@ Phase 1 was explicitly approved on 2026-11-09 after the typed loop, CLI/HTTP ada
 
 ### Active
 
-- [ ] Deliver ten runnable and comparable versions of one documentation assistant.
-- [x] Begin with one agent, one tool, a typed agent loop, shared CLI/API use case, JSONL journal, and deterministic tests. Phase 1 approved on 2026-11-09.
-- [ ] Add tools, MCP, RAG, memory, evaluations, observability, streaming UI, guardrails, and routing progressively.
-- [ ] Preserve a provider-neutral domain and application core behind explicit ports.
-- [ ] Produce explanation, tests, traceability, and review evidence for every iteration.
+- [ ] Separate the stable engine from optional capabilities and task-specific domain definitions.
+- [ ] Define a strict DomainDefinition and compatibility report that expose supported and missing capabilities.
+- [ ] Turn natural-language task analysis into a draft blueprint that requires explicit human approval before activation.
+- [ ] Preserve provider-neutral core contracts and existing capability behavior through compatibility tests.
+- [ ] Prove reuse with internal-docs as an optional conformance example and one second small domain.
+- [ ] Retain architecture decisions, threat models, tests and review evidence without course-specific product requirements.
 
 ### Out of Scope
 
-- React and Next.js — Angular with Tailwind is the selected UI path.
-- UI, RAG, durable memory, MCP, and multi-agent behavior in Iteration 1 — the first slice must remain understandable end to end.
-- Multi-tenant product administration and production SLOs — this milestone is a personal learning system and reference implementation.
-- Architecture driven by one model provider, database, transport, or UI framework — those concerns remain adapters.
-- Automatic acceptance of implemented work — human review remains distinct from implementation.
+- React and Next.js — Angular with Tailwind remains the selected optional workbench adapter.
+- A documentation-assistant product — internal-docs is a conformance example, not the product center.
+- A ten-application course UI — iteration artifacts remain history and evidence.
+- Automatic installation or activation of generated adapters/configuration — blueprint activation requires validation and approval.
+- Claims that every arbitrary task is supported — unsupported needs are explicit compatibility gaps.
+- Multi-tenant administration and production SLOs — deferred beyond engine consolidation.
+- Architecture driven by one provider, database, transport, domain or UI framework — those concerns remain adapters or domain packs.
 
 ## Context
 
-- Primary user and learner: Sergei.
-- Scenario: an assistant answers questions from internal documentation and progressively gains retrieval, state, quality, and governance capabilities.
+- Primary operator and reviewer: Sergei.
+- Product pivot selected on 2026-12-03 in ADR-0018: Universal Engine is the product; internal-docs and the ten-iteration course are demoted from product scope.
+- The internal-docs scenario remains valuable as integration evidence for retrieval, state, quality and governance capabilities.
 - The previous documentation-heavy Draft foundation was retired by ADR-0002 and remains recoverable from Git commit `e4a25e9`.
 - Phase 1 now has a Node.js 24 package, a typed one-tool loop, deterministic local adapters, shared CLI/HTTP entry points, JSONL persistence, and offline verification. Phase 1 received explicit user approval on 2026-11-09. Phase 2 implements the typed registry, read_doc, bounded invocation, and explicit iteration 2 selection. Phase 2 review and approval are pending.
 - Phase 3 implements a consented stdio MCP read_doc boundary with pinned modern negotiation, strict result validation, CLI/HTTP selection, and safe correlated journal evidence. Phase 3 review and approval are pending.
@@ -47,6 +59,7 @@ Phase 1 was explicitly approved on 2026-11-09 after the typed loop, CLI/HTTP ada
 - Phase 9 implements sealed policy checkpoints and durable human-approved fixed-root exports with transactional audit, version fencing and explicit uncertain-outcome reconciliation (ADR-0013). GUARD-01 is implemented; architectural review, approval and stability remain pending. Phase 10 has typed routing contracts and a tested routing core (ADR-0014); concrete runtime/CLI/HTTP wiring and course completion remain pending.
 - Open GSD Core 1.15.0 provides the operational planning workflow and is installed locally under ignored `.codex/`.
 - On 2026-11-19 the user authorized a two-release document upload extension. First release implements opt-in local Markdown/TXT preview/confirmation/search/source inspection (ADR-0015); PDF/DOCX remains next. User then requested finish this wave and pause. Temporary preview storage is disposable; persistent local PostgreSQL supports cross-session documents. Review and approval remain pending.
+- On 2026-12-03 the verified PDF/DOCX extraction checkpoint was preserved before the v2.0 pivot; further document-product work is deferred until capability/domain placement is decided.
 
 ## Constraints
 
@@ -55,8 +68,8 @@ Phase 1 was explicitly approved on 2026-11-09 after the typed loop, CLI/HTTP ada
 - **Architecture**: Functional domain/application core with explicit ports — frameworks and providers remain replaceable adapters.
 - **Interfaces**: Node CLI and Fastify HTTP API call the same application use case — no duplicated orchestration.
 - **Testing**: Vitest with deterministic fake model and fake tools — core tests require no network or paid provider.
-- **Persistence**: JSONL first; PostgreSQL/pgvector only when RAG and durable state justify it.
-- **UI**: Angular and Tailwind begin with streaming in Iteration 8 — no early frontend burden.
+- **Persistence**: JSONL evidence by default; PostgreSQL/pgvector only for admitted capabilities requiring retrieval or durable state.
+- **UI**: Angular/Tailwind is an optional workbench adapter and cannot define engine contracts.
 - **Process**: One logical task at a time with planning, implementation, review, and approval kept distinct.
 
 ## Key Decisions
@@ -71,6 +84,8 @@ Phase 1 was explicitly approved on 2026-11-09 after the typed loop, CLI/HTTP ada
 | Exclude React and Next.js | A second frontend stack adds complexity without serving the learning goal | — Pending |
 | Use GSD as an operational workflow | Planning discipline is useful, but architecture and approval remain human responsibilities | — Pending |
 | Move the active runtime baseline from Node.js 24 to Node.js 26.x | The local toolchain is Node.js 26.11.1 and the full workspace is migrated through a new ADR without rewriting historical evidence | — Pending |
+| Make Universal Agentic OS Engine the product; demote internal-docs and the course | Keep verified capabilities while removing domain/course coupling from the active product | — Pending |
+| Require validated, human-approved domain blueprints | Natural-language task analysis may be incomplete or unsafe; unsupported gaps and permissions must remain explicit | — Pending |
 
 ## Evolution
 
@@ -89,6 +104,6 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update context with evidence and lessons.
 
 ---
-*Last updated: 2026-11-16 after Phase 9 implementation and evidence closure*
+*Last updated: 2026-12-03 for milestone v2.0 Universal Engine Consolidation*
 
 Phase 9 implements a sealed host policy, required metadata audit, same guarded factory across execution paths, durable explicit approval/CAS/lease state and fixed-root Markdown publication with honest uncertain outcomes/reconciliation. GUARD-01 is implemented; review, human approval and stability remain pending. Phase 10 routing/course packaging is next.
