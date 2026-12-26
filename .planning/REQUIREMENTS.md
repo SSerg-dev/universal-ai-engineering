@@ -29,10 +29,10 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 ### Composition
 
-- [ ] **COMP-01**: Operator can select an approved domain definition through CLI or HTTP and invoke the same composed application use case.
-- [ ] **COMP-02**: Composition activates only capabilities and adapters declared by the approved domain revision.
-- [ ] **COMP-03**: Existing internal-docs behavior runs as an optional conformance example rather than a hard-coded engine default.
-- [ ] **COMP-04**: A second QA-oriented example runs through the same engine without modifying stable engine modules.
+- [x] **COMP-01**: Operator can select an approved domain definition through CLI or HTTP and invoke the same composed application use case.
+- [x] **COMP-02**: Composition activates only capabilities and adapters declared by the approved domain revision.
+- [x] **COMP-03**: Existing internal-docs behavior runs as an optional conformance example rather than a hard-coded engine default.
+- [x] **COMP-04**: A second QA-oriented example runs through the same engine without modifying stable engine modules.
 
 ### Task Blueprint
 
@@ -98,7 +98,7 @@ Complete means that the assigned phase implementation and automated verification
 | COMP-01 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-02 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-03 | Phase 12 | Offline example verified in 12-01; review pending |
-| COMP-04 | Phase 12 | Pending |
+| COMP-04 | Phase 12 | Implemented and automatically verified in 12-02; review pending |
 | BLUE-01 | Phase 13 | Pending |
 | BLUE-02 | Phase 13 | Pending |
 | BLUE-03 | Phase 13 | Pending |
