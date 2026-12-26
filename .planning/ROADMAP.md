@@ -26,9 +26,9 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 3. A deterministic compatibility analyzer reports admitted, missing, conflicting and unnecessary capabilities and fails closed on unsupported needs.
 4. Existing capabilities are inventoried against the new contracts without silently expanding permissions or claiming approval.
 
-**Plans:** 2 planned
+**Plans:** 1/2 plans executedned
 **Wave 1**
-- [ ] 11-01 — Record the dependency inventory, target boundaries, contracts, risks and migration rules.
+- [x] 11-01 — Define dependency boundaries and verify strict capability and domain preparation contracts.
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 11-02 — Implement and verify domain/capability schemas, catalog and compatibility core with deterministic tests.
@@ -105,7 +105,7 @@ Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase stat
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 11. Engine, Capability and Domain Contracts | 0/2 | Not started | — |
+| 11. Engine, Capability and Domain Contracts | 1/2 | In Progress | — |
 | 12. Domain Composition and Conformance | 0/2 | Not started | — |
 | 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
 | 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |
