@@ -206,12 +206,18 @@ describe("uaos ask CLI", () => {
           UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: journalRoot,
         },
       });
-      expect(result.exitCode).toBe(granted ? 0 : 1);
+      // Defer the exit assertion until after reading safe, schema-validated journal diagnostics.
       const files = await readdir(journalRoot);
       expect(files).toHaveLength(1);
       const content = await readFile(join(journalRoot, files[0]!), "utf8");
       const events = content.trimEnd().split("\n")
         .map((line) => RegisteredAgentEventEnvelopeSchema.parse(JSON.parse(line)));
+      const diagnostics = events.flatMap<Record<string, string | number | undefined>>((event) => {
+        if (event.eventType === "tool.failed") return [{ errorCode: event.payload.errorCode, toolErrorCode: event.payload.toolErrorCode, durationMs: event.payload.durationMs }];
+        if (event.eventType === "run.failed") return [{ errorCode: event.payload.errorCode, stage: event.payload.stage }];
+        return [];
+      });
+      expect(result.exitCode, JSON.stringify(diagnostics)).toBe(granted ? 0 : 1);
       expect(content).not.toContain("doc:execution-journal");
       expect(content).not.toContain("The execution journal preserves evidence");
       if (granted) {

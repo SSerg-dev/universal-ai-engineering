@@ -61,13 +61,14 @@ The accepted response has structured ReadDocOutput, exactly one JSON text render
 |---|---|
 | Whole run | 5000 ms |
 | MCP tool, including validation | 4000 ms |
-| SDK connect/list/call request | 1000 ms each |
-| Discovery probe | 1000 ms, zero retries |
+| SDK connect/list request | 2000 ms each (startup allowance within the outer tool budget) |
+| SDK call request | 1000 ms |
+| Discovery probe | 2000 ms, zero retries |
 | Tool listing | One page, at most 16 tools |
 | Serialized metadata/result | 64 KiB each |
 | Stdio read buffer | 128 KiB |
 
-Caller cancellation propagates through SDK operations. The adapter closes its session in finally on success, failure, or cancellation; the SDK owns child shutdown. Modern protocol discovery may use a separate probe child before the session child. A fresh invocation pays that startup cost.
+Caller cancellation propagates through SDK operations. The adapter closes its session in finally on success, failure, or cancellation; the SDK owns child shutdown. Modern protocol discovery may use a separate probe child before the session child. A fresh invocation pays that startup cost. The 2026-12-26 Windows regression investigation reproduced negotiation failure at about 1042 ms and an otherwise successful list at 985 ms; the cold-start stages now allow up to 2000 ms. The overall 4000 ms tool and 5000 ms run deadlines, cancellation, zero retries, and 1000 ms actual call timeout remain unchanged. Per-stage allowances do not add to or override the outer deadline.
 
 The registry bounds asynchronous return even when a handler ignores cancellation. It cannot preempt synchronous JavaScript work or guarantee termination of arbitrary substituted noncooperative adapters. The supplied SDK transport manages its own child lifecycle. Model and journal ports retain their cooperative signal contract.
 
