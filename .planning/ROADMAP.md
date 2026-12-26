@@ -101,11 +101,13 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 ## Progress
 
+Complete records implementation and automated verification only; architectural review, human approval and stability are independent governance states.
+
 Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase status is recorded in `.planning/MILESTONES.md` and `.planning/milestones/v1.0-phases/`.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 11. Engine, Capability and Domain Contracts | 2/2 | Complete (implementation; approval pending) | 2026-12-26 |
+| 11. Engine, Capability and Domain Contracts | 2/2 | Complete | 2026-12-26 |
 | 12. Domain Composition and Conformance | 0/2 | Not started | — |
 | 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
 | 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |
