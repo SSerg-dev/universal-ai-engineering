@@ -7,7 +7,7 @@ import type { RunAgentUseCase } from "../../application/run-agent.js";
 import type { Runtime } from "../../composition/create-runtime.js";
 import { createIterationRuntime } from "../../composition/create-iteration-runtime.js";
 import { DomainCompositionError } from "../../composition/create-approved-domain-runtime.js";
-import { createInternalDocsDomainRuntime } from "../../composition/internal-docs-domain.js";
+import { selectApprovedDomain } from "../../composition/select-approved-domain.js";
 import { createTelemetryInspector } from "../../composition/create-telemetry-inspector.js";
 import { StateBoundaryError } from "../../domain/state-contracts.js";
 import { EvaluationBoundaryError, EvaluationReportSchema } from "../../domain/evaluation-contracts.js";
@@ -42,7 +42,7 @@ function defaultRuntimeFactory(): Promise<Runtime> {
       if (text.length > 1024) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
       try { approval = JSON.parse(text); } catch { throw new DomainCompositionError("DOMAIN_NOT_APPROVED"); }
     }
-    return createInternalDocsDomainRuntime({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval });
+    return selectApprovedDomain({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval });
   }
   return createIterationRuntime({
     ...roots,

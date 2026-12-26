@@ -1,16 +1,13 @@
-import { resolve } from "node:path";
-import { JsonlJournal } from "../adapters/outbound/jsonl-journal.js";
 import { MarkdownSearchDocs } from "../adapters/outbound/markdown-search-docs.js";
 import { RegisteredTeachingModel } from "../adapters/outbound/registered-teaching-model.js";
 import { Sha256ContentIdentity } from "../adapters/outbound/sha256-content-identity.js";
-import { SystemClock } from "../adapters/outbound/system-clock.js";
-import { SystemIdGenerator } from "../adapters/outbound/system-id-generator.js";
 import { CapabilityCatalog } from "../application/capability-catalog.js";
 import { createPrepareDomain } from "../application/prepare-domain.js";
 import type { DomainDefinitionBody } from "../domain/domain-definition-contracts.js";
 import { createApprovedDomainRuntime, DomainCompositionError } from "./create-approved-domain-runtime.js";
 import type { CreateRuntimeOptions } from "./create-runtime.js";
 import { createDocumentationReader, createDocumentationSearch } from "./documentation-tools.js";
+import { createLocalDomainCore } from "./local-domain-core.js";
 
 const id = "internal-docs";
 const capabilityId = "tool-execution";
@@ -64,13 +61,6 @@ export async function createInternalDocsDomainRuntime(options: CreateRuntimeOpti
       { toolName: "read_doc", capabilityId, adapterKind, create: async () => createDocumentationReader(await loadDocuments()) },
       { toolName: "search_docs", capabilityId, adapterKind, create: async () => createDocumentationSearch(await loadDocuments()) },
     ],
-    createCore: (domain) => ({
-      model: new RegisteredTeachingModel(),
-      journal: new JsonlJournal({
-        root: resolve(options.journalRoot, "domains", domain.id, domain.revision),
-      }),
-      clock: new SystemClock(),
-      ids: new SystemIdGenerator(),
-    }),
+    createCore: (domain) => createLocalDomainCore(domain, options.journalRoot, new RegisteredTeachingModel()),
   });
 }

@@ -5,7 +5,7 @@ import type { FastifyInstance } from "fastify";
 import { buildHttpApp } from "../adapters/inbound/http.js";
 import { createIterationRuntime } from "./create-iteration-runtime.js";
 import { DomainCompositionError } from "./create-approved-domain-runtime.js";
-import { createInternalDocsDomainRuntime } from "./internal-docs-domain.js";
+import { selectApprovedDomain } from "./select-approved-domain.js";
 
 export interface StartServerOptions {
   readonly documentLibrary?: boolean;
@@ -34,7 +34,7 @@ export async function startServer(
   const useDomain = options.domainId !== undefined || options.domainApproval !== undefined;
   if (useDomain && options.iteration !== undefined) throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
   const runtime = useDomain
-    ? await createInternalDocsDomainRuntime({ ...roots, selectedId: options.domainId, approval: options.domainApproval })
+    ? await selectApprovedDomain({ ...roots, selectedId: options.domainId, approval: options.domainApproval })
     : await createIterationRuntime({
       ...roots,
       ...(options.documentLibrary === undefined ? {} : { documentLibrary: options.documentLibrary }),
