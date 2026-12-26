@@ -4,11 +4,11 @@ milestone: v2.0
 current_phase: 12
 current_phase_name: Domain Composition and Conformance
 status: complete
-stopped_at: Phase 12 implementation and automated verification complete
-last_updated: "2026-12-26T13:39:10.853Z"
+stopped_at: Phase 12 hardening and automated verification complete; Phase 13 planning next
+last_updated: "2026-12-26T14:38:52.465Z"
 last_activity: 2026-12-26
-last_activity_desc: Plans 12-01 and 12-02 implemented and automatically verified
-state_head: f3c22f6b03fa57e5fbac674222d7abee1e7878b6
+last_activity_desc: Phase 12 hardening verified without retries
+state_head: 7c4f5428dc19ced21a4b1b5a623baab190324e99
 progress:
   total_phases: 4
   completed_phases: 2
@@ -25,15 +25,15 @@ milestone_name: Universal Engine Consolidation
 See: .planning/PROJECT.md (updated 2026-12-03)
 
 **Core value:** A new task can become a validated, human-approved Agentic OS configuration without rewriting the engine.
-**Current focus:** Phase 12 conformance verified; Phase 13 planning next
+**Current focus:** Phase 12 hardening verified; Phase 13 planning next
 
 ## Current Position
 
 Phase: 12 (Domain Composition and Conformance)
 Current Plan: 2
 Total Plans in Phase: 2
-Status: Phase 12 implementation and automated validation complete. Human review remains pending.
-Last activity: 2026-12-26 - Completed plan 12-02
+Status: Phase 12 implementation and hardening verified. Human approval remains pending.
+Last activity: 2026-12-26 - Completed Phase 12 hardening
 
 ## Performance Metrics
 
@@ -114,9 +114,9 @@ Review Phase 12 evidence and plan Phase 13 Task Analyzer and universal workbench
 
 ## Session Continuity
 
-Last session: 2026-12-26T13:39:10.853Z
-Stopped at: Phase 12 implementation and automated verification complete
-Resume file: .planning/phases/UAOS-12-domain-composition-and-conformance/12-VERIFICATION.md
+Last session: 2026-12-26T14:38:52.465Z
+Stopped at: Phase 12 hardening verified; Phase 13 planning next
+Resume file: .planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md
 
 ## Quick Tasks Completed
 
@@ -146,3 +146,5 @@ Phase 8 final closure on 2026-11-16 passed 390 root tests, 21 UI tests, strict p
 Phase 9 final closure on 2026-11-16 passed 451 root tests, 21 UI tests, 48 real database checks, strict project/core compilation, both builds and requirement/threat/link checks. Guarded all-path execution and explicit resumable local export are implemented. Human architectural review, approval and stability remain pending.
 
 Phase 11 closure on 2026-12-26: plans 11-01 and 11-02 complete; Node.js 26.11.1 full validation passed 516 tests in 61 files, both TypeScript checks and build. Core preparation and compatibility are effect-free; existing runtime, package pins, persistent PostgreSQL and its volume are unchanged. ADR-0019 remains Proposed; architectural review, human approval and stability remain pending.
+
+Phase 12 hardening on 2026-12-26: QA duplicate object keys fail closed; signed Approval v2 binds exact domain and host manifest, with an independent local operator utility. Plain npm run validate passed 536 tests across 65 files, both TypeScript checks and build. No real operator approval was created, no legacy runtime removed, and PostgreSQL remains untouched. ADR-0021 is Proposed; Phase 13 not started.
