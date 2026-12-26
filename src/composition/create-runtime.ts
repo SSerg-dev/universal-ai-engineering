@@ -13,8 +13,10 @@ import type { EvaluationReport } from "../domain/evaluation-contracts.js";
 import type { TelemetryDiagnosis } from "../domain/telemetry-contracts.js";
 import type { RunStreamPort } from "../application/ports/stream-port.js";
 import type { GuardCommandSuccess } from "../domain/guard-contracts.js";
+import type { ActiveDomain } from "./create-approved-domain-runtime.js";
 
 export interface Runtime {
+  readonly domain?: ActiveDomain;
   readonly documents?: import("../application/ports/document-library-port.js").DocumentLibraryPort;
   readonly runAgent: RunAgentUseCase;
   readonly resolveCitation?: ResolveCitationUseCase;

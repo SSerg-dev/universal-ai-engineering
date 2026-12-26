@@ -6,6 +6,8 @@ import { pathToFileURL } from "node:url";
 import type { RunAgentUseCase } from "../../application/run-agent.js";
 import type { Runtime } from "../../composition/create-runtime.js";
 import { createIterationRuntime } from "../../composition/create-iteration-runtime.js";
+import { DomainCompositionError } from "../../composition/create-approved-domain-runtime.js";
+import { createInternalDocsDomainRuntime } from "../../composition/internal-docs-domain.js";
 import { createTelemetryInspector } from "../../composition/create-telemetry-inspector.js";
 import { StateBoundaryError } from "../../domain/state-contracts.js";
 import { EvaluationBoundaryError, EvaluationReportSchema } from "../../domain/evaluation-contracts.js";
@@ -23,8 +25,27 @@ export interface RunCliOptions {
   readonly runtimeFactory?: () => Promise<Runtime>;
 }
 
+function hasDomainSelection(): boolean {
+  return process.env.UAOS_DOMAIN_ID !== undefined || process.env.UAOS_DOMAIN_APPROVAL !== undefined;
+}
+
 function defaultRuntimeFactory(): Promise<Runtime> {
+  const roots = {
+    fixtureRoot: process.env.UAOS_FIXTURE_ROOT ?? resolve(process.cwd(), "fixtures", "docs"),
+    journalRoot: process.env.UAOS_JOURNAL_ROOT ?? resolve(process.cwd(), ".uaos", "journal"),
+  };
+  if (hasDomainSelection()) {
+    if (process.env.UAOS_ITERATION !== undefined) throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
+    const text = process.env.UAOS_DOMAIN_APPROVAL;
+    let approval: unknown;
+    if (text !== undefined) {
+      if (text.length > 1024) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
+      try { approval = JSON.parse(text); } catch { throw new DomainCompositionError("DOMAIN_NOT_APPROVED"); }
+    }
+    return createInternalDocsDomainRuntime({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval });
+  }
   return createIterationRuntime({
+    ...roots,
     iteration: process.env.UAOS_ITERATION,
     mcpConsent: process.env.UAOS_MCP_CONSENT,
     databaseUrl: process.env.UAOS_DATABASE_URL,
@@ -32,10 +53,6 @@ function defaultRuntimeFactory(): Promise<Runtime> {
     ...(process.env.UAOS_REPORT_ROOT === undefined ? {} : { reportRoot: process.env.UAOS_REPORT_ROOT }),
     ...(process.env.UAOS_TELEMETRY_ROOT === undefined ? {} : { telemetryRoot: process.env.UAOS_TELEMETRY_ROOT }),
     ...(process.env.UAOS_EXPORT_ROOT === undefined ? {} : { exportRoot: process.env.UAOS_EXPORT_ROOT }),
-    fixtureRoot:
-      process.env.UAOS_FIXTURE_ROOT ?? resolve(process.cwd(), "fixtures", "docs"),
-    journalRoot:
-      process.env.UAOS_JOURNAL_ROOT ?? resolve(process.cwd(), ".uaos", "journal"),
   });
 }
 
@@ -84,7 +101,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<number> {
       try {
         if (argv.length !== 2) throw new TelemetryBoundaryError("INVALID_TRACE_ID");
         const inspect = options.runtimeFactory ? (await runtimeFactory()).inspect
-          : ["7", "8", "9"].includes(process.env.UAOS_ITERATION ?? "") ? createTelemetryInspector(process.env.UAOS_TELEMETRY_ROOT ?? resolve(process.cwd(), ".uaos/telemetry")) : undefined;
+          : !hasDomainSelection() && ["7", "8", "9"].includes(process.env.UAOS_ITERATION ?? "") ? createTelemetryInspector(process.env.UAOS_TELEMETRY_ROOT ?? resolve(process.cwd(), ".uaos/telemetry")) : undefined;
         if (!inspect) throw new TelemetryBoundaryError("INVALID_TRACE_ID");
         const diagnosis = TelemetryDiagnosisSchema.parse(await inspect(argv[1], controller.signal));
         stdout.write(`${JSON.stringify(diagnosis)}\n`);
@@ -149,6 +166,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<number> {
     const result = await runtime.runAgent(cliInput(argv), controller.signal);
 
     if (result.ok) {
+      if (runtime.domain) stdout.write(`Domain: ${runtime.domain.id}@${runtime.domain.revision}\n`);
       writeSuccess(stdout, result);
       return 0;
     }

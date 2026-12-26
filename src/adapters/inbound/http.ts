@@ -11,10 +11,12 @@ import { registerStreamRoutes } from "./http-streams.js";
 import { registerDocumentRoutes } from "./http-documents.js";
 import type { DocumentLibraryPort } from "../../application/ports/document-library-port.js";
 import { GuardBoundaryError, GuardCommandSuccessSchema, type GuardBoundaryCode, type GuardCommandSuccess } from "../../domain/guard-contracts.js";
+import type { ActiveDomain } from "../../composition/create-approved-domain-runtime.js";
 
 const HTTP_BODY_LIMIT_BYTES = 16 * 1024;
 
 export interface BuildHttpAppOptions {
+  readonly domain?: ActiveDomain;
   readonly documents?: DocumentLibraryPort;
   readonly runAgent: RunAgentUseCase;
   readonly resolveCitation?: ResolveCitationUseCase;
@@ -185,6 +187,10 @@ export function buildHttpApp(options: BuildHttpAppOptions): FastifyInstance {
         request.body,
         request.getDecorator<AbortSignal>("agentRunSignal"),
       );
+      if (options.domain) {
+        reply.header("x-uaos-domain-id", options.domain.id);
+        reply.header("x-uaos-domain-revision", options.domain.revision);
+      }
       return reply.status(resultStatus(result)).send(result);
     },
   );
