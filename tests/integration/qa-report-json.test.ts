@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createQaReportDomainRuntime, describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
+import { testDomainSigner } from "../fixtures/domain-approval.js";
 
 describe("strict QA JSON object keys", () => {
   let journalRoot: string;
@@ -14,12 +15,8 @@ describe("strict QA JSON object keys", () => {
     journalRoot = await mkdtemp(join(tmpdir(), "uaos-qa-json-"));
     runtime = await createQaReportDomainRuntime({
       selectedId: prepared.definition.id,
-      approval: {
-        schemaVersion: "domain-approval-1.0",
-        domainId: prepared.definition.id,
-        revision: prepared.definition.revision,
-        approvedBy: "test-operator",
-      },
+      approval: testDomainSigner.sign(prepared.definition.id, prepared.definition.revision, prepared.manifestRevision),
+      approvalPublicKey: testDomainSigner.publicKey,
       journalRoot,
     });
   });

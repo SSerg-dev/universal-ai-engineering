@@ -190,6 +190,7 @@ export function buildHttpApp(options: BuildHttpAppOptions): FastifyInstance {
       if (options.domain) {
         reply.header("x-uaos-domain-id", options.domain.id);
         reply.header("x-uaos-domain-revision", options.domain.revision);
+        reply.header("x-uaos-manifest-revision", options.domain.manifestRevision);
       }
       return reply.status(resultStatus(result)).send(result);
     },

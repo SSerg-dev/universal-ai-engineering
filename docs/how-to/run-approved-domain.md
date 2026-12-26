@@ -1,66 +1,83 @@
-# Run the approved internal documentation domain
+# Run an explicitly approved domain (Approval v2)
 
-The optional `internal-docs` example uses the controlled Markdown fixtures and a deterministic local model. Run these commands in PowerShell from the repository root.
+The optional `internal-docs` profile uses controlled Markdown fixtures and a deterministic local model. The `qa-report` profile summarizes supplied QA case results offline. Neither needs PostgreSQL. The legacy iteration-selected assistant is unchanged.
 
-## Inspect the definition
+## 1. Review the domain and the host manifest
+
+PowerShell from the repository root:
 
 ```powershell
 npm run build
-node --input-type=module -e 'import { describeInternalDocsDomain } from "./dist/src/composition/internal-docs-domain.js"; console.log(JSON.stringify(describeInternalDocsDomain(), null, 2));'
+node scripts/domain-approval.mjs review internal-docs
 ```
 
-Review the purpose, tools, adapter kind, permission, budget and revision. If you approve this exact definition, enter its revision below. Use your operator identifier for `approvedBy`. Keep the approval in the trusted startup environment.
+Read the definition, permissions, budget, resolved capability/adapter and core versions, `definition.revision` and `manifestRevision`. Review only; this command cannot approve, sign, construct adapters or start a server.
+
+## 2. Prepare your private approval key once
+
+Use a new operator-controlled directory **outside** the repository. Do not share the private key with the Task Analyzer, other automation or Git. On Windows keep the directory accessible to your operator account only; file modes do not replace Windows ACLs.
+
+```powershell
+$keyDir = Join-Path $HOME 'uaos-operator-keys'
+node scripts/domain-approval.mjs keygen $keyDir
+```
+
+This refuses an existing directory and never replaces keys. Reuse your existing operator key directory on later launches instead of generating again. Only the public key goes to the trusted startup configuration. No public network or external service is involved.
+
+## 3. Approve the exact reviewed pair
+
+After deliberately reviewing and accepting both revisions, copy them from the review output. Use your operator identifier and the private key path; **do not** supply a private key to the server.
 
 ```powershell
 Remove-Item Env:UAOS_ITERATION -ErrorAction SilentlyContinue
 $env:UAOS_DOMAIN_ID = 'internal-docs'
-$env:UAOS_DOMAIN_APPROVAL = @{
-  schemaVersion = 'domain-approval-1.0'
-  domainId = 'internal-docs'
-  revision = '<approved revision here>'
-  approvedBy = 'local-operator'
-} | ConvertTo-Json -Compress
+$domainRevision = '<reviewed definition.revision>'
+$manifestRevision = '<reviewed manifestRevision>'
+$env:UAOS_DOMAIN_APPROVAL_PUBLIC_KEY = Get-Content (Join-Path $keyDir 'operator-public.pem') -Raw
+$env:UAOS_DOMAIN_APPROVAL = node scripts/domain-approval.mjs sign internal-docs $domainRevision $manifestRevision local-operator (Join-Path $keyDir 'operator-private.pem') --confirm
+```
+
+Sign refuses a mismatched pair and outputs a record only, not an active runtime. Check that the sign command succeeded before running the application. Old v1 approvals are deliberately rejected; re-review and sign v2. Changes to the reviewed host profile require a new signature. The signature binds the operator identity label, exact domain revision and host manifest; the trusted public key must not be supplied by the analyzer or ordinary HTTP requests.
+
+## 4. Run through CLI or HTTP
+
+```powershell
 npm run uaos -- ask "execution journal"
 ```
 
-CLI prints the active domain ID, revision and run ID. The same startup approval works for the HTTP server.
+The CLI prints domain ID, domain revision, manifest revision, and run ID. Use the same trusted startup approval and public key for the HTTP server.
 
 ```powershell
-node --input-type=module -e 'import { startServer } from "./dist/src/composition/server.js"; await startServer({domainId: process.env.UAOS_DOMAIN_ID, domainApproval: JSON.parse(process.env.UAOS_DOMAIN_APPROVAL)});'
+node --input-type=module -e 'import { startServer } from "./dist/src/composition/server.js"; await startServer({domainId: process.env.UAOS_DOMAIN_ID, domainApproval: JSON.parse(process.env.UAOS_DOMAIN_APPROVAL), domainApprovalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY});'
 ```
-
-From another PowerShell window, submit a normal agent request and inspect the revision header.
 
 ```powershell
 $run = Invoke-WebRequest -Uri http://127.0.0.1:3000/api/v1/agent-runs -Method Post -ContentType application/json -Body '{"question":"execution journal"}'
 $run.Headers['x-uaos-domain-revision']
+$run.Headers['x-uaos-manifest-revision']
 $run.Content
 ```
 
-Run journals are under `.uaos/journal/domains/<domain-id>/<revision>/<run-id>.jsonl`. Press Ctrl+C to stop the server. To return to the historical CLI selection, clear `UAOS_DOMAIN_ID` and `UAOS_DOMAIN_APPROVAL` from the PowerShell session.
+New journals are under `.uaos/journal/domains/<domain-id>/<domain-revision>/<manifest-revision>/<run-id>.jsonl`. Old revision-only journals remain undisturbed. Press Ctrl+C to stop the server. To return to legacy iteration selection, clear UAOS_DOMAIN_ID, UAOS_DOMAIN_APPROVAL and UAOS_DOMAIN_APPROVAL_PUBLIC_KEY together.
 
 ## Review a QA report
 
-The `qa-report` domain summarizes results supplied by the operator. Supply 1–32 cases, each with a unique lowercase kebab-case ID and a status of `passed`, `failed` or `blocked`. A report passes only when all cases passed. The domain runs offline and uses no documentation fixtures or database.
-
-Build the application and inspect the QA definition and its revision.
-
 ```powershell
-npm run build
-node --input-type=module -e 'import { describeQaReportDomain } from "./dist/src/composition/qa-report-domain.js"; console.log(JSON.stringify(describeQaReportDomain(), null, 2));'
+node scripts/domain-approval.mjs review qa-report
 ```
 
-Use the startup commands above with `UAOS_DOMAIN_ID` and the approval's `domainId` both set to `qa-report`. Enter the reviewed QA revision. Each domain requires its own approval. With the approved API running, send the report as the `question` string.
+Use the same separate signing step with the QA domain ID and its own two reviewed revisions. The QA report contains 1–32 unique case IDs and a status of passed, failed or blocked. Duplicate JSON object keys, including escaped equivalents, are rejected. This profile evaluates supplied results; it does **not** run underlying tests.
 
 ```powershell
 $report = '{"cases":[{"id":"login","status":"passed"},{"id":"upload","status":"blocked"}]}'
+$env:UAOS_QA_REPORT = $report
+node --input-type=module -e 'import { runCli } from "./dist/src/adapters/inbound/cli.js"; process.exitCode = await runCli({argv: ["ask", process.env.UAOS_QA_REPORT]});'
 $payload = @{ question = $report } | ConvertTo-Json -Compress
 Invoke-RestMethod -Uri http://127.0.0.1:3000/api/v1/agent-runs -Method Post -ContentType application/json -Body $payload
 ```
 
-For this input the answer is `QA gate: FAIL. Passed: 1. Failed: 0. Blocked: 1.`. The same result is available via the CLI entry point. This PowerShell example passes the JSON through an environment variable so the shell preserves its quotes.
+The result is QA gate: FAIL. Passed: 1. Failed: 0. Blocked: 1.
 
-```powershell
-$env:UAOS_QA_REPORT = $report
-node --input-type=module -e 'import { runCli } from "./dist/src/adapters/inbound/cli.js"; process.exitCode = await runCli({argv: ["ask", process.env.UAOS_QA_REPORT]});'
-```
+## Trust boundary
+
+This is a local operator approval workflow, not remote user authentication. Anyone who can read the operator's private key or modify trusted host startup config is inside the operator trust boundary. The Task Analyzer must not receive key material, the signing command, approval write access or startup configuration authority. No endpoint or model tool issues approval. A revoked key can be removed/replaced in trusted startup config; reissue approvals as needed. The manifest is versioned host metadata, not a hash of binaries or document contents; host-owned versions must be bumped on behavioral changes.

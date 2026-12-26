@@ -16,6 +16,7 @@ export interface StartServerOptions {
   readonly iteration?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   readonly domainId?: string;
   readonly domainApproval?: unknown;
+  readonly domainApprovalPublicKey?: string;
   readonly mcpConsent?: "read_doc";
   readonly databaseUrl?: string;
   readonly indexId?: string;
@@ -31,10 +32,10 @@ export async function startServer(
     fixtureRoot: options.fixtureRoot ?? resolve(process.cwd(), "fixtures", "docs"),
     journalRoot: options.journalRoot ?? resolve(process.cwd(), ".uaos", "journal"),
   };
-  const useDomain = options.domainId !== undefined || options.domainApproval !== undefined;
+  const useDomain = options.domainId !== undefined || options.domainApproval !== undefined || options.domainApprovalPublicKey !== undefined;
   if (useDomain && options.iteration !== undefined) throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
   const runtime = useDomain
-    ? await selectApprovedDomain({ ...roots, selectedId: options.domainId, approval: options.domainApproval })
+    ? await selectApprovedDomain({ ...roots, selectedId: options.domainId, approval: options.domainApproval, approvalPublicKey: options.domainApprovalPublicKey })
     : await createIterationRuntime({
       ...roots,
       ...(options.documentLibrary === undefined ? {} : { documentLibrary: options.documentLibrary }),

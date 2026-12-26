@@ -9,7 +9,7 @@ import type { ActiveDomain } from "./create-approved-domain-runtime.js";
 export function createLocalDomainCore(domain: ActiveDomain, journalRoot: string, model: ModelPort<ToolObservation>) {
   return {
     model,
-    journal: new JsonlJournal({ root: resolve(journalRoot, "domains", domain.id, domain.revision) }),
+    journal: new JsonlJournal({ root: resolve(journalRoot, "domains", domain.id, domain.revision, domain.manifestRevision) }),
     clock: new SystemClock(),
     ids: new SystemIdGenerator(),
   };

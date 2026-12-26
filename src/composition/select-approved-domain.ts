@@ -4,6 +4,7 @@ import type { CreateRuntimeOptions } from "./create-runtime.js";
 export async function selectApprovedDomain(options: CreateRuntimeOptions & {
   readonly selectedId: unknown;
   readonly approval: unknown;
+  readonly approvalPublicKey: unknown;
 }) {
   switch (options.selectedId) {
     case "internal-docs": {
@@ -14,6 +15,14 @@ export async function selectApprovedDomain(options: CreateRuntimeOptions & {
       const { createQaReportDomainRuntime } = await import("./qa-report-domain.js");
       return createQaReportDomainRuntime(options);
     }
+    default: throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
+  }
+}
+
+export async function reviewSelectedDomain(selectedId: unknown) {
+  switch (selectedId) {
+    case "internal-docs": return (await import("./internal-docs-domain.js")).describeInternalDocsDomain();
+    case "qa-report": return (await import("./qa-report-domain.js")).describeQaReportDomain();
     default: throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
   }
 }

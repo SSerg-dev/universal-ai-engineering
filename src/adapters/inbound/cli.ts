@@ -26,7 +26,7 @@ export interface RunCliOptions {
 }
 
 function hasDomainSelection(): boolean {
-  return process.env.UAOS_DOMAIN_ID !== undefined || process.env.UAOS_DOMAIN_APPROVAL !== undefined;
+  return process.env.UAOS_DOMAIN_ID !== undefined || process.env.UAOS_DOMAIN_APPROVAL !== undefined || process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY !== undefined;
 }
 
 function defaultRuntimeFactory(): Promise<Runtime> {
@@ -42,7 +42,7 @@ function defaultRuntimeFactory(): Promise<Runtime> {
       if (text.length > 1024) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
       try { approval = JSON.parse(text); } catch { throw new DomainCompositionError("DOMAIN_NOT_APPROVED"); }
     }
-    return selectApprovedDomain({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval });
+    return selectApprovedDomain({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval, approvalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY });
   }
   return createIterationRuntime({
     ...roots,
@@ -166,11 +166,18 @@ export async function runCli(options: RunCliOptions = {}): Promise<number> {
     const result = await runtime.runAgent(cliInput(argv), controller.signal);
 
     if (result.ok) {
-      if (runtime.domain) stdout.write(`Domain: ${runtime.domain.id}@${runtime.domain.revision}\n`);
+      if (runtime.domain) {
+        stdout.write("Domain: " + runtime.domain.id + "@" + runtime.domain.revision + "\n");
+        stdout.write("Manifest revision: " + runtime.domain.manifestRevision + "\n");
+      }
       writeSuccess(stdout, result);
       return 0;
     }
 
+    if (runtime.domain) {
+      stderr.write("Domain: " + runtime.domain.id + "@" + runtime.domain.revision + "\n");
+      stderr.write("Manifest revision: " + runtime.domain.manifestRevision + "\n");
+    }
     stderr.write(
       `Error [${result.error.code}] (${result.error.stage}): ${result.error.message}\n` +
         `Run ID: ${result.runId}\n`,

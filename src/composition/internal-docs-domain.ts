@@ -2,9 +2,9 @@ import { MarkdownSearchDocs } from "../adapters/outbound/markdown-search-docs.js
 import { RegisteredTeachingModel } from "../adapters/outbound/registered-teaching-model.js";
 import { Sha256ContentIdentity } from "../adapters/outbound/sha256-content-identity.js";
 import { CapabilityCatalog } from "../application/capability-catalog.js";
-import { createPrepareDomain } from "../application/prepare-domain.js";
+
 import type { DomainDefinitionBody } from "../domain/domain-definition-contracts.js";
-import { createApprovedDomainRuntime, DomainCompositionError } from "./create-approved-domain-runtime.js";
+import { createApprovedDomainRuntime, describeApprovedDomainProfile, DomainCompositionError } from "./create-approved-domain-runtime.js";
 import type { CreateRuntimeOptions } from "./create-runtime.js";
 import { createDocumentationReader, createDocumentationSearch } from "./documentation-tools.js";
 import { createLocalDomainCore } from "./local-domain-core.js";
@@ -20,6 +20,8 @@ const toolBindings = [
   { toolName: "read_doc", capabilityId, adapterKind },
   { toolName: "search_docs", capabilityId, adapterKind },
 ];
+const toolManifests = toolBindings.map((binding) => ({ ...binding, adapterVersion: "1.0.0" }));
+const coreProfile = { id: "internal-docs-core", version: "1.0.0" };
 const budget = { timeoutMs: 5000, maxModelCalls: 2, maxToolCalls: 1 };
 const definition: DomainDefinitionBody = {
   schemaVersion: "domain-definition-1.0", id,
@@ -44,23 +46,26 @@ const capabilities = new CapabilityCatalog([{
 
 export function describeInternalDocsDomain() {
   // This can be presented to an operator for review without constructing a runtime.
-  return createPrepareDomain({ identity })(definition);
+  return describeApprovedDomainProfile({ selectedId: id, definition, identity, capabilities, factories: toolManifests, coreProfile });
 }
 
 export async function createInternalDocsDomainRuntime(options: CreateRuntimeOptions & {
   readonly selectedId: unknown;
   readonly approval: unknown;
+  readonly approvalPublicKey: unknown;
 }) {
   if (options.selectedId !== id) throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
   let documents: Promise<MarkdownSearchDocs> | undefined;
   const loadDocuments = () => documents ??= MarkdownSearchDocs.load({ root: options.fixtureRoot });
 
   return createApprovedDomainRuntime({
-    ...options, definition, identity, capabilities,
-    factories: [
-      { toolName: "read_doc", capabilityId, adapterKind, create: async () => createDocumentationReader(await loadDocuments()) },
-      { toolName: "search_docs", capabilityId, adapterKind, create: async () => createDocumentationSearch(await loadDocuments()) },
-    ],
+    ...options, definition, identity, capabilities, coreProfile,
+    factories: toolManifests.map((manifest) => ({
+      ...manifest,
+      create: async () => manifest.toolName === "read_doc"
+        ? createDocumentationReader(await loadDocuments())
+        : createDocumentationSearch(await loadDocuments()),
+    })),
     createCore: (domain) => createLocalDomainCore(domain, options.journalRoot, new RegisteredTeachingModel()),
   });
 }
