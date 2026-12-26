@@ -16,7 +16,7 @@ The local document server serves the controlled Markdown snapshot. Explicit iter
 
 Node.js 24.22.1 passed npm run validate: 195 tests in 19 files, project typecheck, core-only compilation, and build. Test duration was 16.95 seconds. Live SDK coverage includes modern exchange, legacy refusal, connection cancellation, safe persisted correlation, denied invocation, and real HTTP. CLI children cover consent success/denial from another working directory. Earlier iteration suites remain green.
 
-[Evidence](../../../docs/reviews/ITERATION-03-evidence.md) traces MCP-01 and six trust boundaries to executable checks. The [guide](../../../docs/iterations/03-mcp-boundary.md) reproduces setup, consent, CLI/HTTP, journal inspection, and adversarial exercises. Package pins/integrity, internal links, and requirement traceability passed. Factory failure normalization has a recorded RED check.
+[Evidence](../../../../docs/reviews/ITERATION-03-evidence.md) traces MCP-01 and six trust boundaries to executable checks. The [guide](../../../../docs/iterations/03-mcp-boundary.md) reproduces setup, consent, CLI/HTTP, journal inspection, and adversarial exercises. Package pins/integrity, internal links, and requirement traceability passed. Factory failure normalization has a recorded RED check.
 
 The plan's forged-annotation acceptance wording was clarified to match ADR-0005: annotations never grant permissions or alter policy. Their mere presence is not a rejection condition. No new architecture was introduced by that clarification.
 

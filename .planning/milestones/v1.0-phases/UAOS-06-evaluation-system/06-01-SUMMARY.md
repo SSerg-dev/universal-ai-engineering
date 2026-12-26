@@ -8,7 +8,7 @@ requirements-covered: [EVAL-01, NFR-01, NFR-02, NFR-03]
 
 # 06-01 Evaluation Contract Evidence
 
-[ADR-0008](../../../docs/architecture/decisions/ADR-0008-deterministic-evaluation.md) selects versioned mixed-outcome course datasets, verified content revisions, a separate scorer version, host-allocated run IDs, independent schema/outcome/retrieval/grounding/tools/evidence checks, explicit applicable denominators and coverage thresholds, safe reports, and awaited persistence.
+[ADR-0008](../../../../docs/architecture/decisions/ADR-0008-deterministic-evaluation.md) selects versioned mixed-outcome course datasets, verified content revisions, a separate scorer version, host-allocated run IDs, independent schema/outcome/retrieval/grounding/tools/evidence checks, explicit applicable denominators and coverage thresholds, safe reports, and awaited persistence.
 
 Strict schemas reject duplicate/contradictory cases, missing expected outcome families, arbitrary fault scenarios, impossible metrics, absent coverage disguised as a passing rate, inconsistent gates, raw report content, reused run IDs, and backwards report chronology. Executor/report ports are infrastructure-free. Behavioral scoring and dataset revision hashing remain assigned to 06-02.
 

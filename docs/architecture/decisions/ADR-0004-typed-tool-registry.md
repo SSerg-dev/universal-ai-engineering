@@ -49,7 +49,7 @@ ModelPort and JournalPort gain defaulted type parameters so existing callers kee
 
 ## Acceptance and review
 
-The [Phase 2 plans](../../../.planning/phases/UAOS-02-typed-tool-system/02-01-PLAN.md) define contract-first execution. Registry tests must reject duplicate registration, unknown/denied tools, invalid arguments/results, timeout/cancellation, late completions, and unsafe error disclosure. Integration tests must prove unchanged Phase 1 behavior, both Phase 2 tools through one loop, and a third tool added without loop edits.
+The [Phase 2 plans](../../../.planning/milestones/v1.0-phases/UAOS-02-typed-tool-system/02-01-PLAN.md) define contract-first execution. Registry tests must reject duplicate registration, unknown/denied tools, invalid arguments/results, timeout/cancellation, late completions, and unsafe error disclosure. Integration tests must prove unchanged Phase 1 behavior, both Phase 2 tools through one loop, and a third tool added without loop edits.
 
 Implementation, architectural review, user approval, and stability remain separate. The existing package approval authorizes the unchanged exact dependency set.
 

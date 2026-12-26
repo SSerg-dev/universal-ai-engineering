@@ -8,7 +8,7 @@ requirements-covered: [TOOL-01, TOOL-02, NFR-01, NFR-02]
 
 # 02-01 Registry Contract Evidence
 
-The [registry ADR](../../../docs/architecture/decisions/ADR-0004-typed-tool-registry.md) precedes registry and loop integration. Strict schemas define invocation, descriptors, observations, seven typed failures, generic model actions, and read_doc input/output. ModelPort and JournalPort now have defaulted type parameters so Phase 1 callers retain their existing contracts.
+The [registry ADR](../../../../docs/architecture/decisions/ADR-0004-typed-tool-registry.md) precedes registry and loop integration. Strict schemas define invocation, descriptors, observations, seven typed failures, generic model actions, and read_doc input/output. ModelPort and JournalPort now have defaulted type parameters so Phase 1 callers retain their existing contracts.
 
 Version 1.1 events admit validated registered tool names and tool error codes while excluding raw arguments, results, questions, documents, answers, stacks, and exception causes. The original version 1.0 schema still rejects version 1.1 and retains its literal search_docs boundary. The JSONL union schema is prepared for the next plan.
 

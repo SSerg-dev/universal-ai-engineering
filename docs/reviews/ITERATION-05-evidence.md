@@ -16,7 +16,7 @@ The user's continuing implementation authorization covers this work. No Phase 5 
 
 ## Implementation
 
-[ADR-0007](../architecture/decisions/ADR-0007-durable-conversation-state.md) defines checkpoint/replay semantics, preallocated run IDs, private leases, versions, explicit memory, logical/physical retention, and atomic audit. [05-01](../../.planning/phases/UAOS-05-durable-state-memory/05-01-SUMMARY.md) records verified contracts before dependent implementation. The [store checkpoint](../../.planning/phases/UAOS-05-durable-state-memory/05-02-STATE-EVIDENCE.md) preserves the earlier six-case live state verification.
+[ADR-0007](../architecture/decisions/ADR-0007-durable-conversation-state.md) defines checkpoint/replay semantics, preallocated run IDs, private leases, versions, explicit memory, logical/physical retention, and atomic audit. [05-01](../../.planning/milestones/v1.0-phases/UAOS-05-durable-state-memory/05-01-SUMMARY.md) records verified contracts before dependent implementation. The [store checkpoint](../../.planning/milestones/v1.0-phases/UAOS-05-durable-state-memory/05-02-STATE-EVIDENCE.md) preserves the earlier six-case live state verification.
 
 The [guide](../iterations/05-durable-state-memory.md) reproduces explicit CLI/HTTP commands, cache replay, follow-up context, scoped memory writes/deletion, audit, purge, and recovery. Ordinary ask/cite remains standalone; explicit state commands select content persistence. Both adapters share one strict application command handler. No new package was added.
 

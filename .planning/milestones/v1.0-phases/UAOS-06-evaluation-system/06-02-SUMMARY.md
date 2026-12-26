@@ -18,7 +18,7 @@ The explicit digest-pinned PostgreSQL/pgvector suite passed 22 tests in three fi
 
 The offline regression fails grounding with otherwise valid schema/fixture journal. The live post-execution corruption fixture also fails evidence against the unmodified actual journal. A recorded RED test exposed and corrected missing run.started acceptance for failed traces. Report persistence tests prove no overwrite, preservation of unexpected existing content, owned temporary-file cleanup, safe identity validation, cancellation, and normalized root errors.
 
-[Guide](../../../docs/iterations/06-evaluation-system.md), [evidence](../../../docs/reviews/ITERATION-06-evidence.md), [I/O contract](../../../docs/architecture/evaluation-io.md), and the historical [scorer checkpoint](06-02-SCORER-EVIDENCE.md) preserve reproduction, limits, and development history.
+[Guide](../../../../docs/iterations/06-evaluation-system.md), [evidence](../../../../docs/reviews/ITERATION-06-evidence.md), [I/O contract](../../../../docs/architecture/evaluation-io.md), and the historical [scorer checkpoint](06-02-SCORER-EVIDENCE.md) preserve reproduction, limits, and development history.
 
 ## Limits and next
 

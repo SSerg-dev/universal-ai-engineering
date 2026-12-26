@@ -60,7 +60,7 @@ Reports store dataset/scorer identity, evaluation/case/run IDs, timestamps, safe
 | tools | Attempt counts, tool name, terminal counters, and successful public usage |
 | evidence | Strict metadata, unique IDs, contiguous sequence, request/response correlation, and one matching final terminal event |
 
-Successful evidence follows the established eight-event grammar. Failed execution may terminate with an outstanding operation. A failed trace requires run.started except the established single-event INVALID_REQUEST path. A RED test exposed and corrected that missing-start validation gap; its [record](../../.planning/phases/UAOS-06-evaluation-system/06-02-EVIDENCE-RED.json) is retained.
+Successful evidence follows the established eight-event grammar. Failed execution may terminate with an outstanding operation. A failed trace requires run.started except the established single-event INVALID_REQUEST path. A RED test exposed and corrected that missing-start validation gap; its [record](../../.planning/milestones/v1.0-phases/UAOS-06-evaluation-system/06-02-EVIDENCE-RED.json) is retained.
 
 Grounding resolves each cited passage through the selected index and checks full immutable identity and exact text. The independent evaluator can therefore detect a regression even if the engine's own grounding validation is weakened. An aggregate average cannot hide a failed dimension.
 

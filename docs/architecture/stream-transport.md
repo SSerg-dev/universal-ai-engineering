@@ -45,7 +45,7 @@ npm run validate
 npm run test:database
 ```
 
-Real TCP tests prove incremental delivery, reconnect, cursor/Origin boundaries, explicit cancellation, and backpressure recovery. Real database tests resolve actual grounded citations, follow safe telemetry/journal correlation, replay answer/completion, and cancel before execution starts. The [retained cancellation finding](../../.planning/phases/UAOS-08-streaming-angular-ui/08-01-CANCEL-RED.md) explains the corrected zero-attempt diagnostic branch.
+Real TCP tests prove incremental delivery, reconnect, cursor/Origin boundaries, explicit cancellation, and backpressure recovery. Real database tests resolve actual grounded citations, follow safe telemetry/journal correlation, replay answer/completion, and cancel before execution starts. The [retained cancellation finding](../../.planning/milestones/v1.0-phases/UAOS-08-streaming-angular-ui/08-01-CANCEL-RED.md) explains the corrected zero-attempt diagnostic branch.
 
 This is bounded process-local replay: 32 retained runs, eight underlying active executions, four subscribers per run, 24 frames, 32768 serialized UTF-16 code units per frame, and 262144 per run. Retained content expires on access five minutes after settlement, or an inactive completed run can be evicted earlier under pressure. UTF-8 bytes can exceed these character counts. Restart loses replay. The browser-independent reducer validates every envelope/sequence/identity/call transition, accepts only exact duplicates, and rejects conflicts, gaps, premature answers/completion, and new events after terminal.
 

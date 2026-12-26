@@ -18,7 +18,7 @@ Node.js 24.22.1 passed npm run validate with 242 tests in 24 files, project/core
 
 npm run test:database passed 11 real PostgreSQL 18 / pgvector 0.8.7 cases in 5.14 seconds. Coverage includes idempotence, transaction rollback, concurrent replacement, profile/index isolation, old citation retention, deterministic ties, corrupted content, blocked-query cancellation, operation deadlines, complete ingestion/CLI/HTTP/resolver execution, and safe persisted journals. The runner verified ownership and removed only its exact disposable tmpfs container.
 
-[Teaching guide](../../../docs/iterations/04-grounded-retrieval.md), [review evidence](../../../docs/reviews/ITERATION-04-evidence.md), [package admission](../../../docs/reviews/DEPENDENCIES-04.json), and [image pin](../../../docs/reviews/INFRASTRUCTURE-04.json) make the result reproducible. Earlier checkpoint evidence and the honest contract RED record are preserved.
+[Teaching guide](../../../../docs/iterations/04-grounded-retrieval.md), [review evidence](../../../../docs/reviews/ITERATION-04-evidence.md), [package admission](../../../../docs/reviews/DEPENDENCIES-04.json), and [image pin](../../../../docs/reviews/INFRASTRUCTURE-04.json) make the result reproducible. Earlier checkpoint evidence and the honest contract RED record are preserved.
 
 ## Limits and next
 

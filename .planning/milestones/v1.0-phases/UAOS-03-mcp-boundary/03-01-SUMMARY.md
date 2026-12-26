@@ -8,7 +8,7 @@ requirements-covered: [MCP-01, NFR-01, NFR-02, NFR-03]
 
 # 03-01 MCP Contract Evidence
 
-[ADR-0005](../../../docs/architecture/decisions/ADR-0005-mcp-boundary.md) selects one controlled stdio read_doc capability, explicit host consent, pinned modern negotiation, independent schema validation, correlation receipts, bounded protocol data, and finally-based session close. The [dependency record](../../../docs/reviews/DEPENDENCIES-03.json) selects the official client/server SDK 2.4.0 for protocol 2026-07-28 after matching npm names, versions, repository, Node compatibility, and integrity metadata. Installation remains planned.
+[ADR-0005](../../../../docs/architecture/decisions/ADR-0005-mcp-boundary.md) selects one controlled stdio read_doc capability, explicit host consent, pinned modern negotiation, independent schema validation, correlation receipts, bounded protocol data, and finally-based session close. The [dependency record](../../../../docs/reviews/DEPENDENCIES-03.json) selects the official client/server SDK 2.4.0 for protocol 2026-07-28 after matching npm names, versions, repository, Node compatibility, and integrity metadata. Installation remains planned.
 
 Strict core schemas define positive consent for the exact server/tool, modern discovery, opaque run/call IDs, fixed read requests, and seven safe MCP boundary error codes. McpSessionPort returns unknown protocol values and contains no SDK imports. Optional call context propagates from the loop only when registered-run composition opts in, preserving existing handler arity and in-memory identifier support.
 

@@ -8,7 +8,7 @@ requirements-covered: [TOOL-01, TOOL-02, CORE-02, CORE-03, CORE-04, NFR-01, NFR-
 
 # 02-02 Typed Tool Implementation Evidence
 
-The [Iteration 2 walkthrough](../../../docs/iterations/02-typed-tool-system.md) runs search_docs and read_doc through the shared typed agent loop, CLI, HTTP, and safe version 1.1 JSONL. Phase 1 remains independently runnable through its original facade and version 1.0 event contract.
+The [Iteration 2 walkthrough](../../../../docs/iterations/02-typed-tool-system.md) runs search_docs and read_doc through the shared typed agent loop, CLI, HTTP, and safe version 1.1 JSONL. Phase 1 remains independently runnable through its original facade and version 1.0 event contract.
 
 ## Delivered
 
@@ -29,7 +29,7 @@ npm run validate
 
 Full closure passed 144 tests in 16 files, project typecheck, explicit core-only compilation, and build. The suite completed in 9.68 seconds. Coverage includes the original Phase 1 baseline, a third tool registered without loop edits, async schema transforms, forbidden access before callbacks, invalid outputs, invocation deadlines, late settlements, per-run cancellation isolation, journal fail-closed behavior, actual CLI children, and real TCP server composition.
 
-The [evidence record](../../../docs/reviews/ITERATION-02-evidence.md) maps both typed-tool requirements and six trust boundaries to executable checks. No dependency or lockfile changed. The [initial RED record](02-02-REGISTRY-RED.json) preserves the failing registry assertion before implementation.
+The [evidence record](../../../../docs/reviews/ITERATION-02-evidence.md) maps both typed-tool requirements and six trust boundaries to executable checks. No dependency or lockfile changed. The [initial RED record](02-02-REGISTRY-RED.json) preserves the failing registry assertion before implementation.
 
 ## Decisions and Limits
 

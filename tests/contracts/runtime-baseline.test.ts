@@ -33,7 +33,7 @@ describe("Node.js runtime baseline", () => {
   });
 
   it("keeps the approved Node.js 24 package record as historical evidence", () => {
-    const summary = readFileSync(".planning/phases/UAOS-01-typed-agent-loop/01-02-SUMMARY.md", "utf8");
+    const summary = readFileSync(".planning/milestones/v1.0-phases/UAOS-01-typed-agent-loop/01-02-SUMMARY.md", "utf8");
     expect(summary).toContain('["@types/node","24.19.0"]');
     expect(readFileSync("docs/architecture/decisions/ADR-0017-node-26-runtime-baseline.md", "utf8"))
       .toContain("Node.js 24 records remain historical evidence");

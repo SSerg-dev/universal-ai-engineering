@@ -16,7 +16,7 @@ The user's continuing implementation authorization covers this work. Phase 1 app
 
 ## Implementation
 
-[ADR-0006](../architecture/decisions/ADR-0006-grounded-retrieval.md) defines index/profile isolation, canonical Unicode content, stable revisions/spans, transactional replacement, retained citations, exact retrieval, and request-scoped grounding. [04-01](../../.planning/phases/UAOS-04-grounded-retrieval/04-01-SUMMARY.md) records contracts before implementation. The [repository checkpoint](../../.planning/phases/UAOS-04-grounded-retrieval/04-02-REPOSITORY-EVIDENCE.md) records the earlier 216-test plus eight-database-case verification.
+[ADR-0006](../architecture/decisions/ADR-0006-grounded-retrieval.md) defines index/profile isolation, canonical Unicode content, stable revisions/spans, transactional replacement, retained citations, exact retrieval, and request-scoped grounding. [04-01](../../.planning/milestones/v1.0-phases/UAOS-04-grounded-retrieval/04-01-SUMMARY.md) records contracts before implementation. The [repository checkpoint](../../.planning/milestones/v1.0-phases/UAOS-04-grounded-retrieval/04-02-REPOSITORY-EVIDENCE.md) records the earlier 216-test plus eight-database-case verification.
 
 The [guide](../iterations/04-grounded-retrieval.md) reproduces database setup, ingestion, ask/cite, HTTP, citation resolution, safe journal inspection, and adversarial exercises. The [package admission](DEPENDENCIES-04.json) activates pg@8.23.1 and @types/pg@8.23.1 separately from all previous admissions. The [infrastructure record](INFRASTRUCTURE-04.json) pins the exact container digest. Original package pins remain intact.
 
@@ -51,7 +51,7 @@ npm run test:database
 
 Before documentation closure, full validation passed 240 tests in 24 files, project/core typecheck, and build, in 18.45 seconds. The explicit real-database suite subsequently passed 11 cases, including full ingestion/CLI/HTTP/resolution and the tightened operation cleanup deadline, in 4.66 seconds. The pinned container ran PostgreSQL 18 and pgvector 0.8.7; tests check those versions. Each run removed only its exact owner-labeled disposable container.
 
-The contract [RED record](../../.planning/phases/UAOS-04-grounded-retrieval/04-01-CONTRACTS-RED.json) accurately reports a missing-module collection failure, not a behavioral assertion failure. No artificial RED history is inferred for subsequent passing tests. Final closure passed 242 tests in 24 files in 18.37 seconds, project/core typecheck, build, package integrity, links, and requirement/threat traceability. The separate database suite passed 11 tests in 5.14 seconds and removed its owned container.
+The contract [RED record](../../.planning/milestones/v1.0-phases/UAOS-04-grounded-retrieval/04-01-CONTRACTS-RED.json) accurately reports a missing-module collection failure, not a behavioral assertion failure. No artificial RED history is inferred for subsequent passing tests. Final closure passed 242 tests in 24 files in 18.37 seconds, project/core typecheck, build, package integrity, links, and requirement/threat traceability. The separate database suite passed 11 tests in 5.14 seconds and removed its owned container.
 
 ## Findings and limits
 

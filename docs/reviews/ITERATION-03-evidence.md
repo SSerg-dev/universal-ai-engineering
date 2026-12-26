@@ -16,7 +16,7 @@ The user authorized continued roadmap implementation. Phase 1 approval is record
 
 ## Implementation
 
-[ADR-0005](../architecture/decisions/ADR-0005-mcp-boundary.md) defines the trust boundary and pinned protocol. [03-01](../../.planning/phases/UAOS-03-mcp-boundary/03-01-SUMMARY.md) records contracts before SDK installation. The [learner guide](../iterations/03-mcp-boundary.md) reproduces consent, CLI, HTTP, journal inspection, protocol bounds, and failure exercises.
+[ADR-0005](../architecture/decisions/ADR-0005-mcp-boundary.md) defines the trust boundary and pinned protocol. [03-01](../../.planning/milestones/v1.0-phases/UAOS-03-mcp-boundary/03-01-SUMMARY.md) records contracts before SDK installation. The [learner guide](../iterations/03-mcp-boundary.md) reproduces consent, CLI, HTTP, journal inspection, protocol bounds, and failure exercises.
 
 The dependency [admission record](DEPENDENCIES-03.json) activates exactly @modelcontextprotocol/client@2.4.0 and @modelcontextprotocol/server@2.4.0. Their root pins, installed versions, and lockfile integrity are checked alongside all six original Phase 1 pins. Package selection was made under roadmap implementation authorization; it is not labeled an additional exact-package human approval.
 
@@ -48,7 +48,7 @@ npm run validate
 
 Before documentation closure, full validate passed 193 tests in 19 files, project/core compilation, and build. The suite completed in 17.06 seconds. Six real MCP integration cases and eight CLI cases passed, including consent denial, modern exchange, legacy refusal, live cancellation, persisted correlation, and HTTP.
 
-The [factory RED record](../../.planning/phases/UAOS-03-mcp-boundary/03-02-FACTORY-RED.json) captures the unsafe factory-error behavior before normalization was added. Original iteration tests remain green with the separate SDK admission active. Final closure passed 195 tests in 19 files in 16.95 seconds, project/core compilation, build, package integrity, internal links, and requirement/threat traceability checks.
+The [factory RED record](../../.planning/milestones/v1.0-phases/UAOS-03-mcp-boundary/03-02-FACTORY-RED.json) captures the unsafe factory-error behavior before normalization was added. Original iteration tests remain green with the separate SDK admission active. Final closure passed 195 tests in 19 files in 16.95 seconds, project/core compilation, build, package integrity, internal links, and requirement/threat traceability checks.
 
 During implementation review, the plan's phrase about forged annotations was corrected to match ADR-0005: annotations are untrusted data and cannot grant access or change host policy. Their presence alone is not a reason to reject an otherwise host-approved capability. This clarifies the existing decision rather than adding a new architecture.
 

@@ -20,8 +20,8 @@ All nine Phase 1 implementation plans are complete. The learner can run one type
 
 ## Delivered
 
-- A [learner guide](../../../docs/iterations/01-typed-agent-loop.md) with Node.js 24 setup, CLI/HTTP commands, two-state transitions, five ports, strict boundaries, error/status mappings, cancellation cleanup, and journal inspection.
-- An [iteration evidence record](../../../docs/reviews/ITERATION-01-evidence.md) mapping all eleven Phase 1 requirements and thirteen unique threat identities to concrete executable checks.
+- A [learner guide](../../../../docs/iterations/01-typed-agent-loop.md) with Node.js 24 setup, CLI/HTTP commands, two-state transitions, five ports, strict boundaries, error/status mappings, cancellation cleanup, and journal inspection.
+- An [iteration evidence record](../../../../docs/reviews/ITERATION-01-evidence.md) mapping all eleven Phase 1 requirements and thirteen unique threat identities to concrete executable checks.
 - Five integrity tests for requirement uniqueness, twenty plan tasks, threat identities, governance states, accepted direct dependency pins, lock continuity, repository Markdown links, and runnable documentation commands.
 - A single validate gate for project typecheck, explicit core-only compilation, all tests, and build. README, project context, requirements, changelog, reset forward evidence, and architecture implementation evidence now describe the executable slice.
 

@@ -8,7 +8,7 @@ requirements-covered: [OBS-01, NFR-01, NFR-02, NFR-03]
 
 # 07-01 Safe Telemetry Contracts
 
-[ADR-0009](../../../docs/architecture/decisions/ADR-0009-safe-observability.md) selects a separate optional telemetry protocol, per-trace bounded buffering, post-result bounded export, measured timing, safe correlation, explicit incomplete diagnosis, and preservation of required journal semantics. The initial local protocol does not claim OpenTelemetry/W3C wire compatibility.
+[ADR-0009](../../../../docs/architecture/decisions/ADR-0009-safe-observability.md) selects a separate optional telemetry protocol, per-trace bounded buffering, post-result bounded export, measured timing, safe correlation, explicit incomplete diagnosis, and preservation of required journal semantics. The initial local protocol does not claim OpenTelemetry/W3C wire compatibility.
 
 Strict contracts define logs, spans, run/state/quality metrics, delivery, and diagnosis, plus infrastructure-free sink/read/monotonic-clock/span-ID ports. They reject raw content/secret fields, mismatched identities, self-parent spans, invalid durations/statuses, impossible quality rates/counts, oversized records, and contradictory diagnostic completeness. IDs remain metadata rather than unbounded metric labels.
 

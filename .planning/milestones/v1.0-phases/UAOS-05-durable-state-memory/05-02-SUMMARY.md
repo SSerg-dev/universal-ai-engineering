@@ -20,7 +20,7 @@ npm run test:database passed 19 cases in two files in 6.92 seconds, including al
 
 Final inspection corrected audit expiry to use the same injected application clock as all other state operations. Tests now prove logical audit expiry before purge independently of calendar date. No extra dependency was added.
 
-[Guide](../../../docs/iterations/05-durable-state-memory.md), [evidence](../../../docs/reviews/ITERATION-05-evidence.md), and the earlier [store checkpoint](05-02-STATE-EVIDENCE.md) preserve reproduction commands, limits, and review state.
+[Guide](../../../../docs/iterations/05-durable-state-memory.md), [evidence](../../../../docs/reviews/ITERATION-05-evidence.md), and the earlier [store checkpoint](05-02-STATE-EVIDENCE.md) preserve reproduction commands, limits, and review state.
 
 ## Limits and next
 

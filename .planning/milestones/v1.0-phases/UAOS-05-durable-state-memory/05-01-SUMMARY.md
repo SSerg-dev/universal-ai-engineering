@@ -8,7 +8,7 @@ requirements-covered: [MEM-01, NFR-01, NFR-02, NFR-03]
 
 # 05-01 State and Memory Contract Evidence
 
-[ADR-0007](../../../docs/architecture/decisions/ADR-0007-durable-conversation-state.md) selects explicit content retention, turn-boundary resume, idempotent request keys, preallocated run IDs, optimistic versions, private leases/fencing, explicit scoped TTL memory, and transactional metadata audit. A seven-day teaching preference was presented to the user; no default retention or human approval is inferred. Conversation creation requires its own explicit bounded retention input.
+[ADR-0007](../../../../docs/architecture/decisions/ADR-0007-durable-conversation-state.md) selects explicit content retention, turn-boundary resume, idempotent request keys, preallocated run IDs, optimistic versions, private leases/fencing, explicit scoped TTL memory, and transactional metadata audit. A seven-day teaching preference was presented to the user; no default retention or human approval is inferred. Conversation creation requires its own explicit bounded retention input.
 
 Strict schemas separate content-bearing snapshots/turns/memory from metadata-only audit. They reject invalid lifetimes, multiple running turns, duplicate keys/run IDs, private lease tokens in snapshots, mismatched result IDs, cross-conversation memory, excess versions/expiry, audit content, and inconsistent outcome codes. Store/executor/ID ports contain no infrastructure types.
 

@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-const phase = ".planning/phases/UAOS-01-typed-agent-loop";
+const phase = ".planning/milestones/v1.0-phases/UAOS-01-typed-agent-loop";
 const evidencePath = "docs/reviews/ITERATION-01-evidence.md";
 const guidePath = "docs/iterations/01-typed-agent-loop.md";
 const read = (path: string) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
@@ -29,7 +29,7 @@ function expectedTasks(): string[] {
 
 describe("Iteration 1 review evidence", () => {
   it("covers each Phase 1 requirement exactly once with executable evidence", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability")
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability")
       .filter((row) => row[1] === "Phase 1");
     const coverage = rows(read(evidencePath), "Requirement traceability");
 
@@ -253,7 +253,7 @@ describe("Iteration 1 review evidence", () => {
       "docs/iterations/06-evaluation-system.md", "docs/reviews/ITERATION-06-evidence.md",
       "docs/iterations/07-observability.md", "docs/reviews/ITERATION-07-evidence.md",
       "docs/iterations/08-streaming-angular-ui.md", "docs/reviews/ITERATION-08-evidence.md",
-      ".planning/phases/UAOS-08-streaming-angular-ui/08-02-SUMMARY.md"]);
+      ".planning/milestones/v1.0-phases/UAOS-08-streaming-angular-ui/08-02-SUMMARY.md"]);
     const broken: string[] = [];
     for (const file of files) {
       const markdown = read(file)
@@ -279,7 +279,7 @@ describe("Iteration 2 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-02-evidence.md";
 
   it("covers both typed-tool requirements and six distinct control boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability")
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability")
       .filter((row) => row[1] === "Phase 2");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0]).sort()).toEqual(["TOOL-01", "TOOL-02"]);
@@ -309,7 +309,7 @@ describe("Iteration 3 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-03-evidence.md";
 
   it("traces MCP scope and six trust boundaries to executable checks", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability")
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability")
       .filter((row) => row[1] === "Phase 3");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["MCP-01"]);
@@ -338,7 +338,7 @@ describe("Iteration 4 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-04-evidence.md";
 
   it("traces both RAG requirements and seven independent boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability")
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability")
       .filter((row) => row[1] === "Phase 4");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["RAG-01", "RAG-02"]);
@@ -370,7 +370,7 @@ describe("Iteration 5 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-05-evidence.md";
 
   it("traces durable memory and seven state/audit boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 5");
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 5");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["MEM-01"]);
     expect(coverage.map((row) => row[0])).toEqual(requirements.map((row) => row[0]));
@@ -394,7 +394,7 @@ describe("Iteration 5 review evidence", () => {
 describe("Iteration 6 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-06-evidence.md";
   it("traces evaluation scope and seven independent quality/evidence boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 6");
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 6");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["EVAL-01"]);
     expect(coverage.map((row) => row[0])).toEqual(requirements.map((row) => row[0]));
@@ -417,7 +417,7 @@ describe("Iteration 6 review evidence", () => {
 describe("Iteration 7 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-07-evidence.md";
   it("traces observability scope and seven independent privacy/delivery/diagnosis boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 7");
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 7");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["OBS-01"]);
     expect(coverage.map((row) => row[0])).toEqual(requirements.map((row) => row[0]));
@@ -441,7 +441,7 @@ describe("Iteration 7 review evidence", () => {
 describe("Iteration 8 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-08-evidence.md";
   it("traces streaming/UI requirements and eight protocol/privacy/build/rendered-evidence boundaries", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 8");
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 8");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["STREAM-01", "UI-01"]);
     expect(coverage.map((row) => row[0])).toEqual(requirements.map((row) => row[0]));
@@ -457,7 +457,7 @@ describe("Iteration 8 review evidence", () => {
     const guide = read("docs/iterations/08-streaming-angular-ui.md");
     for (const command of ["npm ci", "npm --prefix ui ci", "npm run build:ui", "npm --prefix ui start", "UAOS_ITERATION", "startServer",
       "npm run validate:all", "npm run test:database", "npm run test:browser", "UAOS_BROWSER_BIN"]) expect(guide).toContain(command);
-    const coverage = JSON.parse(read(".planning/phases/UAOS-08-streaming-angular-ui/08-UI-PROBE.json"));
+    const coverage = JSON.parse(read(".planning/milestones/v1.0-phases/UAOS-08-streaming-angular-ui/08-UI-PROBE.json"));
     expect(coverage.coverage).toMatchObject({ applicable: 30, resolved: 30, unresolved: 0, unclassified: 0 });
     expect(read("docs/architecture/decisions/ADR-0012-isolated-angular-build.md")).toContain("architectural review pending");
   });
@@ -484,7 +484,7 @@ describe("Iteration 8 review evidence", () => {
 describe("Iteration 9 review evidence", () => {
   const evidence = "docs/reviews/ITERATION-09-evidence.md";
   it("traces guard scope and eight policy/approval/audit/recovery boundaries to executable evidence", () => {
-    const requirements = rows(read(".planning/REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 9");
+    const requirements = rows(read(".planning/milestones/v1.0-REQUIREMENTS.md"), "Traceability").filter((row) => row[1] === "Phase 9");
     const coverage = rows(read(evidence), "Requirement traceability");
     expect(coverage.map((row) => row[0])).toEqual(["GUARD-01"]);
     expect(coverage.map((row) => row[0])).toEqual(requirements.map((row) => row[0]));
@@ -502,7 +502,7 @@ describe("Iteration 9 review evidence", () => {
       "'approve'", "'deny'", "'execute'", "'reconcile'", "purge_expired", "npm run validate:all", "npm run test:database"]) expect(read(guide)).toContain(command);
     const adr = "docs/architecture/decisions/ADR-0013-guarded-execution-and-approved-export.md";
     expect(read(adr)).toContain("architectural review pending");
-    for (const file of [guide, io, evidence, adr, ".planning/phases/UAOS-09-guardrails-approval/09-THREAT-MODEL.md"]) {
+    for (const file of [guide, io, evidence, adr, ".planning/milestones/v1.0-phases/UAOS-09-guardrails-approval/09-THREAT-MODEL.md"]) {
       for (const match of read(file).matchAll(/\]\(([^)]+)\)/gu)) {
         const target = match[1]!;
         if (/^(?:https?:|#)/u.test(target)) continue;

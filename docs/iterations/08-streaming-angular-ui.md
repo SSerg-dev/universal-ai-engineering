@@ -66,7 +66,7 @@ Each browser run writes a fresh owner directory under ignored .uaos/ui-browser, 
 - Inject conflicting duplicates, a future cursor, another run ID, a changed tool call ID, or a new event after terminal. Explain why the reducer must reject each while exact duplicate replay stays idempotent.
 - Hold a noncooperative executor past the watchdog. Prove it cannot reopen a terminal or evade the eight-underlying-execution cap through repeated timeouts.
 - Make a socket apply backpressure. Prove the publisher does not await it or accumulate an unbounded application queue, then recover through replay.
-- Reproduce the [real focus race](../../.planning/phases/UAOS-08-streaming-angular-ui/08-02-BROWSER-RED.md): why did an early jsdom test pass while Chrome ignored focus on a still-disabled textarea?
+- Reproduce the [real focus race](../../.planning/milestones/v1.0-phases/UAOS-08-streaming-angular-ui/08-02-BROWSER-RED.md): why did an early jsdom test pass while Chrome ignored focus on a still-disabled textarea?
 - Replace the transport adapter while preserving strict ordering, terminal semantics, content privacy, and the pure UI reducer. Do not move execution into a component.
 
 ## Boundaries and limits

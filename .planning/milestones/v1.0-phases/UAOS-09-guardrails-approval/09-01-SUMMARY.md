@@ -10,7 +10,7 @@ approval: pending
 
 # Policy and Approval Contract Checkpoint
 
-[ADR-0013](../../../docs/architecture/decisions/ADR-0013-guarded-execution-and-approved-export.md) selects a host-owned bounded policy, required metadata audit, optional shared-loop checkpoints, and one consequential effect: export of an exact prepared grounded answer to a fixed local Markdown destination. Approval is a separate operator command bound to proposal digest and version. Development authorization is never runtime approval.
+[ADR-0013](../../../../docs/architecture/decisions/ADR-0013-guarded-execution-and-approved-export.md) selects a host-owned bounded policy, required metadata audit, optional shared-loop checkpoints, and one consequential effect: export of an exact prepared grounded answer to a fixed local Markdown destination. Approval is a separate operator command bound to proposal digest and version. Development authorization is never runtime approval.
 
 Strict schemas and framework-free ports cover private preparation leases, public proposal views, decisions, CAS transitions, expiry, safe receipts and uncertain publication. Expired workers cannot complete ordinary transitions; recovery can only record safe failure/uncertainty or a positively verified existing receipt. No database/filesystem atomic transaction or automatic retry is claimed. The sealed fixture has revision `83352b220fd36d3fc6b063c135549dbfb8180a11d097a4fc9264499023769a52`.
 

@@ -37,7 +37,7 @@ The adapter normalizes consent, context, negotiation, metadata, argument, result
 
 ## Acceptance
 
-The [Phase 3 plan](../../../.planning/phases/UAOS-03-mcp-boundary/03-01-PLAN.md) defines contracts before SDK installation and adapter code. Tests must prove denied consent performs zero session work, altered metadata prevents calls, annotations cannot grant access, result/correlation mismatches fail closed, cancellation closes the session, child shutdown completes, and a real pinned stdio exchange runs through CLI and HTTP while earlier iterations remain green.
+The [Phase 3 plan](../../../.planning/milestones/v1.0-phases/UAOS-03-mcp-boundary/03-01-PLAN.md) defines contracts before SDK installation and adapter code. Tests must prove denied consent performs zero session work, altered metadata prevents calls, annotations cannot grant access, result/correlation mismatches fail closed, cancellation closes the session, child shutdown completes, and a real pinned stdio exchange runs through CLI and HTTP while earlier iterations remain green.
 
 ## References
 

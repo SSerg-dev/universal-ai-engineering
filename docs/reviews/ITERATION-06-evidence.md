@@ -16,7 +16,7 @@ The user's continuing roadmap implementation authorization covers this work. Pas
 
 ## Implementation
 
-[ADR-0008](../architecture/decisions/ADR-0008-deterministic-evaluation.md) defines dataset/scorer revisions, six dimensions, applicability/coverage, safe reports, and awaited persistence. The [I/O contract](../architecture/evaluation-io.md) defines actual host observation, immutable publication, CLI semantics, and platform limits. Earlier [contracts](../../.planning/phases/UAOS-06-evaluation-system/06-01-SUMMARY.md) and [scorer checkpoint](../../.planning/phases/UAOS-06-evaluation-system/06-02-SCORER-EVIDENCE.md) retain their historical verification and remaining-work state.
+[ADR-0008](../architecture/decisions/ADR-0008-deterministic-evaluation.md) defines dataset/scorer revisions, six dimensions, applicability/coverage, safe reports, and awaited persistence. The [I/O contract](../architecture/evaluation-io.md) defines actual host observation, immutable publication, CLI semantics, and platform limits. Earlier [contracts](../../.planning/milestones/v1.0-phases/UAOS-06-evaluation-system/06-01-SUMMARY.md) and [scorer checkpoint](../../.planning/milestones/v1.0-phases/UAOS-06-evaluation-system/06-02-SCORER-EVIDENCE.md) retain their historical verification and remaining-work state.
 
 The [dataset](../../fixtures/evaluations/internal-docs.v1.json) is internal-docs@1.0.0 with canonical revision 1d04a965af0ff9b85355dbaaa5df72089a8c4971dc4b1155fc3178aaf9e931d2. It covers answered, abstained, and expected-denial cases. The compiled runtime bundles its JSON dependency. [The guide](../iterations/06-evaluation-system.md) reproduces CLI execution, safe report/journal inspection, known regression, and failure exercises. No package or lockfile was changed.
 
@@ -52,7 +52,7 @@ Before documentation closure, full validation passed 298 tests in 32 files, stri
 
 The offline known regression fails grounding while schema and fixture journal metadata remain valid. The live post-execution corruption fixture fails grounding and evidence against its unchanged persisted journal. Expected TOOL_FAILURE is a passing outcome only for the explicitly denied case; a harness exception fails safe checks without exposing exception text.
 
-The retained [RED record](../../.planning/phases/UAOS-06-evaluation-system/06-02-EVIDENCE-RED.json) captures the missing-run.started finding and correction. Final closure passed 300 tests in 32 files in 23.67 seconds, strict project/core typecheck, build, package integrity, internal links, EVAL-01 traceability, and seven threat boundaries. The last separate real-database verification passed 22 tests in three files in 10.60 seconds and removed its owned container. Earlier contract/core checkpoint numbers remain historical.
+The retained [RED record](../../.planning/milestones/v1.0-phases/UAOS-06-evaluation-system/06-02-EVIDENCE-RED.json) captures the missing-run.started finding and correction. Final closure passed 300 tests in 32 files in 23.67 seconds, strict project/core typecheck, build, package integrity, internal links, EVAL-01 traceability, and seven threat boundaries. The last separate real-database verification passed 22 tests in three files in 10.60 seconds and removed its owned container. Earlier contract/core checkpoint numbers remain historical.
 
 ## Findings and limits
 

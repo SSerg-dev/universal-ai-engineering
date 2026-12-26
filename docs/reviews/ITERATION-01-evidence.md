@@ -18,7 +18,7 @@ The user subsequently approved the completed Phase 1 and authorized continuation
 
 ## Reproduction
 
-Use Node.js 24 first on PATH from the repository root. The verified runtime is 24.22.1. The installed package publications and categories match the unique human-accepted tuple record in [Plan 01-02](../../.planning/phases/UAOS-01-typed-agent-loop/01-02-SUMMARY.md).
+Use Node.js 24 first on PATH from the repository root. The verified runtime is 24.22.1. The installed package publications and categories match the unique human-accepted tuple record in [Plan 01-02](../../.planning/milestones/v1.0-phases/UAOS-01-typed-agent-loop/01-02-SUMMARY.md).
 
 | Package | Version | Category |
 |---|---|---|
@@ -48,7 +48,7 @@ The complete [learner walkthrough](../iterations/01-typed-agent-loop.md) include
 | npm run build | Passed and emitted executable JavaScript under dist |
 | npm run validate | Passed all four gates in order with failure propagation |
 
-The final validate result and count are recorded after the closure checks in [01-VALIDATION](../../.planning/phases/UAOS-01-typed-agent-loop/01-VALIDATION.md). Plan 01-08 passed 85 tests in 12 files before the evidence integrity suite was added. CLI/HTTP success reports two model calls and one tool call. A healthy successful journal has eight strictly validated records, ordered sequence numbers, and one terminal event.
+The final validate result and count are recorded after the closure checks in [01-VALIDATION](../../.planning/milestones/v1.0-phases/UAOS-01-typed-agent-loop/01-VALIDATION.md). Plan 01-08 passed 85 tests in 12 files before the evidence integrity suite was added. CLI/HTTP success reports two model calls and one tool call. A healthy successful journal has eight strictly validated records, ordered sequence numbers, and one terminal event.
 
 ## Requirement traceability
 
@@ -88,7 +88,7 @@ Each row references the existing unique threat identity from the execution plans
 
 ## Findings and limitations
 
-F-HTTP-01 is resolved. Real HTTP body completion previously returned 499 because the pinned framework signal subscribed to IncomingMessage close. The adapter now cancels only on incomplete request close or unfinished response close. Both normal completion and active-client disconnect have real socket regression tests. The plan's literal request.signal integration was replaced by an adapter-owned caller signal while preserving the application port and D-14 semantics. See [01-08 evidence](../../.planning/phases/UAOS-01-typed-agent-loop/01-08-SUMMARY.md).
+F-HTTP-01 is resolved. Real HTTP body completion previously returned 499 because the pinned framework signal subscribed to IncomingMessage close. The adapter now cancels only on incomplete request close or unfinished response close. Both normal completion and active-client disconnect have real socket regression tests. The plan's literal request.signal integration was replaced by an adapter-owned caller signal while preserving the application port and D-14 semantics. See [01-08 evidence](../../.planning/milestones/v1.0-phases/UAOS-01-typed-agent-loop/01-08-SUMMARY.md).
 
 F-CLI-01 is resolved. Repeated full compilation inside individual five-second CLI tests caused timing failures on a busy host. The smoke suite builds once in its setup hook and retains all child-process behavior checks.
 

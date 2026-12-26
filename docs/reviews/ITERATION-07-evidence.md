@@ -16,7 +16,7 @@ Continuing implementation authorization is not architectural approval or stabili
 
 ## Implementation
 
-[ADR-0009](../architecture/decisions/ADR-0009-safe-observability.md) defines privacy, correlation, timing, optional failure, and diagnosis semantics. [ADR-0010](../architecture/decisions/ADR-0010-bounded-telemetry-batches.md) records the measured live per-line synchronization failure and batch correction under the original 250 ms budget. The [guide](../iterations/07-observability.md) reproduces CLI/HTTP execution, database-free inspection, state/evaluation links, failure diagnosis, and hard exercises. The historical [buffer checkpoint](../../.planning/phases/UAOS-07-observability/07-02-BUFFER-EVIDENCE.md) and [live RED record](../../.planning/phases/UAOS-07-observability/07-02-LIVE-RED.md) retain incremental findings.
+[ADR-0009](../architecture/decisions/ADR-0009-safe-observability.md) defines privacy, correlation, timing, optional failure, and diagnosis semantics. [ADR-0010](../architecture/decisions/ADR-0010-bounded-telemetry-batches.md) records the measured live per-line synchronization failure and batch correction under the original 250 ms budget. The [guide](../iterations/07-observability.md) reproduces CLI/HTTP execution, database-free inspection, state/evaluation links, failure diagnosis, and hard exercises. The historical [buffer checkpoint](../../.planning/milestones/v1.0-phases/UAOS-07-observability/07-02-BUFFER-EVIDENCE.md) and [live RED record](../../.planning/milestones/v1.0-phases/UAOS-07-observability/07-02-LIVE-RED.md) retain incremental findings.
 
 ## Requirement traceability
 
