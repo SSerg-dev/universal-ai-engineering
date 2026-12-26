@@ -203,7 +203,8 @@ try {
   step = "document-upload-preview-confirm";
   const uploadPath = join(evidenceRoot, "nebula-recovery.txt");
   await writeFile(uploadPath, "Nebula recovery\n\nNebula recovery code is ORBIT-42.\n", { flag: "wx" });
-  await evaluate("document.querySelector('.library-panel').open=true");
+  await evaluate("document.querySelector('.library-summary').click()");
+  await wait("document.querySelector('.library-panel').open");
   await wait("!!document.querySelector('#document-file') && !document.querySelector('#document-file').disabled");
   await command("DOM.enable");
   const { root: dom } = await command("DOM.getDocument");

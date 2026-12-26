@@ -20,6 +20,17 @@ describe("Document upload confirmation UI", () => {
   it("does not upload or list automatically before the library is opened", () => {
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher); setup(); expect(fetcher).not.toHaveBeenCalled();
   });
+  it("presents a descriptive native disclosure and keeps the document library closed by default", () => {
+    const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
+    const { root } = setup();
+    const details = root.querySelector<HTMLDetailsElement>(".library-panel")!;
+    const summary = details.querySelector("summary")!;
+    expect(details.open).toBe(false);
+    expect(summary.querySelector("strong")?.textContent?.trim()).toBe("Мои документы");
+    expect(summary.textContent).toContain("Markdown и TXT");
+    expect(summary.querySelector("svg")?.closest("[aria-hidden=true]")).not.toBeNull();
+    expect(fetcher).not.toHaveBeenCalled();
+  });
   it("exposes an accessible file picker button and delegates its activation to the native file input", () => {
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
     const { component, fixture, root } = setup();
@@ -76,6 +87,7 @@ describe("Document upload confirmation UI", () => {
     expect(fetcher).toHaveBeenCalledOnce();
     expect(fetcher.mock.calls[0]![0]).toContain("/list");
     expect(root.querySelector(".library-list")?.textContent).toContain("nebula.md");
+    expect(root.querySelector(".library-entry-badge.active")?.textContent).toContain("Участвует в поиске");
   });
   it("disables a document and refreshes its actual server state", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response('{"ok":true}')).mockResolvedValueOnce(new Response(JSON.stringify([{ ...entry, active: false }])));

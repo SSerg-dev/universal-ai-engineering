@@ -11,7 +11,13 @@ export async function documentRequest(action: string, body: unknown = {}) {
 @Component({ selector: "uaos-document-library", standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
   <details class="panel library-panel" (toggle)="opened($event)">
-    <summary><strong>Мои документы · загрузить Markdown / TXT</strong></summary>
+    <summary class="library-summary">
+      <span class="library-summary-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg>
+      </span>
+      <span class="library-summary-copy"><strong>Мои документы</strong><span>Загружайте файлы Markdown и TXT, чтобы задавать вопросы по ним</span></span>
+      <svg class="library-summary-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
     <p class="text-muted">Один UTF-8 файл .md или .txt до 256 КБ и 64 000 символов. Сначала проверьте текст, затем подтвердите добавление. Оригинал сохраняется локально.</p>
     <p class="text-muted">Временный учебный просмотр удаляет базу после остановки. Для сохранения документов между запусками используйте постоянную локальную базу.</p>
     <div class="file-picker">
@@ -33,7 +39,11 @@ export async function documentRequest(action: string, body: unknown = {}) {
     @if (!entries().length) { <p class="text-muted">Добавленных документов пока нет. Учебные примеры доступны отдельно.</p> }
     <ul class="library-list">
       @for (entry of entries(); track entry.documentId) {
-        <li><strong>{{ entry.title }}</strong><p class="text-muted">{{ entry.fileName }} · {{ entry.active ? 'Участвует в поиске' : 'Отключён от новых поисков' }}</p>
+        <li>
+          <div class="library-entry-heading">
+            <div class="library-entry-copy"><strong>{{ entry.title }}</strong><p class="text-muted">{{ entry.fileName }}</p></div>
+            <span class="library-entry-badge" [class.active]="entry.active">{{ entry.active ? 'Участвует в поиске' : 'Отключён от новых поисков' }}</span>
+          </div>
           <div class="library-actions"><button type="button" [disabled]="busy()" (click)="read(entry)">Открыть источник</button>
           @if (entry.active) { <button type="button" [disabled]="busy()" (click)="disable(entry)">Отключить от поиска</button> }</div>
         </li>
