@@ -95,8 +95,9 @@ dd { margin: 0 0 8px; overflow-wrap: anywhere; }
 .page-footer { text-align: center; margin-top: 32px; }
 .library-panel { display: block; margin-bottom: 24px; }
 .library-panel > p, .library-message, .library-preview { margin-block: 16px; }
-.file-label { display: block; margin-top: 16px; margin-bottom: 8px; font-weight: 600; }
-.library-panel input[type=file] { display: block; max-width: 100%; min-height: 48px; }
+.file-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
+.file-picker input[hidden] { display: none; }
+.document-picker { min-height: 48px; }
 .library-panel .panel-heading { margin-top: 24px; }
 .library-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; border: 1px solid var(--color-outline); border-radius: 8px; padding: 16px; margin-block: 16px; font-family: inherit; }
 .library-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

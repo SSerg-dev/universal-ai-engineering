@@ -69,7 +69,13 @@ try {
   await mkdir(dirname(evidenceRoot), { recursive: true }); await mkdir(evidenceRoot);
   profile = await mkdtemp(join(tmpdir(), "uaos-browser-"));
   await writeFile(join(profile, "uaos-owner.json"), JSON.stringify({ owner }), { flag: "wx" });
-  const options = { databaseUrl, fixtureRoot: join(root, "fixtures/docs"), indexId: `browser-${owner}`,
+  // Keep browser verification deterministic even when an operator adds local documents to fixtures/docs.
+  const fixtureRoot = join(evidenceRoot, "controlled-fixtures");
+  await mkdir(fixtureRoot);
+  for (const name of ["agentic-os.md", "execution-journal.md", "ports-and-adapters.md"]) {
+    await writeFile(join(fixtureRoot, name), await readFile(join(root, "fixtures/docs", name)), { flag: "wx" });
+  }
+  const options = { databaseUrl, fixtureRoot, indexId: `browser-${owner}`,
     journalRoot: join(evidenceRoot, "journal"), telemetryRoot: join(evidenceRoot, "telemetry"), reportRoot: join(evidenceRoot, "reports") };
   step = "fixture-ingestion"; await ingestFixtures(options, new AbortController().signal);
   const execution = createStreamingExecution(options);
@@ -202,13 +208,28 @@ try {
   await command("DOM.enable");
   const { root: dom } = await command("DOM.getDocument");
   const { nodeId } = await command("DOM.querySelector", { nodeId: dom.nodeId, selector: "#document-file" });
+  assert(await evaluate("document.querySelector('.document-picker').textContent.trim()==='Выбрать документ' && document.querySelector('.document-picker').getBoundingClientRect().height>=48 && getComputedStyle(document.querySelector('#document-file')).display==='none'"));
+  const { node } = await command("DOM.describeNode", { nodeId });
+  let chooser;
+  const stopChooser = cdp.on("Page.fileChooserOpened", (event) => { chooser = event; });
+  await command("Page.setInterceptFileChooserDialog", { enabled: true });
+  await evaluate("document.querySelector('.document-picker').click()");
+  await until(() => !!chooser);
+  assert.equal(chooser.backendNodeId, node.backendNodeId);
   await command("DOM.setFileInputFiles", { nodeId, files: [uploadPath] });
+  await command("Page.setInterceptFileChooserDialog", { enabled: false }); stopChooser();
   await wait("document.querySelector('.library-preview pre')?.textContent.includes('ORBIT-42')");
   assert.equal((await runtime.documents.list(new AbortController().signal)).length, 0);
   await evaluate("[...document.querySelectorAll('.library-actions button')].find(x=>x.textContent.includes('Подтвердить')).click()");
   await wait("document.querySelector('.library-list')?.textContent.includes('Участвует в поиске')");
   const uploaded = (await runtime.documents.list(new AbortController().signal))[0];
   assert(uploaded?.active);
+  const listRequests = () => network.filter(({ method, url }) => method === "POST" && new URL(url).pathname === "/api/v1/documents/list").length;
+  const previousLists = listRequests();
+  await wait("!!document.querySelector('.library-refresh') && !document.querySelector('.library-refresh').disabled");
+  await evaluate("document.querySelector('.library-refresh').click()");
+  await until(() => listRequests() === previousLists + 1);
+  await wait("!document.querySelector('.library-refresh').disabled && document.querySelector('.library-list')?.textContent.includes('nebula-recovery.txt')");
   await submit("Nebula recovery code"); await ready();
   assert(await evaluate("[...document.querySelectorAll('.source-card blockquote')].some(x=>x.textContent.includes('ORBIT-42'))"));
   const uploadedRun = await evaluate("document.querySelector('.run-details dd').textContent.trim()");

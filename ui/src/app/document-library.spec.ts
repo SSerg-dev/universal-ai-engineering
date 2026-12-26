@@ -1,23 +1,41 @@
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DocumentLibraryComponent } from "./document-library";
+import { TEXT_UPLOAD_MAX_BYTES } from "../../../src/domain/document-library-contracts.js";
 
 const content = "# Nebula\n\n<img src=x onerror=alert(1)> Nebula recovery ORBIT-42.";
 const documentId = `upload-${"a".repeat(64)}`, revision = "a".repeat(64);
-const preview = { document: { documentId, revision, title: "Nebula", content }, fileName: "nebula.md", originalBytes: 60 };
+const preview = { document: { documentId, revision, title: "Nebula", content }, fileName: "nebula.md", originalBytes: new TextEncoder().encode(content).length, sourceLocations: [{ kind: "document", label: "Document", start: 0, end: content.length }] };
 const entry = { documentId, revision, title: "Nebula", fileName: "nebula.md", active: true };
 function setup() {
   TestBed.configureTestingModule({ imports: [DocumentLibraryComponent] });
   const fixture = TestBed.createComponent(DocumentLibraryComponent); fixture.detectChanges();
   return { fixture, component: fixture.componentInstance, root: fixture.nativeElement as HTMLElement };
 }
-function selection(name = "nebula.md", size = 60) {
+function selection(name = "nebula.md", size = new TextEncoder().encode(content).length) {
   return { target: { files: [{ name, size, arrayBuffer: async () => new TextEncoder().encode(content).buffer }], value: "" } } as unknown as Event;
 }
 afterEach(() => { vi.unstubAllGlobals(); TestBed.resetTestingModule(); });
 describe("Document upload confirmation UI", () => {
   it("does not upload or list automatically before the library is opened", () => {
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher); setup(); expect(fetcher).not.toHaveBeenCalled();
+  });
+  it("exposes an accessible file picker button and delegates its activation to the native file input", () => {
+    const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
+    const { component, fixture, root } = setup();
+    const button = root.querySelector<HTMLButtonElement>(".document-picker")!;
+    const input = root.querySelector<HTMLInputElement>("#document-file")!;
+    expect(button).not.toBeNull();
+    expect(button.textContent?.trim()).toBe("Выбрать документ");
+    expect(button.type).toBe("button");
+    expect(input.hidden).toBe(true);
+    const openPicker = vi.spyOn(input, "click").mockImplementation(() => {});
+    button.click();
+    expect(openPicker).toHaveBeenCalledOnce();
+    expect(fetcher).not.toHaveBeenCalled();
+    component.busy.set(true); fixture.detectChanges();
+    expect(button.disabled).toBe(true); expect(input.disabled).toBe(true);
+    button.click(); expect(openPicker).toHaveBeenCalledOnce();
   });
   it("previews escaped text without indexing and confirms only explicitly", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(preview)))
@@ -34,7 +52,7 @@ describe("Document upload confirmation UI", () => {
   it("rejects unsupported and oversized files before a request", async () => {
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher); const { component } = setup();
     await component.select(selection("notes.pdf")); expect(component.message()).toContain(".md");
-    await component.select(selection("notes.txt", 262145)); expect(fetcher).not.toHaveBeenCalled();
+    await component.select(selection("notes.txt", TEXT_UPLOAD_MAX_BYTES + 1)); expect(fetcher).not.toHaveBeenCalled();
   });
   it("cancels a preview without publishing it", async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(preview))); vi.stubGlobal("fetch", fetcher);
@@ -45,6 +63,19 @@ describe("Document upload confirmation UI", () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(preview))).mockResolvedValueOnce(new Response("private exception", { status: 500 }));
     vi.stubGlobal("fetch", fetcher); const { component } = setup(); await component.select(selection()); await component.confirm();
     expect(component.preview()).not.toBeNull(); expect(component.message()).not.toContain("private"); expect(component.busy()).toBe(false);
+  });
+  it("refreshes the indexed document list through the visible update button", async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify([entry])));
+    vi.stubGlobal("fetch", fetcher);
+    const { fixture, component, root } = setup();
+    const button = root.querySelector<HTMLButtonElement>(".library-refresh")!;
+    expect(button.textContent?.trim()).toBe("Обновить список");
+    button.click();
+    await vi.waitFor(() => expect(component.entries()).toEqual([entry]));
+    fixture.detectChanges();
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(fetcher.mock.calls[0]![0]).toContain("/list");
+    expect(root.querySelector(".library-list")?.textContent).toContain("nebula.md");
   });
   it("disables a document and refreshes its actual server state", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response('{"ok":true}')).mockResolvedValueOnce(new Response(JSON.stringify([{ ...entry, active: false }])));

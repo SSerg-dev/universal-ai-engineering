@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from "@angular/core";
-import { LibraryDocumentSchema, LibraryListSchema, UPLOAD_MAX_BYTES, UploadPreviewSchema, type LibraryEntry, type UploadPreview } from "../../../src/domain/document-library-contracts.js";
+import { LibraryDocumentSchema, LibraryListSchema, TEXT_UPLOAD_MAX_BYTES, UploadPreviewSchema, type LibraryEntry, type UploadPreview } from "../../../src/domain/document-library-contracts.js";
 
 export async function documentRequest(action: string, body: unknown = {}) {
   const response = await fetch(`/api/v1/documents/${action}`, { method: "POST", headers: { "content-type": "application/json" },
@@ -14,8 +14,11 @@ export async function documentRequest(action: string, body: unknown = {}) {
     <summary><strong>Мои документы · загрузить Markdown / TXT</strong></summary>
     <p class="text-muted">Один UTF-8 файл .md или .txt до 256 КБ и 64 000 символов. Сначала проверьте текст, затем подтвердите добавление. Оригинал сохраняется локально.</p>
     <p class="text-muted">Временный учебный просмотр удаляет базу после остановки. Для сохранения документов между запусками используйте постоянную локальную базу.</p>
-    <label class="file-label" for="document-file">Выберите документ</label>
-    <input id="document-file" type="file" accept=".md,.txt,text/plain,text/markdown" [disabled]="busy()" (change)="select($event)">
+    <div class="file-picker">
+      <button class="primary document-picker" type="button" [disabled]="busy()" (click)="documentFile.click()">Выбрать документ</button>
+      <input #documentFile id="document-file" type="file" accept=".md,.txt,text/plain,text/markdown" hidden [disabled]="busy()" (change)="select($event)">
+      <span class="text-muted">.md или .txt · до 256 КБ</span>
+    </div>
     @if (message()) { <p class="library-message" role="alert">{{ message() }}</p> }
     @if (preview(); as draft) {
       <section aria-labelledby="preview-title" class="library-preview">
@@ -26,7 +29,7 @@ export async function documentRequest(action: string, body: unknown = {}) {
         <button type="button" [disabled]="busy()" (click)="discard()">Отменить</button></div>
       </section>
     }
-    <div class="panel-heading"><h3>Загруженные документы</h3><button type="button" [disabled]="busy()" (click)="refresh()">Обновить список</button></div>
+    <div class="panel-heading"><h3>Загруженные документы</h3><button class="primary library-refresh" type="button" [disabled]="busy()" (click)="refresh()">Обновить список</button></div>
     @if (!entries().length) { <p class="text-muted">Добавленных документов пока нет. Учебные примеры доступны отдельно.</p> }
     <ul class="library-list">
       @for (entry of entries(); track entry.documentId) {
@@ -64,7 +67,7 @@ export class DocumentLibraryComponent {
     const input = event.target as HTMLInputElement, file = input.files?.[0];
     this.discard(); if (!file) return;
     await this.#operation(async () => {
-      if (file.size === 0 || file.size > UPLOAD_MAX_BYTES || !/\.(?:md|txt)$/iu.test(file.name)) throw new Error("Выберите непустой .md или .txt размером до 256 КБ.");
+      if (file.size === 0 || file.size > TEXT_UPLOAD_MAX_BYTES || !/\.(?:md|txt)$/iu.test(file.name)) throw new Error("Выберите непустой .md или .txt размером до 256 КБ.");
       const bytes = new Uint8Array(await file.arrayBuffer());
       let binary = ""; for (const byte of bytes) binary += String.fromCharCode(byte);
       const selected = { fileName: file.name, base64: btoa(binary) };
