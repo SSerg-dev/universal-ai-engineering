@@ -48,7 +48,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 **Plans:** 2 planned
 
-- [ ] 12-01 — Implement approved-domain composition and migrate the internal-documentation behavior into an optional example.
+- [x] 12-01 — Implement approved-domain composition and migrate the offline internal-documentation behavior into an optional example.
 - [ ] 12-02 — Add a QA example and prove cross-domain engine conformance, isolation and interface parity.
 
 ### Phase 13: Task Analyzer and Universal Workbench
@@ -108,7 +108,7 @@ Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase stat
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 11. Engine, Capability and Domain Contracts | 2/2 | Complete | 2026-12-26 |
-| 12. Domain Composition and Conformance | 0/2 | Not started | — |
+| 12. Domain Composition and Conformance | 1/2 | In Progress | — |
 | 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
 | 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |
 

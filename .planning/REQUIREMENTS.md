@@ -95,9 +95,9 @@ Complete means that the assigned phase implementation and automated verification
 | DOM-01 | Phase 11 | Complete |
 | DOM-02 | Phase 11 | Complete |
 | DOM-03 | Phase 11 | Complete |
-| COMP-01 | Phase 12 | Pending |
-| COMP-02 | Phase 12 | Pending |
-| COMP-03 | Phase 12 | Pending |
+| COMP-01 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
+| COMP-02 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
+| COMP-03 | Phase 12 | Offline example verified in 12-01; review pending |
 | COMP-04 | Phase 12 | Pending |
 | BLUE-01 | Phase 13 | Pending |
 | BLUE-02 | Phase 13 | Pending |
