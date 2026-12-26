@@ -6,7 +6,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 ## Phases
 
-- [ ] **Phase 11: Engine, Capability and Domain Contracts** — Define the stable engine boundary, capability catalog, strict domain definitions and deterministic compatibility analysis.
+- [x] **Phase 11: Engine, Capability and Domain Contracts** — Define the stable engine boundary, capability catalog, strict domain definitions and deterministic compatibility analysis.
 - [ ] **Phase 12: Domain Composition and Conformance** — Compose approved domains through one runtime and prove reuse with documentation and QA examples.
 - [ ] **Phase 13: Task Analyzer and Universal Workbench** — Convert a task description into a non-executable draft blueprint and expose the same governed state through CLI, HTTP and Angular.
 - [ ] **Phase 14: Consolidation, Removal and Evidence** — Retire proven legacy runtime paths, preserve history and close the milestone with reproducible review evidence.
@@ -26,12 +26,12 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 3. A deterministic compatibility analyzer reports admitted, missing, conflicting and unnecessary capabilities and fails closed on unsupported needs.
 4. Existing capabilities are inventoried against the new contracts without silently expanding permissions or claiming approval.
 
-**Plans:** 1/2 plans executedned
+**Plans:** 2/2 plans executed and automatically verified
 **Wave 1**
 - [x] 11-01 — Define dependency boundaries and verify strict capability and domain preparation contracts.
 
-**Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 11-02 — Implement and verify domain/capability schemas, catalog and compatibility core with deterministic tests.
+**Wave 2**
+- [x] 11-02 — Implement and verify domain/capability schemas, catalog and compatibility core with deterministic tests.
 
 ### Phase 12: Domain Composition and Conformance
 
@@ -105,7 +105,7 @@ Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase stat
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 11. Engine, Capability and Domain Contracts | 1/2 | In Progress | — |
+| 11. Engine, Capability and Domain Contracts | 2/2 | Complete (implementation; approval pending) | 2026-12-26 |
 | 12. Domain Composition and Conformance | 0/2 | Not started | — |
 | 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
 | 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |

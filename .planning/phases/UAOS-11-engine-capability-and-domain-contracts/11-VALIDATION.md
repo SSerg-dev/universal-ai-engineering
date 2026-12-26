@@ -1,7 +1,7 @@
 ---
 phase: "11"
 slug: "engine-capability-and-domain-contracts"
-status: draft
+status: validated
 nyquist_compliant: false
 wave_0_complete: true
 created: "2026-12-03"
@@ -45,7 +45,9 @@ None. Human approval of the architecture remains a separate post-implementation 
 
 ## Validation Sign-Off
 
-- [ ] Focused commands have non-zero/zero-test failure directions.
-- [ ] All nine Phase 11 requirements are covered.
-- [ ] Full suite is green on Node.js 26.x.
-- [ ] Architecture review and human approval remain pending until explicitly recorded.
+- [x] Focused commands have non-zero/zero-test failure directions.
+- [x] All nine Phase 11 requirements are covered.
+- [x] Full suite is green on Node.js 26.x.
+- [x] Architecture review and human approval remain pending until explicitly recorded.
+
+Final evidence: 39 focused tests in 5 files and full validation with 516 tests in 61 files passed on Node.js 26.11.1; see [11-VERIFICATION.md](11-VERIFICATION.md). Nyquist compliance has not been separately audited. The implementation verification is not human approval.

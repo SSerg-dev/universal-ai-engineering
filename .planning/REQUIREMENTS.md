@@ -11,21 +11,21 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 ### Engine Boundaries
 
-- [ ] **ENG-01**: Developer can compile and test the stable engine without importing any domain definition, provider SDK, Fastify, Angular, PostgreSQL client or MCP transport.
-- [ ] **ENG-02**: Developer can validate and prepare a domain through one typed engine entry point without selecting a historical course iteration or causing runtime effects.
-- [ ] **ENG-03**: Existing tool, retrieval, state, evaluation, streaming and guard behavior is represented by explicit optional capability descriptors without promoting historical review states.
+- [x] **ENG-01**: Developer can compile and test the stable engine without importing any domain definition, provider SDK, Fastify, Angular, PostgreSQL client or MCP transport.
+- [x] **ENG-02**: Developer can validate and prepare a domain through one typed engine entry point without selecting a historical course iteration or causing runtime effects.
+- [x] **ENG-03**: Existing tool, retrieval, state, evaluation, streaming and guard behavior is represented by explicit optional capability descriptors without promoting historical review states.
 
 ### Capability Catalog
 
-- [ ] **CAP-01**: Developer can register a capability with a stable ID, version, required ports, provided contracts, configuration schema and risk metadata.
-- [ ] **CAP-02**: Operator receives a deterministic compatibility report listing admitted, missing, conflicting and unnecessary capabilities before composition.
-- [ ] **CAP-03**: Unsupported adapter or permission needs fail closed as explicit gaps rather than fabricated support.
+- [x] **CAP-01**: Developer can register a capability with a stable ID, version, required ports, provided contracts, configuration schema and risk metadata.
+- [x] **CAP-02**: Operator receives a deterministic compatibility report listing admitted, missing, conflicting and unnecessary capabilities before composition.
+- [x] **CAP-03**: Unsupported adapter or permission needs fail closed as explicit gaps rather than fabricated support.
 
 ### Domain Definitions
 
-- [ ] **DOM-01**: Developer can define a task domain through a strict versioned DomainDefinition containing purpose, inputs, capabilities, tool bindings, policies, evaluations and UI terminology.
-- [ ] **DOM-02**: Invalid, unknown-version, over-budget or internally inconsistent domain definitions are rejected before runtime effects.
-- [ ] **DOM-03**: Approved domain definitions have a content identity and immutable revision that bind composition, execution evidence and evaluations.
+- [x] **DOM-01**: Developer can define a task domain through a strict versioned DomainDefinition containing purpose, inputs, capabilities, tool bindings, policies, evaluations and UI terminology.
+- [x] **DOM-02**: Invalid, unknown-version, over-budget or internally inconsistent domain definitions are rejected before runtime effects.
+- [x] **DOM-03**: Approved domain definitions have a content identity and immutable revision that bind composition, execution evidence and evaluations.
 
 ### Composition
 
@@ -82,17 +82,19 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 ## Traceability
 
+Complete means that the assigned phase implementation and automated verification are finished, not that human approval or stability is granted. Phase 11 confirms revision identity and compatibility; actual approved composition, execution and evaluation evidence binding is verified in subsequent phases.
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ENG-01 | Phase 11 | Pending |
-| ENG-02 | Phase 11 | Pending |
-| ENG-03 | Phase 11 | Pending |
-| CAP-01 | Phase 11 | Pending |
-| CAP-02 | Phase 11 | Pending |
-| CAP-03 | Phase 11 | Pending |
-| DOM-01 | Phase 11 | Pending |
-| DOM-02 | Phase 11 | Pending |
-| DOM-03 | Phase 11 | Pending |
+| ENG-01 | Phase 11 | Complete |
+| ENG-02 | Phase 11 | Complete |
+| ENG-03 | Phase 11 | Complete |
+| CAP-01 | Phase 11 | Complete |
+| CAP-02 | Phase 11 | Complete |
+| CAP-03 | Phase 11 | Complete |
+| DOM-01 | Phase 11 | Complete |
+| DOM-02 | Phase 11 | Complete |
+| DOM-03 | Phase 11 | Complete |
 | COMP-01 | Phase 12 | Pending |
 | COMP-02 | Phase 12 | Pending |
 | COMP-03 | Phase 12 | Pending |
