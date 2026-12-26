@@ -1,9 +1,18 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const coreRoots = ["src/domain", "src/application"] as const;
+const universalModules = new Set([
+  "capability-contracts.ts",
+  "domain-definition-contracts.ts",
+  "prepare-domain.ts",
+  "capability-catalog.ts",
+  "compatibility-contracts.ts",
+  "analyze-domain-compatibility.ts",
+  "universal-engine.ts",
+]);
 const forbiddenImports = [
   "fastify",
   "@angular",
@@ -19,7 +28,7 @@ const forbiddenImports = [
 ] as const;
 
 function importedModules(source: string): string[] {
-  return [...source.matchAll(/(?:from\s+|import\s*\(|require\s*\()\s*["']([^"']+)["']/gu)]
+  return [...source.matchAll(/(?:from\s+|import\b\s*\(?|require\s*\()\s*["']([^"']+)["']/gu)]
     .map((match) => match[1])
     .filter((moduleName): moduleName is string => moduleName !== undefined);
 }
@@ -40,11 +49,13 @@ describe("core dependency boundaries", () => {
     for (const file of coreRoots.flatMap(sourceFiles)) {
       const source = readFileSync(file, "utf8");
 
-      expect(source, `${file} imports an adapter`).not.toMatch(
-        /from\s+["'][^"']*\/adapters\//u,
-      );
-
       const modules = importedModules(source);
+      for (const moduleName of modules.filter((name) => name.startsWith("."))) {
+        const target = relative(resolve("src"), resolve(dirname(file), moduleName)).replaceAll("\\", "/");
+        expect(target, `${file} imports ${moduleName}`).not.toMatch(
+          /^(?:adapters|composition|domains|examples)(?:\/|$)/u,
+        );
+      }
       for (const forbiddenImport of forbiddenImports) {
         expect(
           modules.some(
@@ -59,6 +70,12 @@ describe("core dependency boundaries", () => {
       expect(source, `${file} accesses the Node process global`).not.toMatch(
         /\bprocess\s*\./u,
       );
+
+      if (universalModules.has(file.split(/[/\\]/u).at(-1) ?? "")) {
+        expect(source, `${file} embeds a legacy domain or selector`).not.toMatch(
+          /["'`](?:internal-docs|grounded|lexical|UAOS_ITERATION)["'`]|\b(?:createIterationRuntime|IterationId)\b/u,
+        );
+      }
     }
   });
 
