@@ -12,6 +12,7 @@ import { createOfflineTaskAnalyzer } from "../../composition/create-offline-task
 import { createTelemetryInspector } from "../../composition/create-telemetry-inspector.js";
 import { StateBoundaryError } from "../../domain/state-contracts.js";
 import { EvaluationBoundaryError, EvaluationReportSchema } from "../../domain/evaluation-contracts.js";
+import { parseBoundEvaluationReport } from "../../domain/approved-evaluation-contracts.js";
 import { TelemetryBoundaryError, TelemetryDiagnosisSchema } from "../../domain/telemetry-contracts.js";
 import { GuardBoundaryError, GuardCommandSuccessSchema } from "../../domain/guard-contracts.js";
 
@@ -43,7 +44,10 @@ function defaultRuntimeFactory(): Promise<Runtime> {
       if (text.length > 1024) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
       try { approval = JSON.parse(text); } catch { throw new DomainCompositionError("DOMAIN_NOT_APPROVED"); }
     }
-    return selectApprovedDomain({ ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval, approvalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY });
+    return selectApprovedDomain({
+      ...roots, selectedId: process.env.UAOS_DOMAIN_ID, approval, approvalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY,
+      ...(process.env.UAOS_REPORT_ROOT === undefined ? {} : { reportRoot: process.env.UAOS_REPORT_ROOT }),
+    });
   }
   return createIterationRuntime({
     ...roots,
@@ -147,8 +151,10 @@ export async function runCli(options: RunCliOptions = {}): Promise<number> {
     }
     if (argv[0] === "eval") {
       try {
-        if (argv.length !== 1 || !runtime.evaluate) throw new EvaluationBoundaryError("EVALUATION_INVALID");
-        const report = EvaluationReportSchema.parse(await runtime.evaluate(controller.signal));
+        if (argv.length !== 1) throw new EvaluationBoundaryError("EVALUATION_INVALID");
+        const report = runtime.domain
+          ? parseBoundEvaluationReport(await runtime.evaluateApproved?.(controller.signal), runtime.domain)
+          : EvaluationReportSchema.parse(await runtime.evaluate?.(controller.signal));
         stdout.write(`${JSON.stringify(report)}\n`);
         return report.gate.passed ? 0 : 2;
       } catch (error) {

@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
+import { resolve } from "node:path";
 import { z } from "zod";
+import { FilesystemEvaluationReport } from "../adapters/outbound/filesystem-evaluation-report.js";
 import { Sha256ContentIdentity } from "../adapters/outbound/sha256-content-identity.js";
 import { CapabilityCatalog } from "../application/capability-catalog.js";
 import type { ModelPort, ModelRequest } from "../application/ports/model-port.js";
@@ -6,6 +9,7 @@ import type { ModelPort, ModelRequest } from "../application/ports/model-port.js
 import { defineTool } from "../application/tool-registry.js";
 import { EngineIdentifierSchema } from "../domain/capability-contracts.js";
 import type { DomainDefinitionBody } from "../domain/domain-definition-contracts.js";
+import type { ApprovedEvaluationSuite } from "../domain/approved-evaluation-contracts.js";
 import type { ToolObservation } from "../domain/tool-contracts.js";
 import { parseUniqueKeyJson } from "../domain/unique-json.js";
 import { createApprovedDomainRuntime, describeApprovedDomainProfile, DomainCompositionError } from "./create-approved-domain-runtime.js";
@@ -22,6 +26,18 @@ const toolManifest = { ...binding, adapterVersion: "1.0.1" };
 const coreProfile = { id: "qa-report-core", version: "1.0.0" };
 const ports = ["clock", "journal", "model", "tool-dispatcher"];
 const contracts = ["qa-gate-result"];
+const evaluationSuite: ApprovedEvaluationSuite = {
+  id: "qa-gate-conformance",
+  capabilityId,
+  cases: [
+    { id: "all-passed", question: '{"cases":[{"id":"login","status":"passed"}]}',
+      answer: "QA gate: PASS. Passed: 1. Failed: 0. Blocked: 0.", usage: { modelCalls: 2, toolCalls: 1 } },
+    { id: "blocked-case", question: '{"cases":[{"id":"login","status":"blocked"}]}',
+      answer: "QA gate: FAIL. Passed: 0. Failed: 0. Blocked: 1.", usage: { modelCalls: 2, toolCalls: 1 } },
+    { id: "failed-case", question: '{"cases":[{"id":"login","status":"failed"}]}',
+      answer: "QA gate: FAIL. Passed: 0. Failed: 1. Blocked: 0.", usage: { modelCalls: 2, toolCalls: 1 } },
+  ],
+};
 
 const definition: DomainDefinitionBody = {
   schemaVersion: "domain-definition-1.0", id,
@@ -30,7 +46,7 @@ const definition: DomainDefinitionBody = {
   requiredCapabilities: [capabilityId],
   toolBindings: [binding],
   policies: { allowedPermissions: [], budget },
-  evaluationBindings: [],
+  evaluationBindings: [{ id: evaluationSuite.id, capabilityId }],
   uiTerminology: { inputLabel: "QA results JSON", resultLabel: "QA gate and case counts" },
 };
 const identity = new Sha256ContentIdentity();
@@ -91,7 +107,7 @@ class QaReportModel implements ModelPort<ToolObservation> {
 }
 
 export function describeQaReportDomain() {
-  return describeApprovedDomainProfile({ selectedId: id, definition, identity, capabilities, factories: [toolManifest], coreProfile });
+  return describeApprovedDomainProfile({ selectedId: id, definition, identity, capabilities, factories: [toolManifest], coreProfile, evaluationSuite });
 }
 
 export async function createQaReportDomainRuntime(options: {
@@ -99,11 +115,22 @@ export async function createQaReportDomainRuntime(options: {
   readonly approval: unknown;
   readonly approvalPublicKey: unknown;
   readonly journalRoot: string;
+  readonly reportRoot?: string;
 }) {
   if (options.selectedId !== id) throw new DomainCompositionError("DOMAIN_SELECTION_INVALID");
   return createApprovedDomainRuntime({
-    ...options, definition, identity, capabilities, coreProfile,
+    ...options, definition, identity, capabilities, coreProfile, evaluationSuite,
     factories: [{ ...toolManifest, create: createQaTool }],
     createCore: (domain) => createLocalDomainCore(domain, options.journalRoot, new QaReportModel()),
+    evaluationOutput: {
+      nextId: () => `evaluation-${randomUUID()}`,
+      publish(report, domain, suite, signal) {
+        const reportRoot = options.reportRoot ?? resolve(process.cwd(), ".uaos/evaluations");
+        const store = new FilesystemEvaluationReport({
+          root: resolve(reportRoot, "domains", domain.id, domain.revision, domain.manifestRevision),
+        });
+        return store.saveApproved(report, domain, suite, signal);
+      },
+    },
   });
 }

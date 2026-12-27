@@ -5,6 +5,7 @@ export async function selectApprovedDomain(options: CreateRuntimeOptions & {
   readonly selectedId: unknown;
   readonly approval: unknown;
   readonly approvalPublicKey: unknown;
+  readonly reportRoot?: string;
 }) {
   switch (options.selectedId) {
     case "internal-docs": {

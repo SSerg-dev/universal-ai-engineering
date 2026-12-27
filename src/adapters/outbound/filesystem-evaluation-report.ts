@@ -3,6 +3,7 @@ import { link, mkdir, open, realpath, unlink } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 
 import type { EvaluationReportPort } from "../../application/ports/evaluation-report-port.js";
+import { parseBoundEvaluationReport, type ApprovedDomainEvaluationReport } from "../../domain/approved-evaluation-contracts.js";
 import { EvaluationBoundaryError, EvaluationReportSchema, type EvaluationReport } from "../../domain/evaluation-contracts.js";
 
 const safeId = /^(?:evaluation|operation)-[A-Za-z0-9_-]{1,110}$/u;
@@ -21,11 +22,26 @@ export class FilesystemEvaluationReport implements EvaluationReportPort {
   }
 
   async save(raw: EvaluationReport, signal: AbortSignal): Promise<void> {
+    return this.#save(() => EvaluationReportSchema.parse(raw), signal);
+  }
+
+  async saveApproved(
+    raw: ApprovedDomainEvaluationReport,
+    domain: ApprovedDomainEvaluationReport["domain"],
+    suite: ApprovedDomainEvaluationReport["suite"],
+    signal: AbortSignal,
+  ): Promise<void> {
+    signal.throwIfAborted();
+    const report = parseBoundEvaluationReport(raw, domain, suite);
+    return this.#save(() => report, signal);
+  }
+
+  async #save(parse: () => EvaluationReport | ApprovedDomainEvaluationReport, signal: AbortSignal): Promise<void> {
     signal.throwIfAborted();
     let temporary: string | undefined;
     let temporaryOwned = false;
     try {
-      const report = EvaluationReportSchema.parse(raw);
+      const report = parse();
       if (!safeId.test(report.evaluationId)) throw new Error("invalid report id");
       await mkdir(this.#root, { recursive: true });
       signal.throwIfAborted();

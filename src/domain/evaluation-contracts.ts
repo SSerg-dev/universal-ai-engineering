@@ -84,7 +84,7 @@ export const EvaluationReportSchema = z.strictObject({
 export type EvaluationReport = z.infer<typeof EvaluationReportSchema>;
 
 export class EvaluationBoundaryError extends Error {
-  constructor(readonly code: "DATASET_INVALID" | "DATASET_REVISION_MISMATCH" | "EVALUATION_INVALID" | "REPORT_FAILURE") {
+  constructor(readonly code: "DATASET_INVALID" | "DATASET_REVISION_MISMATCH" | "EVALUATION_INVALID" | "REPORT_FAILURE" | "REPORT_BINDING_MISMATCH") {
     super("The evaluation operation could not be completed."); this.name = "EvaluationBoundaryError";
   }
 }

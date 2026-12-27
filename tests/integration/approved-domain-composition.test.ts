@@ -144,6 +144,35 @@ describe("approved domain composition", () => {
     expect(create).toHaveBeenCalledOnce();
   });
 
+  it("requires a declared matching suite and invalidates approval when any fixture changes", async () => {
+    const { options, create, createCore } = fixture();
+    const binding = { id: "check-gate", capabilityId: "inspect-item" };
+    const declaration = { ...options, definition: { ...options.definition, evaluationBindings: [binding] } };
+    const suite = { ...binding, cases: [{
+      id: "baseline", question: "Check an item", answer: "Accepted", usage: { modelCalls: 2, toolCalls: 1 },
+    }] };
+    const profile = { ...declaration, evaluationSuite: suite };
+    expect(() => describeApprovedDomainProfile(declaration)).toThrow();
+    expect(() => describeApprovedDomainProfile({ ...options, evaluationSuite: suite })).toThrow();
+    expect(() => describeApprovedDomainProfile({ ...profile, evaluationSuite: { ...suite, id: "unknown" } })).toThrow();
+
+    const before = describeApprovedDomainProfile(profile);
+    const approval = approvalFor("tracker", before.definition.revision, before.manifestRevision);
+    await expect(createApprovedDomainRuntime({ ...profile, approval })).rejects.toMatchObject({ code: "DOMAIN_BINDING_UNAVAILABLE" });
+    const changed = { ...profile, evaluationSuite: { ...suite, cases: [{ ...suite.cases[0]!, answer: "Changed" }] } };
+    const after = describeApprovedDomainProfile(changed);
+    expect(after.definition.revision).toBe(before.definition.revision);
+    expect(after.manifest.evaluation?.revision).not.toBe(before.manifest.evaluation?.revision);
+    expect(after.manifestRevision).not.toBe(before.manifestRevision);
+    const publish = vi.fn();
+    await expect(createApprovedDomainRuntime({
+      ...changed, approval, evaluationOutput: { nextId: vi.fn(), publish },
+    })).rejects.toMatchObject({ code: "DOMAIN_NOT_APPROVED" });
+    expect(create).not.toHaveBeenCalled();
+    expect(createCore).not.toHaveBeenCalled();
+    expect(publish).not.toHaveBeenCalled();
+  });
+
   it("runs the same approved offline domain through CLI and HTTP and records both revisions in journals", async () => {
     const described = describeInternalDocsDomain();
     const { id, revision } = described.definition;

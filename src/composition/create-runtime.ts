@@ -10,6 +10,7 @@ import {
 import type { ResolveCitationUseCase } from "../application/resolve-citation.js";
 import type { ConversationCommandHandler } from "../application/conversation-command.js";
 import type { EvaluationReport } from "../domain/evaluation-contracts.js";
+import type { ApprovedDomainEvaluationReport } from "../domain/approved-evaluation-contracts.js";
 import type { TelemetryDiagnosis } from "../domain/telemetry-contracts.js";
 import type { RunStreamPort } from "../application/ports/stream-port.js";
 import type { GuardCommandSuccess } from "../domain/guard-contracts.js";
@@ -22,6 +23,7 @@ export interface Runtime {
   readonly resolveCitation?: ResolveCitationUseCase;
   readonly conversationCommand?: ConversationCommandHandler;
   readonly evaluate?: (signal?: AbortSignal) => Promise<EvaluationReport>;
+  readonly evaluateApproved?: (signal?: AbortSignal) => Promise<ApprovedDomainEvaluationReport>;
   readonly inspect?: (traceId: unknown, signal?: AbortSignal) => Promise<TelemetryDiagnosis>;
   readonly streams?: RunStreamPort;
   readonly guardCommand?: (input: unknown, signal?: AbortSignal) => Promise<GuardCommandSuccess>;

@@ -3,10 +3,12 @@ import { createUniversalEngine, type UniversalPreparationResult } from "../appli
 import type { CapabilityCatalog } from "../application/capability-catalog.js";
 import type { ContentIdentityPort } from "../application/ports/content-identity-port.js";
 import { createRegisteredRunAgentUseCase, type RegisteredRunAgentDependencies } from "../application/run-registered-agent.js";
+import { createRunApprovedDomainEvaluation } from "../application/run-approved-domain-evaluation.js";
 import { ToolRegistry, type RegisteredTool } from "../application/tool-registry.js";
 import { CapabilityDescriptorSchema, EngineIdentifierSchema } from "../domain/capability-contracts.js";
 import { DomainRevisionSchema, type DomainDefinition } from "../domain/domain-definition-contracts.js";
 import { ActiveDomainResponseSchema } from "../domain/workbench-contracts.js";
+import { ApprovedEvaluationSuiteSchema, type ApprovedDomainEvaluationReport, type ApprovedEvaluationSuite } from "../domain/approved-evaluation-contracts.js";
 import { deepFreeze } from "../application/prepare-domain.js";
 import { canonicalHostJson, verifyDomainApproval } from "./domain-approval.js";
 
@@ -35,11 +37,16 @@ interface ProfileOptions<T extends HostToolManifest> {
   readonly capabilities: CapabilityCatalog;
   readonly factories: readonly T[];
   readonly coreProfile: { readonly id: string; readonly version: string };
+  readonly evaluationSuite?: ApprovedEvaluationSuite;
 }
 interface ApprovedDomainOptions extends ProfileOptions<HostToolFactory> {
   readonly approval: unknown;
   readonly approvalPublicKey: unknown;
   readonly createCore: (domain: ActiveDomain) => CoreDependencies;
+  readonly evaluationOutput?: {
+    readonly nextId: () => string;
+    readonly publish: (report: ApprovedDomainEvaluationReport, domain: ActiveDomain, suite: ApprovedDomainEvaluationReport["suite"], signal: AbortSignal) => Promise<void>;
+  };
 }
 type CompositionFailure = "DOMAIN_SELECTION_INVALID" | "DOMAIN_DEFINITION_INVALID" | "DOMAIN_NOT_APPROVED"
   | "DOMAIN_INCOMPATIBLE" | "DOMAIN_PROFILE_UNSUPPORTED" | "DOMAIN_BINDING_UNAVAILABLE" | "DOMAIN_BINDING_INVALID";
@@ -66,7 +73,7 @@ function resolveProfile<T extends HostToolManifest>(options: ProfileOptions<T>, 
   const budget = definition.policies.budget;
   const boundCapabilities = new Set(definition.toolBindings.map(({ capabilityId }) => capabilityId));
   if (definition.inputs.length !== 1 || input?.id !== "question" || input.kind !== "text" || !input.required
-    || definition.evaluationBindings.length !== 0 || definition.toolBindings.length === 0
+    || definition.evaluationBindings.length > 1 || definition.toolBindings.length === 0
     || definition.requiredCapabilities.some((id) => !boundCapabilities.has(id))
     || budget.maxModelCalls < 2) throw new DomainCompositionError("DOMAIN_PROFILE_UNSUPPORTED");
 
@@ -88,8 +95,22 @@ function resolveProfile<T extends HostToolManifest>(options: ProfileOptions<T>, 
     return Object.freeze({ descriptor, binding });
   });
   const host = options.capabilities.host;
+  const evaluationBinding = definition.evaluationBindings[0];
+  const parsedSuite = ApprovedEvaluationSuiteSchema.safeParse(options.evaluationSuite);
+  if (evaluationBinding && (!parsedSuite.success || parsedSuite.data.id !== evaluationBinding.id
+    || parsedSuite.data.capabilityId !== evaluationBinding.capabilityId)) throw new DomainCompositionError("DOMAIN_BINDING_UNAVAILABLE");
+  if (!evaluationBinding && options.evaluationSuite !== undefined) throw new DomainCompositionError("DOMAIN_BINDING_INVALID");
+  const evaluationSuite = parsedSuite.success ? parsedSuite.data : undefined;
+  let evaluation: ApprovedDomainEvaluationReport["suite"] | undefined;
+  if (evaluationSuite) {
+    const { id, capabilityId } = evaluationSuite;
+    try { evaluation = Object.freeze({
+      id, capabilityId, revision: DomainRevisionSchema.parse(options.identity.digest(canonicalHostJson(evaluationSuite))),
+    }); }
+    catch { throw new DomainCompositionError("DOMAIN_BINDING_INVALID"); }
+  }
   const manifest = Object.freeze({
-    schemaVersion: "domain-host-manifest-1.0" as const,
+    schemaVersion: evaluation ? "domain-host-manifest-1.1" as const : "domain-host-manifest-1.0" as const,
     domainId: definition.id,
     capabilities: Object.freeze(selected),
     hostPermissions: host.permissions,
@@ -97,11 +118,12 @@ function resolveProfile<T extends HostToolManifest>(options: ProfileOptions<T>, 
     coreProfile: coreProfile.data,
     adapters: Object.freeze(factories.map(({ capabilityId, adapterKind, toolName, adapterVersion }) =>
       Object.freeze({ capabilityId, adapterKind, toolName, adapterVersion }))),
+    ...(evaluation && { evaluation: Object.freeze({ ...evaluation, evaluatorVersion: "exact-answer-1.0" as const }) }),
   });
   let manifestRevision: string;
   try { manifestRevision = DomainRevisionSchema.parse(options.identity.digest(canonicalHostJson(manifest))); }
   catch { throw new DomainCompositionError("DOMAIN_BINDING_INVALID"); }
-  return { factories, review: Object.freeze({ ...prepared, manifest, manifestRevision }) };
+  return { factories, review: Object.freeze({ ...prepared, manifest, manifestRevision }), evaluationSuite, evaluation };
 }
 
 // Review is an effect-free data path; there is intentionally no approval or signing API here.
@@ -116,8 +138,10 @@ export async function createApprovedDomainRuntime(options: ApprovedDomainOptions
   if (!approval || approval.domainId !== selected.data) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
   const prepared = prepareProfile(options);
   if (approval.revision !== prepared.definition.revision) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
-  const { factories, review } = resolveProfile(options, prepared);
+  const { factories, review, evaluationSuite, evaluation } = resolveProfile(options, prepared);
   if (approval.manifestRevision !== review.manifestRevision) throw new DomainCompositionError("DOMAIN_NOT_APPROVED");
+  const output = options.evaluationOutput;
+  if (evaluation && !output) throw new DomainCompositionError("DOMAIN_BINDING_UNAVAILABLE");
 
   const tools: RegisteredTool[] = [];
   for (const factory of factories) {
@@ -128,8 +152,9 @@ export async function createApprovedDomainRuntime(options: ApprovedDomainOptions
   const domain: ActiveDomain = Object.freeze({ id: review.definition.id, revision: review.definition.revision, manifestRevision: review.manifestRevision });
   const budget = review.definition.policies.budget;
   const registry = new ToolRegistry(tools);
+  const core = options.createCore(domain);
   const runAgent = createRegisteredRunAgentUseCase({
-    ...options.createCore(domain),
+    ...core,
     tools: registry,
     policy: { ...budget, terminalEvidenceTimeoutMs: 250 },
     toolPolicy: { allowedTools: new Set(factories.map(({ toolName }) => toolName)), timeoutMs: Math.min(1000, budget.timeoutMs) },
@@ -141,5 +166,12 @@ export async function createApprovedDomainRuntime(options: ApprovedDomainOptions
     compatibility: review.compatibility,
     terminology: review.definition.uiTerminology,
   }));
-  return Object.freeze({ domain, runAgent, activeDomain });
+  const evaluateApproved = evaluation && evaluationSuite && output
+    ? createRunApprovedDomainEvaluation({
+      domain, suite: evaluation, cases: evaluationSuite.cases, runAgent, clock: core.clock,
+      nextEvaluationId: output.nextId,
+      publish: (report, signal) => output.publish(report, domain, evaluation, signal),
+    })
+    : undefined;
+  return Object.freeze({ domain, runAgent, activeDomain, ...(evaluateApproved && { evaluateApproved }) });
 }
