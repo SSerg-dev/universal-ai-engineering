@@ -43,9 +43,9 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 ### Universal Interfaces
 
-- [ ] **UX-01**: Operator can inspect the selected domain, compatibility result, approval state, execution progress and evidence using domain-neutral terminology.
-- [ ] **UX-02**: Angular workbench copy comes from the approved domain definition where terminology is domain-specific.
-- [ ] **UX-03**: CLI, HTTP and workbench expose the same domain identity, revision and compatibility outcome.
+- [x] **UX-01**: Operator can inspect the selected domain, compatibility result, approval state, execution progress and evidence using domain-neutral terminology.
+- [x] **UX-02**: Angular workbench copy comes from the approved domain definition where terminology is domain-specific.
+- [x] **UX-03**: CLI, HTTP and workbench expose the same domain identity, revision and compatibility outcome.
 
 ### Governance and Migration
 
@@ -99,13 +99,13 @@ Complete means that the assigned phase implementation and automated verification
 | COMP-02 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-03 | Phase 12 | Offline example verified in 12-01; review pending |
 | COMP-04 | Phase 12 | Implemented and automatically verified in 12-02; review pending |
-| BLUE-01 | Phase 13 | Analyzer verified in 13-01; interface delivery in 13-02 |
+| BLUE-01 | Phase 13 | Analyzer verified in 13-01 and interfaces verified in 13-02 |
 | BLUE-02 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
 | BLUE-03 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
 | BLUE-04 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
-| UX-01 | Phase 13 | Pending |
-| UX-02 | Phase 13 | Pending |
-| UX-03 | Phase 13 | Pending |
+| UX-01 | Phase 13 | Implemented and automatically verified in 13-02; review pending |
+| UX-02 | Phase 13 | Implemented and automatically verified in 13-02; review pending |
+| UX-03 | Phase 13 | Implemented and automatically verified in 13-02; review pending |
 | GOV-01 | Phase 14 | Pending |
 | GOV-02 | Phase 14 | Pending |
 | GOV-03 | Phase 14 | Pending |

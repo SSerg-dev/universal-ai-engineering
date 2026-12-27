@@ -8,7 +8,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 - [x] **Phase 11: Engine, Capability and Domain Contracts** — Define the stable engine boundary, capability catalog, strict domain definitions and deterministic compatibility analysis.
 - [x] **Phase 12: Domain Composition and Conformance** — Compose approved domains through one runtime and prove reuse with documentation and QA examples.
-- [ ] **Phase 13: Task Analyzer and Universal Workbench** — Convert a task description into a non-executable draft blueprint and expose the same governed state through CLI, HTTP and Angular.
+- [x] **Phase 13: Task Analyzer and Universal Workbench** — Convert a task description into a non-executable draft blueprint and expose the same governed state through CLI, HTTP and Angular.
 - [ ] **Phase 14: Consolidation, Removal and Evidence** — Retire proven legacy runtime paths, preserve history and close the milestone with reproducible review evidence.
 
 ## Phase Details
@@ -69,7 +69,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 **Plans:** 2 planned
 
 - [x] 13-01 — Define and implement provider-neutral Task Analyzer contracts, deterministic fixtures and approval boundary tests.
-- [ ] 13-02 — Adapt CLI, HTTP and Angular into a universal workbench with domain-supplied terminology and parity evidence.
+- [x] 13-02 — Adapt CLI, HTTP and Angular into a universal workbench with domain-supplied terminology and parity evidence.
 
 ### Phase 14: Consolidation, Removal and Evidence
 

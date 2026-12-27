@@ -31,6 +31,29 @@ Later iterations add typed tools, MCP, RAG, memory, evaluations, observability, 
 
 React and Next.js are not part of the selected architecture.
 
+## Task Analyzer workbench
+
+With Node.js 26 and the root and UI dependencies installed, run the API in the first terminal:
+
+```powershell
+npm run build
+npm run serve:analyzer
+```
+
+Run Angular in a second terminal and open <http://127.0.0.1:4200/workbench>.
+
+```powershell
+npm --prefix ui start
+```
+
+Try `обобщи результаты тестирования` or `найди ответ во внутренней документации`. The same analyzer is available in the CLI:
+
+```powershell
+npm run uaos -- analyze "summarize qa results"
+```
+
+This mode uses the deterministic reference profiles and requires no database or model credentials. Other tasks return a draft with explicit gaps when no exact reference matches. Stop the API and Angular with `Ctrl+C` in their respective terminals. See the [workbench transport decision](docs/architecture/decisions/ADR-0023-workbench-transport.md).
+
 ## Documentation
 
 - [Запуск и остановка с постоянной локальной базой](docs/how-to/run-persistent-local-database.ru.md)
