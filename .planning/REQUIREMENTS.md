@@ -36,10 +36,10 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 ### Task Blueprint
 
-- [ ] **BLUE-01**: Operator can submit a natural-language task description and receive a draft domain blueprint with goals, inputs, capabilities, adapters, policies, evaluations and open decisions.
-- [ ] **BLUE-02**: The blueprint reports confidence, assumptions and unsupported gaps without claiming that every arbitrary task is executable.
-- [ ] **BLUE-03**: A draft blueprint cannot execute tools, install adapters, grant permissions or become active until schema validation and explicit human approval bind its revision.
-- [ ] **BLUE-04**: Maintainer can substitute the task-analysis provider while deterministic fixtures verify the same public blueprint contract offline.
+- [x] **BLUE-01**: Operator can submit a natural-language task description and receive a draft domain blueprint with goals, inputs, capabilities, adapters, policies, evaluations and open decisions.
+- [x] **BLUE-02**: The blueprint reports confidence, assumptions and unsupported gaps without claiming that every arbitrary task is executable.
+- [x] **BLUE-03**: A draft blueprint cannot execute tools, install adapters, grant permissions or become active until schema validation and explicit human approval bind its revision.
+- [x] **BLUE-04**: Maintainer can substitute the task-analysis provider while deterministic fixtures verify the same public blueprint contract offline.
 
 ### Universal Interfaces
 
@@ -99,10 +99,10 @@ Complete means that the assigned phase implementation and automated verification
 | COMP-02 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-03 | Phase 12 | Offline example verified in 12-01; review pending |
 | COMP-04 | Phase 12 | Implemented and automatically verified in 12-02; review pending |
-| BLUE-01 | Phase 13 | Pending |
-| BLUE-02 | Phase 13 | Pending |
-| BLUE-03 | Phase 13 | Pending |
-| BLUE-04 | Phase 13 | Pending |
+| BLUE-01 | Phase 13 | Analyzer verified in 13-01; interface delivery in 13-02 |
+| BLUE-02 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
+| BLUE-03 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
+| BLUE-04 | Phase 13 | Implemented and automatically verified in 13-01; review pending |
 | UX-01 | Phase 13 | Pending |
 | UX-02 | Phase 13 | Pending |
 | UX-03 | Phase 13 | Pending |

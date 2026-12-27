@@ -68,7 +68,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 **Plans:** 2 planned
 
-- [ ] 13-01 — Define and implement provider-neutral Task Analyzer contracts, deterministic fixtures and approval boundary tests.
+- [x] 13-01 — Define and implement provider-neutral Task Analyzer contracts, deterministic fixtures and approval boundary tests.
 - [ ] 13-02 — Adapt CLI, HTTP and Angular into a universal workbench with domain-supplied terminology and parity evidence.
 
 ### Phase 14: Consolidation, Removal and Evidence
@@ -113,7 +113,7 @@ Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase stat
 |-------|----------------|--------|-----------|
 | 11. Engine, Capability and Domain Contracts | 2/2 | Complete | 2026-12-26 |
 | 12. Domain Composition and Conformance | 2/2 | Complete | 2026-12-26 |
-| 13. Task Analyzer and Universal Workbench | 0/2 | Not started | — |
+| 13. Task Analyzer and Universal Workbench | 1/2 | In Progress | — |
 | 14. Consolidation, Removal and Evidence | 0/2 | Not started | — |
 
 ---
