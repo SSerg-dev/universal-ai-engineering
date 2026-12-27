@@ -44,7 +44,7 @@ This packet covers the implementation through Phase 14. See the [review verdict]
 
 ## Open review items
 
-1. Complete the outstanding database and browser checks in the [Phase 14 verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md). R14-01 was resolved by making unavailable evidence explicit in [ADR-0025](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
+1. Record explicit operator acceptance when the reviewer is satisfied with the [final release verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md). R14-01 was resolved by making unavailable evidence explicit in [ADR-0025](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
 2. Keep the trusted local operator assumption and future factory lifecycle constraints visible. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the boundaries.
 
 ## Review states
@@ -52,7 +52,7 @@ This packet covers the implementation through Phase 14. See the [review verdict]
 | State | v2.0 status |
 |---|---|
 | Implementation | Current offline engine, composition, workbench and approved QA evaluation are implemented. |
-| Automated verification | Offline backend, UI and transport verification was recorded in 14-02. See the [DOM-03 follow-up](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) for evaluation binding. Database and dependent browser gates are deferred. |
-| Architectural review | Reviewed with findings. Final acceptance deferred. |
+| Automated verification | Offline backend, UI, transport and [DOM-03 follow-up](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) passed. The [final release verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md) records passing database and browser checks. |
+| Architectural review | Reviewed. R14-01 is resolved and the candidate is ready for operator acceptance. |
 | Human approval | Pending for v2.0. The historical human approval applies only to Phase 1. |
 | Stability | Pending. |

@@ -7,7 +7,7 @@ acceptance: pending
 
 # Phase 14 — Architecture review and v2.0 acceptance verdict
 
-**Verdict: defer final v2.0 acceptance.** The offline composition and revision binding are verified for the two registered domains and the approved QA suite. The failed-journal finding from the reviewed commit has been resolved in a follow-up. Database-dependent verification and explicit operator acceptance remain open.
+**Current verdict: ready for final operator acceptance.** The offline composition and revision binding are verified for the two registered domains and the approved QA suite. The failed-journal finding was resolved in a follow-up, and all release checks passed on the candidate. See [final release verification](14-ACCEPTANCE-VERIFICATION.md). Explicit approval and stability remain separate.
 
 ## Verified boundaries
 
@@ -35,7 +35,7 @@ Either prevent publication when mandatory journal evidence cannot be written, or
 |---|---|
 | Offline build and tests | The review reran 36 focused tests in nine files. After R14-01, `npm run validate:all` passed both builds, 552 backend and 32 Angular tests. See [DOM-03 verification](14-DOM-03-SUMMARY.md) for the prior baseline. |
 | Report evidence on journal failure | Resolved in the R14-01 follow-up. Start and terminal failures are explicitly unavailable and cannot pass the gate. |
-| Database and dependent browser suites | Deferred. Run the current `npm run test:database` and `npm run test:browser` when a test PostgreSQL instance is authorized. Both use a disposable database. The persistent container was inspected while stopped with its existing volume attached. [Test runner](../../../scripts/test-database.mjs) |
+| Database and dependent browser suites | Passed 51 database tests and 8 real-browser scenarios against separate disposable PostgreSQL containers. Both were removed. The permanent container remained stopped with the same volume. [Release verification](14-ACCEPTANCE-VERIFICATION.md) |
 | Workbench browser coverage | Passed in real Chrome on the release candidate. Draft rendering and approved QA execution were verified through the production Angular bundle and a loopback API. See the [browser evidence](14-WORKBENCH-BROWSER.md). |
 | Operator acceptance | Pending. Review and sign the QA revision pair for the intended environment after validation. Record milestone acceptance explicitly. Stability is a separate decision. |
 

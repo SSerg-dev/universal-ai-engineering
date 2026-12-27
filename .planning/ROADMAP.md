@@ -9,7 +9,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 - [x] **Phase 11: Engine, Capability and Domain Contracts** — Define the stable engine boundary, capability catalog, strict domain definitions and deterministic compatibility analysis.
 - [x] **Phase 12: Domain Composition and Conformance** — Compose approved domains through one runtime and prove reuse with documentation and QA examples.
 - [x] **Phase 13: Task Analyzer and Universal Workbench** — Convert a task description into a non-executable draft blueprint and expose the same governed state through CLI, HTTP and Angular.
-- [ ] **Phase 14: Consolidation, Removal and Evidence** — Retire proven legacy runtime paths, preserve history and close the milestone with reproducible review evidence.
+- [x] **Phase 14: Consolidation, Removal and Evidence** — Retire proven legacy runtime paths, preserve history and close the milestone with reproducible review evidence.
 
 ## Phase Details
 
@@ -87,7 +87,7 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 **Plans:** 2 planned
 
 - [x] [14-01](phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md) — Inventory capability dependencies and remove only proven unused code.
-- [x] [14-02](phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md) — Run offline validation, verify traceability and links, and assemble the architecture review packet. Database-dependent verification is deferred.
+- [x] [14-02](phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md) — Verify traceability and prepare the review packet. The [release verification](phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md) records the completed offline, database and browser gates.
 
 ## Deferred structure work
 
@@ -114,9 +114,9 @@ Phases execute sequentially: 11 → 12 → 13 → 14. Historical v1.0 phase stat
 | 11. Engine, Capability and Domain Contracts | 2/2 | Complete | 2026-12-26 |
 | 12. Domain Composition and Conformance | 2/2 | Complete | 2026-12-26 |
 | 13. Task Analyzer and Universal Workbench | 2/2 | Complete | 2026-12-27 |
-| 14. Consolidation, Removal and Evidence | 2/2 | Offline plans complete; milestone gates open | — |
+| 14. Consolidation, Removal and Evidence | 2/2 | Technically complete; operator acceptance pending | 2026-12-27 |
 
-The [review packet](../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md) records the completed DOM-03 evaluation binding and deferred live database/browser verification. Review, approval and stability remain separate decisions.
+The [review packet](../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md) records the completed DOM-03 evaluation binding and live database/browser verification. Review, approval and stability remain separate decisions.
 
 ---
 *Roadmap created: 2026-12-03 for milestone v2.0 Universal Engine Consolidation*
