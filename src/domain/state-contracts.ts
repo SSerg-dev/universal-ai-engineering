@@ -58,7 +58,6 @@ export const RunConversationTurnInputSchema = z.strictObject({
   conversationId: StateIdSchema, requestId: StateIdSchema, expectedVersion: StateVersionSchema,
   question: z.string().trim().min(1).max(2048),
 });
-export type RunConversationTurnInput = z.infer<typeof RunConversationTurnInputSchema>;
 export const WriteMemoryInputSchema = z.strictObject({
   conversationId: StateIdSchema, expectedVersion: StateVersionSchema, key: MemoryKeySchema,
   value: z.string().trim().min(1).max(2048), ttlSeconds: z.number().int().min(1).max(604_800),

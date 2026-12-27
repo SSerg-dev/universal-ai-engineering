@@ -53,7 +53,6 @@ export type IndexedPassage = z.infer<typeof IndexedPassageSchema>;
 export const RetrievalInputSchema = z.strictObject({
   query: z.string().trim().min(1).max(2048), limit: z.number().int().min(1).max(5).default(3),
 });
-export type RetrievalInput = z.infer<typeof RetrievalInputSchema>;
 
 export const ScoredPassageSchema = z.strictObject({
   ...passageFields, score: z.number().finite().min(-1).max(1),

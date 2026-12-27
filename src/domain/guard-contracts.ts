@@ -50,7 +50,6 @@ export const ApprovalIntentSchema = z.strictObject({
   approvalId: ApprovalIdSchema, runId: GuardRunIdSchema, policyId: RetrievalIdSchema, policyRevision: ContentDigestSchema,
   contentDigest: ContentDigestSchema, contentBytes: z.number().int().min(1).max(32768), expiresAt: StateTimestampSchema,
 });
-export type ApprovalIntent = z.infer<typeof ApprovalIntentSchema>;
 export const PreparedExportPayloadSchema = z.strictObject({
   result: GroundedRunAgentResultSchema.options[0].refine((value) => value.grounding.status === "answered" &&
     value.usage.modelCalls === 2 && value.usage.toolCalls === 1 && JSON.stringify(value).length <= 32768),

@@ -20,7 +20,6 @@ export const McpConsentSchema = z.strictObject({
   toolName: z.literal(MCP_REMOTE_TOOL_NAME),
   granted: z.literal(true),
 });
-export type McpConsent = z.infer<typeof McpConsentSchema>;
 
 export const McpDiscoverySchema = z.strictObject({
   era: z.literal("modern"),
@@ -29,7 +28,6 @@ export const McpDiscoverySchema = z.strictObject({
   serverVersion: z.literal("1.0.0"),
   supportsTools: z.literal(true),
 });
-export type McpDiscovery = z.infer<typeof McpDiscoverySchema>;
 
 export const McpReadCallSchema = z.strictObject({
   name: z.literal(MCP_REMOTE_TOOL_NAME),

@@ -42,4 +42,3 @@ export const TaskBlueprintSchema = z.strictObject({
 });
 
 export type TaskBlueprint = z.infer<typeof TaskBlueprintSchema>;
-export type TaskProposal = z.infer<typeof TaskProposalSchema>;

@@ -25,7 +25,6 @@ export const RouteManifestBodySchema = z.strictObject(manifestFields);
 export const RouteManifestSchema = z.strictObject({ ...manifestFields, revision: ContentDigestSchema });
 export type RouteManifest = z.infer<typeof RouteManifestSchema>;
 export const RouteRequestSchema = z.strictObject({ profile: RouteProfileSchema.default("grounded"), question: z.string().trim().min(1).max(2048) });
-export type RouteRequest = z.infer<typeof RouteRequestSchema>;
 export const RouteBoundaryCodeSchema = z.enum(["ROUTE_INPUT_INVALID", "ROUTE_MANIFEST_INVALID", "ROUTE_EXECUTION_FAILURE", "ROUTE_EVIDENCE_INVALID",
   "ROUTE_JOURNAL_FAILURE", "ROUTE_TIMEOUT", "ROUTE_CANCELLED", "ROUTE_LIMIT_EXCEEDED"]);
 export type RouteBoundaryCode = z.infer<typeof RouteBoundaryCodeSchema>;
@@ -53,7 +52,6 @@ export const RouteResultSchema = z.discriminatedUnion("evidence", [
   return value.attempts.length === 1 || first.profile === "lexical" && first.errorCode === "MODEL_FAILURE" &&
     first.modelCalls === 1 && first.toolCalls === 0 && last.profile === "grounded";
 });
-export type RouteResult = z.infer<typeof RouteResultSchema>;
 const auditBase = { schemaVersion: z.literal("route-audit-1.0"), routeId: RouteIdSchema, eventId: StateIdSchema,
   sequence: z.number().int().min(1).max(8), timestamp: StateTimestampSchema, manifestRevision: ContentDigestSchema, policyRevision: ContentDigestSchema };
 export const RouteAuditEventSchema = z.discriminatedUnion("kind", [

@@ -1,7 +1,7 @@
 import { DocumentLibraryError, LibraryDocumentSchema, LibraryListSchema, LibrarySelectionSchema, SourceLocationSchema,
   UploadConfirmSchema, UploadPreviewSchema, type SourceLocation, type UploadPreview } from "../domain/document-library-contracts.js";
 import { createIngestDocument, prepareDocument } from "./ingest-document.js";
-import type { DocumentLibraryPort, DocumentLibraryStorePort, UploadFile } from "./ports/document-library-port.js";
+import type { DocumentLibraryPort, DocumentLibraryStorePort } from "./ports/document-library-port.js";
 import type { ContentIdentityPort } from "./ports/content-identity-port.js";
 import type { EmbeddingPort } from "./ports/embedding-port.js";
 import type { PassageRepositoryPort } from "./ports/passage-repository-port.js";

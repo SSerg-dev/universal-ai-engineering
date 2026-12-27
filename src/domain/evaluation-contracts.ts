@@ -34,7 +34,6 @@ export const EvaluationDatasetSchema = z.strictObject({ ...datasetFields, revisi
   dataset.cases.some(({ expected }) => expected.kind === "answered") &&
   dataset.cases.some(({ expected }) => expected.kind === "abstained") &&
   dataset.cases.some(({ expected }) => expected.kind === "failed"), "Expected unique mixed-outcome course cases");
-export type EvaluationDataset = z.infer<typeof EvaluationDatasetSchema>;
 
 export const EvaluationFailureCodeSchema = z.enum([
   "INVALID_RESULT", "EXECUTION_FAILURE", "OUTCOME_MISMATCH", "RETRIEVAL_MISMATCH",
