@@ -5,9 +5,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { runCli } from "../../src/adapters/inbound/cli.js";
 import { FilesystemEvaluationReport } from "../../src/adapters/outbound/filesystem-evaluation-report.js";
 import { createRunApprovedDomainEvaluation } from "../../src/application/run-approved-domain-evaluation.js";
+import { createRegisteredRunAgentUseCase } from "../../src/application/run-registered-agent.js";
 import { describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
 import { ApprovedDomainEvaluationReportSchema } from "../../src/domain/approved-evaluation-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
 import { testDomainSigner } from "../fixtures/domain-approval.js";
 
 describe("approved domain evaluation", () => {
@@ -28,6 +29,8 @@ describe("approved domain evaluation", () => {
       const output: string[] = [];
       expect(await runCli({ argv: ["eval"], stdout: { write: (part) => output.push(part) } })).toBe(0);
       const report = ApprovedDomainEvaluationReportSchema.parse(JSON.parse(output.join("")));
+      expect(report.schemaVersion).toBe("approved-domain-eval-report-1.1");
+      expect(report.cases.map(({ evidence }) => evidence)).toEqual(Array(3).fill({ status: "recorded" }));
       expect(report.domain).toEqual(domain);
       expect(report.suite).toMatchObject({ id: "qa-gate-conformance", revision: profile.manifest.evaluation?.revision });
       expect(report.cases.map(({ id, outcome }) => [id, outcome])).toEqual([
@@ -66,7 +69,67 @@ describe("approved domain evaluation", () => {
     }
   });
 
-  it("reports an answer mismatch and does not publish on cancellation", async () => {
+  it.each([
+    { failAt: "run.started", modelFails: false },
+    { failAt: "run.succeeded", modelFails: false },
+    { failAt: "run.failed", modelFails: true },
+  ])("reports unavailable evidence when $failAt cannot be recorded", async ({ failAt, modelFails }) => {
+    const root = await mkdtemp(join(tmpdir(), "uaos-eval-journal-failure-"));
+    try {
+      const domain = { id: "qa-report", revision: "a".repeat(64), manifestRevision: "b".repeat(64) };
+      const suite = { id: "qa-check", capabilityId: "qa-report-review", revision: "c".repeat(64) };
+      const attempts: string[] = [];
+      const recorded: RegisteredAgentEventEnvelope[] = [];
+      const clock = { now: () => "2026-12-27T00:00:00.000Z" };
+      let sequence = 0;
+      const runAgent = createRegisteredRunAgentUseCase({
+        clock, ids: { next: (kind) => `${kind}-${++sequence}` },
+        journal: { async append(event) {
+          attempts.push(event.eventType);
+          if (event.eventType === failAt) throw new Error("Simulated journal failure");
+          recorded.push(event);
+        } },
+        model: { async request({ state }) {
+          if (modelFails) throw new Error("Simulated model failure");
+          return state === "awaiting_tool" ? { type: "call_tool", toolName: "qa_check", arguments: {} }
+            : { type: "final_answer", answer: "Expected", sourceIds: [] };
+        } },
+        tools: {
+          descriptors: () => [],
+          invoke: async () => ({ ok: true, observation: { toolName: "qa_check", output: {}, sources: [] } }),
+        },
+        policy: { timeoutMs: 5000, terminalEvidenceTimeoutMs: 250, maxModelCalls: 2, maxToolCalls: 1 },
+        toolPolicy: { allowedTools: new Set(["qa_check"]), timeoutMs: 1000 },
+      });
+      const store = new FilesystemEvaluationReport({ root });
+      const evaluateApproved = createRunApprovedDomainEvaluation({
+        domain, suite, clock, nextEvaluationId: () => "evaluation-failure", runAgent,
+        cases: [{ id: "case-one", question: "Check the report", answer: "Expected", usage: { modelCalls: 2, toolCalls: 1 } }],
+        publish: (report, signal) => store.saveApproved(report, domain, suite, signal),
+      });
+      const stdout: string[] = [];
+      expect(await runCli({
+        argv: ["eval"], stdout: { write: (part) => stdout.push(part) },
+        runtimeFactory: async () => ({ domain, runAgent, evaluateApproved }),
+      })).toBe(2);
+      const report = ApprovedDomainEvaluationReportSchema.parse(JSON.parse(stdout.join("")));
+      expect(attempts.at(-1)).toBe(failAt);
+      expect(recorded.some(({ eventType }) => eventType === "run.started")).toBe(failAt !== "run.started");
+      expect(recorded.some(({ eventType }) => eventType === "run.succeeded" || eventType === "run.failed")).toBe(false);
+      expect(report).toMatchObject({ gate: { passed: false }, cases: [{
+        id: "case-one", runId: "run-1", outcome: "execution-failed",
+        evidence: { status: "unavailable", reason: "JOURNAL_FAILURE" },
+      }] });
+      expect(JSON.parse(await readFile(join(root, "evaluation-failure.json"), "utf8"))).toEqual(report);
+      expect(ApprovedDomainEvaluationReportSchema.safeParse({
+        ...report, gate: { passed: true }, cases: [{ ...report.cases[0], outcome: "passed" }],
+      }).success).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("separates a recorded mismatch from an unverified failure and skips publication on cancellation", async () => {
     const domain = { id: "qa-report", revision: "a".repeat(64), manifestRevision: "b".repeat(64) };
     const suite = { id: "qa-check", capabilityId: "qa-report-review", revision: "c".repeat(64) };
     const usage = { modelCalls: 2, toolCalls: 1 };
@@ -77,8 +140,16 @@ describe("approved domain evaluation", () => {
     const answer = { ok: true as const, runId: "run-one", answer: "Unexpected", usage, sources: [] };
     const evaluate = build(async () => answer);
     const report = await evaluate();
-    expect(report).toMatchObject({ gate: { passed: false }, cases: [{ id: "case-one", outcome: "result-mismatch" }] });
+    expect(report).toMatchObject({ gate: { passed: false }, cases: [{
+      id: "case-one", outcome: "result-mismatch", evidence: { status: "recorded" },
+    }] });
     expect(publish).toHaveBeenCalledOnce();
+    const failed = build(async () => ({
+      ok: false, runId: "run-two", error: { code: "MODEL_FAILURE", stage: "model", message: "Failed", retryable: false },
+    }));
+    expect(await failed()).toMatchObject({ gate: { passed: false }, cases: [{
+      id: "case-one", outcome: "execution-failed", evidence: { status: "unverified" },
+    }] });
     publish.mockClear();
     const controller = new AbortController();
     const cancelled = build(async () => { controller.abort(); return answer; });

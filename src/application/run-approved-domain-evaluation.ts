@@ -19,17 +19,25 @@ export function createRunApprovedDomainEvaluation(deps: {
     for (const testCase of deps.cases) {
       const result = await deps.runAgent({ question: testCase.question }, signal);
       signal.throwIfAborted();
-      let outcome: ApprovedDomainEvaluationReport["cases"][number]["outcome"] = "execution-failed";
-      if (result.ok) {
-        const matches = result.answer === testCase.answer && result.sources.length === 0
-          && result.usage.modelCalls === testCase.usage.modelCalls
-          && result.usage.toolCalls === testCase.usage.toolCalls;
-        outcome = matches ? "passed" : "result-mismatch";
+      if (!result.ok) {
+        cases.push({
+          id: testCase.id, runId: result.runId, outcome: "execution-failed",
+          evidence: result.error.code === "JOURNAL_FAILURE"
+            ? { status: "unavailable", reason: "JOURNAL_FAILURE" }
+            : { status: "unverified" },
+        });
+        continue;
       }
-      cases.push({ id: testCase.id, runId: result.runId, outcome });
+      const matches = result.answer === testCase.answer && result.sources.length === 0
+        && result.usage.modelCalls === testCase.usage.modelCalls
+        && result.usage.toolCalls === testCase.usage.toolCalls;
+      cases.push({
+        id: testCase.id, runId: result.runId,
+        outcome: matches ? "passed" : "result-mismatch", evidence: { status: "recorded" },
+      });
     }
     const report = ApprovedDomainEvaluationReportSchema.parse({
-      schemaVersion: "approved-domain-eval-report-1.0",
+      schemaVersion: "approved-domain-eval-report-1.1",
       evaluationId, domain: deps.domain, suite: deps.suite, startedAt, completedAt: deps.clock.now(), cases,
       gate: { passed: cases.every(({ outcome }) => outcome === "passed") },
     });

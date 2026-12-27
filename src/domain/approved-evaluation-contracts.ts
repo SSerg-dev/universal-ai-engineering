@@ -23,8 +23,13 @@ const SubjectSchema = z.strictObject({
   revision: DomainRevisionSchema,
   manifestRevision: DomainRevisionSchema,
 });
+const CaseJournalEvidenceSchema = z.discriminatedUnion("status", [
+  z.strictObject({ status: z.literal("recorded") }),
+  z.strictObject({ status: z.literal("unavailable"), reason: z.literal("JOURNAL_FAILURE") }),
+  z.strictObject({ status: z.literal("unverified") }),
+]);
 export const ApprovedDomainEvaluationReportSchema = z.strictObject({
-  schemaVersion: z.literal("approved-domain-eval-report-1.0"),
+  schemaVersion: z.literal("approved-domain-eval-report-1.1"),
   evaluationId: StateIdSchema,
   domain: SubjectSchema,
   suite: SuiteReferenceSchema,
@@ -34,7 +39,8 @@ export const ApprovedDomainEvaluationReportSchema = z.strictObject({
     id: EngineIdentifierSchema,
     runId: StateIdSchema,
     outcome: z.enum(["passed", "result-mismatch", "execution-failed"]),
-  })).min(1).max(16),
+    evidence: CaseJournalEvidenceSchema,
+  }).refine(({ outcome, evidence }) => (outcome === "execution-failed") === (evidence.status !== "recorded"))).min(1).max(16),
   gate: z.strictObject({ passed: z.boolean() }),
 }).refine(({ cases, gate, startedAt, completedAt }) =>
   Date.parse(completedAt) >= Date.parse(startedAt)
