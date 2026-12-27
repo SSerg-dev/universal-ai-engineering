@@ -7,7 +7,7 @@ acceptance: pending
 
 # Phase 14 — Architecture review and v2.0 acceptance verdict
 
-**Verdict: defer final v2.0 acceptance.** The offline composition and revision binding are verified for the two registered domains and the approved QA suite. The failed-journal case below needs a clear evidence policy and regression coverage. Database-dependent verification and explicit operator acceptance remain open.
+**Verdict: defer final v2.0 acceptance.** The offline composition and revision binding are verified for the two registered domains and the approved QA suite. The failed-journal finding from the reviewed commit has been resolved in a follow-up. Database-dependent verification and explicit operator acceptance remain open.
 
 ## Verified boundaries
 
@@ -27,12 +27,14 @@ Independent reproduction on the compiled code used the registered agent with a j
 
 Either prevent publication when mandatory journal evidence cannot be written, or represent the unavailable evidence explicitly in the versioned report and runbook. Cover both a first-append failure and a failure to persist terminal evidence, with neither case eligible to pass.
 
+**Resolution:** The report schema now requires a per-case evidence status. `JOURNAL_FAILURE` marks evidence as unavailable, preserves the correlation ID and forces a failed case and gate. Integration tests use the registered agent with failures at the start, success terminal and failure terminal events. Each scenario saves the same failed report that the CLI prints with exit code `2`. See [ADR-0025](../../../docs/architecture/decisions/ADR-0025-evaluation-journal-evidence.md) and the [regression suite](../../../tests/integration/approved-domain-evaluation.test.ts).
+
 ## Final acceptance checklist
 
 | Check | State |
 |---|---|
-| Offline build and tests | Previous full run passed 549 backend and 32 Angular tests. This review independently reran 36 focused tests in nine files. See [DOM-03 verification](14-DOM-03-SUMMARY.md). |
-| Report evidence on journal failure | Open. R14-01 reproduced on the reviewed commit. |
+| Offline build and tests | The review reran 36 focused tests in nine files. After R14-01, `npm run validate:all` passed both builds, 552 backend and 32 Angular tests. See [DOM-03 verification](14-DOM-03-SUMMARY.md) for the prior baseline. |
+| Report evidence on journal failure | Resolved in the R14-01 follow-up. Start and terminal failures are explicitly unavailable and cannot pass the gate. |
 | Database and dependent browser suites | Deferred. Run the current `npm run test:database` and `npm run test:browser` when a test PostgreSQL instance is authorized. Both use a disposable database. The persistent container was inspected while stopped with its existing volume attached. [Test runner](../../../scripts/test-database.mjs) |
 | Workbench browser coverage | Component tests and the earlier proxy smoke cover the offline feature. The [current browser suite](../../../scripts/check-ui-browser.mjs) targets the legacy inspector. Record a browser scenario for `/workbench` covering draft rendering and execution from an approved profile on the release candidate. |
 | Operator acceptance | Pending. Review and sign the QA revision pair for the intended environment after validation. Record milestone acceptance explicitly. Stability is a separate decision. |

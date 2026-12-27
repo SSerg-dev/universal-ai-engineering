@@ -44,7 +44,7 @@ This packet covers the implementation through Phase 14. See the [review verdict]
 
 ## Open review items
 
-1. Resolve journal failure evidence (R14-01) and complete the database and browser checks in the [Phase 14 verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md).
+1. Complete the outstanding database and browser checks in the [Phase 14 verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md). R14-01 was resolved by making unavailable evidence explicit in [ADR-0025](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
 2. Keep the trusted local operator assumption and future factory lifecycle constraints visible. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the boundaries.
 
 ## Review states

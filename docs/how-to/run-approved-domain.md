@@ -86,7 +86,9 @@ Review and sign the current QA profile as above. The suite digest and evaluator 
 npm run uaos -- eval
 ```
 
-The command emits an `approved-domain-eval-report-1.0` JSON report and saves it under `.uaos/evaluations/domains/<domain-id>/<domain-revision>/<manifest-revision>/<evaluation-id>.json`. Set `UAOS_REPORT_ROOT` to select another base directory. Each case's `runId` points to the ordinary execution journal for that revision pair. Exit code `0` means the conformance cases passed, `2` means a case failed, and `1` means the report could not be produced. The current `internal-docs` profile has no approved suite. See the [evaluation contract](../architecture/decisions/ADR-0024-approved-domain-evaluation.md).
+The command emits an `approved-domain-eval-report-1.1` JSON report and saves it under `.uaos/evaluations/domains/<domain-id>/<domain-revision>/<manifest-revision>/<evaluation-id>.json`. Set `UAOS_REPORT_ROOT` to select another base directory. Use the case's `runId` to correlate the report with its journal. Read `evidence.status` before treating the case as journal-backed. `recorded` indicates successful execution with recorded journal events. `unavailable` with reason `JOURNAL_FAILURE` means the journal may be missing or incomplete. `unverified` identifies another execution failure whose journal the evaluator did not verify.
+
+Exit code `0` means all conformance cases passed, `2` means a case failed, and `1` means the report could not be produced. The current `internal-docs` profile has no approved suite. See the [evaluation contract](../architecture/decisions/ADR-0024-approved-domain-evaluation.md) and [journal evidence contract](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
 
 ## Trust boundary
 
