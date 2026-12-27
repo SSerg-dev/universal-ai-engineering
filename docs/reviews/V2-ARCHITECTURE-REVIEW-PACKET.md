@@ -1,6 +1,6 @@
 # Universal Agentic OS v2.0 — Architecture review packet
 
-This packet covers the implementation through Phase 14 and is ready for architectural review. Start with the [project scope](../../.planning/PROJECT.md), [roadmap](../../.planning/ROADMAP.md) and [offline verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md).
+This packet covers the implementation through Phase 14. See the [review verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md), [project scope](../../.planning/PROJECT.md), [roadmap](../../.planning/ROADMAP.md) and [offline verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md).
 
 ## Design to review
 
@@ -44,8 +44,8 @@ This packet covers the implementation through Phase 14 and is ready for architec
 
 ## Open review items
 
-1. Run database and database-backed browser verification when PostgreSQL can be started. Historical passes remain linked through the [capability inventory](../architecture/capability-inventory.md) and are evidence for their original revisions.
-2. Review the trusted-local operator assumption and the lifecycle of future adapter factories. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the current trust boundaries and remaining lifecycle work.
+1. Resolve journal failure evidence (R14-01) and complete the database and browser checks in the [Phase 14 verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md).
+2. Keep the trusted local operator assumption and future factory lifecycle constraints visible. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the boundaries.
 
 ## Review states
 
@@ -53,6 +53,6 @@ This packet covers the implementation through Phase 14 and is ready for architec
 |---|---|
 | Implementation | Current offline engine, composition, workbench and approved QA evaluation are implemented. |
 | Automated verification | Offline backend, UI and transport verification was recorded in 14-02. See the [DOM-03 follow-up](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) for evaluation binding. Database and dependent browser gates are deferred. |
-| Architectural review | Packet ready; reviewer verdict pending. |
+| Architectural review | Reviewed with findings. Final acceptance deferred. |
 | Human approval | Pending for v2.0. The historical human approval applies only to Phase 1. |
 | Stability | Pending. |
