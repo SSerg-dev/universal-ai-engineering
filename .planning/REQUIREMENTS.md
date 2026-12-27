@@ -51,7 +51,7 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 - [ ] **GOV-01**: Historical course plans, ADRs, reviews, threat models and approval states remain discoverable without controlling the active runtime.
 - [ ] **GOV-02**: Every migrated capability has compatibility tests proving no unreviewed behavior or permission expansion.
-- [ ] **GOV-03**: Maintainer can identify and remove course-only or document-product-only runtime code only after replacement paths and dependency evidence exist.
+- [x] **GOV-03**: Maintainer can identify and remove course-only or document-product-only runtime code only after replacement paths and dependency evidence exist.
 - [ ] **GOV-04**: Milestone evidence distinguishes implementation, architectural review, human approval and stability.
 
 ## Future Requirements
@@ -108,7 +108,7 @@ Complete means that the assigned phase implementation and automated verification
 | UX-03 | Phase 13 | Implemented and automatically verified in 13-02; review pending |
 | GOV-01 | Phase 14 | Pending |
 | GOV-02 | Phase 14 | Pending |
-| GOV-03 | Phase 14 | Pending |
+| GOV-03 | Phase 14 | Dependency and removal evidence verified in 14-01; review pending |
 | GOV-04 | Phase 14 | Pending |
 
 **Coverage:**

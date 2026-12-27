@@ -86,12 +86,12 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 
 **Plans:** 2 planned
 
-- [ ] 14-01 — Produce dependency/removal evidence, migrate remaining capabilities and remove only proven dead runtime paths.
+- [x] [14-01](phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md) — Inventory capability dependencies and remove only proven unused code.
 - [ ] 14-02 — Run full validation, repair traceability and links, and assemble architecture/review/approval evidence for human review.
 
 ## Deferred structure work
 
-- Review moving the root backend source from `src/` to `server/src/` after Phase 13, as a candidate for Phase 14 or a separate maintenance plan. Keep `ui/src/` in place. Inventory imports, TypeScript configuration, tests, npm commands, and compiled API/CLI entry points before deciding how to move.
+- 14-01 assessed moving the backend from `src/` to `server/src/` with `ui/src/` in place. Track the move as a separate maintenance plan using the [consumer and verification inventory](phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md#move-assessment).
 
 ## Requirement Coverage
 
