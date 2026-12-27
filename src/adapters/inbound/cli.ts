@@ -8,6 +8,7 @@ import type { Runtime } from "../../composition/create-runtime.js";
 import { createIterationRuntime } from "../../composition/create-iteration-runtime.js";
 import { DomainCompositionError } from "../../composition/create-approved-domain-runtime.js";
 import { selectApprovedDomain } from "../../composition/select-approved-domain.js";
+import { createOfflineTaskAnalyzer } from "../../composition/create-offline-task-analyzer.js";
 import { createTelemetryInspector } from "../../composition/create-telemetry-inspector.js";
 import { StateBoundaryError } from "../../domain/state-contracts.js";
 import { EvaluationBoundaryError, EvaluationReportSchema } from "../../domain/evaluation-contracts.js";
@@ -97,6 +98,25 @@ export async function runCli(options: RunCliOptions = {}): Promise<number> {
 
   process.on("SIGINT", abortFromSigint);
   try {
+    if (argv[0] === "analyze") {
+      try {
+        if (argv.length !== 2) {
+          stderr.write('Error [INVALID_TASK]: Usage: uaos analyze "<task>"\n');
+          return 1;
+        }
+        const analyzer = await createOfflineTaskAnalyzer();
+        const result = await analyzer.analyze(argv[1], controller.signal);
+        if (!result.ok) {
+          stderr.write(`Error [${result.code}]: The task could not be analyzed.\n`);
+          return 1;
+        }
+        stdout.write(`${JSON.stringify(result)}\n`);
+        return 0;
+      } catch {
+        stderr.write("Error [ANALYZER_UNAVAILABLE]: The task analyzer could not start.\n");
+        return 1;
+      }
+    }
     if (argv[0] === "inspect") {
       try {
         if (argv.length !== 2) throw new TelemetryBoundaryError("INVALID_TRACE_ID");

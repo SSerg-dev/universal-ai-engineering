@@ -46,6 +46,14 @@ describe("approved domain conformance", () => {
         expect(terminal).toContain(`Domain: ${domainId}@${revision}`);
         const app = await startServer({ domainId, domainApproval: approval, domainApprovalPublicKey: testDomainSigner.publicKey, fixtureRoot, journalRoot, port: 0 });
         try {
+          const metadata = await app.inject("/api/v1/active-domain");
+          expect(metadata.statusCode).toBe(200);
+          const profile = domainId === qa.domainId ? describeQaReportDomain() : describeInternalDocsDomain();
+          if (!profile.ok) throw new Error("Invalid conformance definition");
+          const { definition, compatibility } = profile;
+          expect(metadata.json()).toEqual({
+            approval: "approved", revision, manifestRevision, compatibility, terminology: definition.uiTerminology,
+          });
           const response = await app.inject({ method: "POST", url: "/api/v1/agent-runs", payload: { question } });
           expect(response.statusCode).toBe(200);
           expect(response.headers["x-uaos-domain-id"]).toBe(domainId);

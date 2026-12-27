@@ -6,6 +6,7 @@ import { buildHttpApp } from "../adapters/inbound/http.js";
 import { createIterationRuntime } from "./create-iteration-runtime.js";
 import { DomainCompositionError } from "./create-approved-domain-runtime.js";
 import { selectApprovedDomain } from "./select-approved-domain.js";
+import { createOfflineTaskAnalyzer } from "./create-offline-task-analyzer.js";
 
 export interface StartServerOptions {
   readonly documentLibrary?: boolean;
@@ -23,6 +24,12 @@ export interface StartServerOptions {
   readonly telemetryRoot?: string;
   readonly reportRoot?: string;
   readonly exportRoot?: string;
+}
+
+export async function startTaskAnalyzerServer(port = 3_000): Promise<FastifyInstance> {
+  const app = buildHttpApp({ taskAnalyzer: await createOfflineTaskAnalyzer() });
+  await app.listen({ host: "127.0.0.1", port });
+  return app;
 }
 
 export async function startServer(
@@ -47,7 +54,7 @@ export async function startServer(
       ...(options.reportRoot === undefined ? {} : { reportRoot: options.reportRoot }),
       ...(options.exportRoot === undefined ? {} : { exportRoot: options.exportRoot }),
     });
-  const app = buildHttpApp(runtime);
+  const app = buildHttpApp({ ...runtime, taskAnalyzer: await createOfflineTaskAnalyzer() });
 
   await app.listen({
     host: options.host ?? "127.0.0.1",

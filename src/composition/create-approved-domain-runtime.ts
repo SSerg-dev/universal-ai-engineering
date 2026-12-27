@@ -6,6 +6,8 @@ import { createRegisteredRunAgentUseCase, type RegisteredRunAgentDependencies } 
 import { ToolRegistry, type RegisteredTool } from "../application/tool-registry.js";
 import { CapabilityDescriptorSchema, EngineIdentifierSchema } from "../domain/capability-contracts.js";
 import { DomainRevisionSchema, type DomainDefinition } from "../domain/domain-definition-contracts.js";
+import { ActiveDomainResponseSchema } from "../domain/workbench-contracts.js";
+import { deepFreeze } from "../application/prepare-domain.js";
 import { canonicalHostJson, verifyDomainApproval } from "./domain-approval.js";
 
 export interface ActiveDomain {
@@ -132,5 +134,12 @@ export async function createApprovedDomainRuntime(options: ApprovedDomainOptions
     policy: { ...budget, terminalEvidenceTimeoutMs: 250 },
     toolPolicy: { allowedTools: new Set(factories.map(({ toolName }) => toolName)), timeoutMs: Math.min(1000, budget.timeoutMs) },
   });
-  return Object.freeze({ domain, runAgent });
+  const activeDomain = deepFreeze(ActiveDomainResponseSchema.parse({
+    approval: "approved",
+    revision: domain.revision,
+    manifestRevision: domain.manifestRevision,
+    compatibility: review.compatibility,
+    terminology: review.definition.uiTerminology,
+  }));
+  return Object.freeze({ domain, runAgent, activeDomain });
 }

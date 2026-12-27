@@ -12,13 +12,19 @@ import { registerDocumentRoutes } from "./http-documents.js";
 import type { DocumentLibraryPort } from "../../application/ports/document-library-port.js";
 import { GuardBoundaryError, GuardCommandSuccessSchema, type GuardBoundaryCode, type GuardCommandSuccess } from "../../domain/guard-contracts.js";
 import type { ActiveDomain } from "../../composition/create-approved-domain-runtime.js";
+import { z } from "zod";
+import type { TaskAnalysisResult } from "../../application/analyze-task.js";
+import { activeDomainTag, type ActiveDomainResponse } from "../../domain/workbench-contracts.js";
 
 const HTTP_BODY_LIMIT_BYTES = 16 * 1024;
+const TaskBlueprintRequestSchema = z.strictObject({ task: z.string().max(2048) });
 
 export interface BuildHttpAppOptions {
   readonly domain?: ActiveDomain;
   readonly documents?: DocumentLibraryPort;
-  readonly runAgent: RunAgentUseCase;
+  readonly runAgent?: RunAgentUseCase;
+  readonly activeDomain?: ActiveDomainResponse;
+  readonly taskAnalyzer?: { analyze(input: unknown, signal?: AbortSignal): Promise<TaskAnalysisResult> };
   readonly resolveCitation?: ResolveCitationUseCase;
   readonly conversationCommand?: ConversationCommandHandler;
   readonly streams?: RunStreamPort;
@@ -177,13 +183,40 @@ export function buildHttpApp(options: BuildHttpAppOptions): FastifyInstance {
     }),
   );
 
-  app.post(
+  const taskAnalyzer = options.taskAnalyzer;
+  if (taskAnalyzer) {
+    app.post("/api/v1/task-blueprints", {
+      onRequest: [async (_request, reply) => { reply.header("Cache-Control", "no-store"); }, bindCallerSignal],
+    }, async (request, reply) => {
+      const body = TaskBlueprintRequestSchema.safeParse(request.body);
+      if (!body.success) return reply.status(400).send({ ok: false, code: "INVALID_TASK" });
+      const result = await taskAnalyzer.analyze(body.data.task, request.getDecorator<AbortSignal>("agentRunSignal"));
+      if (result.ok) return reply.send(result);
+      const status = { INVALID_TASK: 400, CANCELLED: 499, IDENTITY_FAILURE: 500, PROVIDER_FAILURE: 502, INVALID_PROVIDER_OUTPUT: 502 };
+      return reply.status(status[result.code]).send(result);
+    });
+  }
+  const activeDomain = options.activeDomain;
+  if (activeDomain) {
+    app.get("/api/v1/active-domain", async (_request, reply) =>
+      reply.header("Cache-Control", "no-store").send(activeDomain));
+  }
+
+  const runAgent = options.runAgent;
+  if (runAgent) app.post(
     "/api/v1/agent-runs",
     {
       onRequest: bindCallerSignal,
     },
     async (request, reply) => {
-      const result = await options.runAgent(
+      const expectedDomain = request.headers["if-match"];
+      if (expectedDomain !== undefined && (!activeDomain || expectedDomain !== activeDomainTag(activeDomain))) {
+        return reply.status(412).send({ ok: false, error: {
+          code: "ACTIVE_DOMAIN_CHANGED",
+          message: "Reload the approved domain before execution.",
+        } });
+      }
+      const result = await runAgent(
         request.body,
         request.getDecorator<AbortSignal>("agentRunSignal"),
       );
