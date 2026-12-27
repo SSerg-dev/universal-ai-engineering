@@ -8,6 +8,8 @@ Delivered typed execution, tools, MCP, retrieval, state, evaluations, observabil
 
 ## v2.0 — Universal Engine Consolidation
 
-**Status:** Planning
+**Status:** Offline verification complete. Architecture review, approval and stability pending. DOM-03 evaluation binding and database-dependent validation remain open.
 
 Make the Universal Agentic OS Engine the product. Separate optional capabilities and domain definitions, add a validated/human-approved task blueprint flow, retain internal-docs only as conformance evidence, and prove reuse with another small domain.
+
+[Architecture review packet](../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md)

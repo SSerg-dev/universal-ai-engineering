@@ -1,12 +1,12 @@
-# Universal Agentic OS Course
+# Universal Agentic OS Engine
 
-A ten-iteration TypeScript course and reference implementation for building an Agentic OS around one internal-documentation assistant.
+A TypeScript engine for preparing domain definitions, checking capability compatibility and executing an explicitly approved domain. Internal docs and QA are local conformance profiles. The original ten-iteration course remains available as implementation history.
 
 The assistant evolves through a stable walkthrough:
 
 `question → document search → tools → answer → state → quality evaluation`
 
-## Current Scope
+## Historical foundation
 
 The first iteration is intentionally small:
 
@@ -56,6 +56,8 @@ This mode uses the deterministic reference profiles and requires no database or 
 
 ## Documentation
 
+- [v2.0 architecture review packet](docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md)
+- [Approved-domain runbook](docs/how-to/run-approved-domain.md)
 - [Запуск и остановка с постоянной локальной базой](docs/how-to/run-persistent-local-database.ru.md)
 - [Local Markdown/TXT upload, preview and searchable document library](docs/how-to/local-document-library.md)
 - [Iteration 9 guardrails and explicit resumable approval](docs/iterations/09-guardrails-approval.md)
