@@ -1,0 +1,167 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { access, mkdtemp, readFile, readdir, realpath, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+
+import { buildHttpApp } from "../dist/src/adapters/inbound/http.js";
+import { createOfflineTaskAnalyzer } from "../dist/src/composition/create-offline-task-analyzer.js";
+import { reviewSelectedDomain, selectApprovedDomain } from "../dist/src/composition/select-approved-domain.js";
+import { activeDomainTag } from "../dist/src/domain/workbench-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../dist/src/domain/tool-events.js";
+import { testDomainSigner } from "../dist/tests/fixtures/domain-approval.js";
+
+async function until(check) {
+  const end = Date.now() + 15_000;
+  do {
+    const result = await check();
+    if (result) return result;
+    await pause(100);
+  } while (Date.now() < end);
+  throw new Error("Timed out waiting for the browser smoke check");
+}
+
+async function findBrowser() {
+  const candidates = [process.env.UAOS_BROWSER_BIN,
+    join(process.env.ProgramFiles ?? "", "Google/Chrome/Application/chrome.exe"),
+    join(process.env["ProgramFiles(x86)"] ?? "", "Microsoft/Edge/Application/msedge.exe")];
+  for (const candidate of candidates.filter(Boolean)) {
+    try { await access(candidate); return candidate; } catch { /* Try the next installed browser. */ }
+  }
+  throw new Error("Set UAOS_BROWSER_BIN to an installed Chromium browser");
+}
+
+function browserCommands(socket, exceptions) {
+  let id = 0;
+  socket.addEventListener("message", ({ data }) => {
+    if (JSON.parse(data).method === "Runtime.exceptionThrown") exceptions.push("PAGE_EXCEPTION");
+  });
+  return (method, params = {}) => new Promise((resolve, reject) => {
+    const requestId = ++id;
+    const signal = AbortSignal.timeout(8000);
+    const onAbort = () => reject(new Error(`Browser command timed out: ${method}`));
+    const onMessage = ({ data }) => {
+      const response = JSON.parse(data);
+      if (response.id !== requestId) return;
+      socket.removeEventListener("message", onMessage);
+      signal.removeEventListener("abort", onAbort);
+      if (response.error) reject(new Error(`Browser command failed: ${method}`));
+      else resolve(response.result);
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+    socket.addEventListener("message", onMessage, { signal });
+    socket.send(JSON.stringify({ id: requestId, method, params }));
+  });
+}
+
+const executable = await findBrowser();
+const assets = fileURLToPath(new URL("../ui/dist/inspector/browser/", import.meta.url));
+const index = await readFile(join(assets, "index.html"));
+const assetNames = new Set((await readdir(assets)).filter((name) => /\.(?:js|css)$/u.test(name)));
+const temporaryRoot = await realpath(tmpdir());
+const root = await mkdtemp(join(temporaryRoot, "uaos-workbench-"));
+let app, browser, browserExited, socket, command;
+try {
+  const selectedId = "qa-report";
+  const reviewed = await reviewSelectedDomain(selectedId);
+  const { definition, manifestRevision } = reviewed;
+  const approval = testDomainSigner.sign(selectedId, definition.revision, manifestRevision);
+  const journalRoot = join(root, "journal");
+  const runtime = await selectApprovedDomain({
+    selectedId, approval, approvalPublicKey: testDomainSigner.publicKey,
+    journalRoot, fixtureRoot: root,
+  });
+  app = buildHttpApp({ ...runtime, taskAnalyzer: await createOfflineTaskAnalyzer() });
+  const requests = [];
+  app.addHook("onResponse", async (request, reply) => {
+    if (request.url.startsWith("/api/")) requests.push({
+      url: request.url, status: reply.statusCode, ifMatch: request.headers["if-match"],
+      revision: reply.getHeader("x-uaos-domain-revision"), manifest: reply.getHeader("x-uaos-manifest-revision"),
+    });
+  });
+  app.get("/workbench", async (_request, reply) => reply.type("text/html").send(index));
+  app.get("/:asset", async (request, reply) => {
+    const name = request.params.asset;
+    if (!assetNames.has(name)) return reply.code(404).send();
+    return reply.type(name.endsWith(".css") ? "text/css" : "text/javascript").send(await readFile(join(assets, name)));
+  });
+  await app.listen({ host: "127.0.0.1", port: 0 });
+
+  const profile = join(root, "profile");
+  browser = spawn(executable, ["--headless", "--remote-debugging-port=0", "--remote-debugging-address=127.0.0.1",
+    `--user-data-dir=${profile}`, "--no-first-run", "--disable-extensions", "--disable-background-networking", "about:blank"],
+  { windowsHide: true, stdio: "ignore" });
+  browserExited = once(browser, "exit").catch(() => undefined);
+  const port = await until(async () => {
+    if (browser.exitCode !== null || !browser.pid) throw new Error("Browser exited before startup");
+    const data = await readFile(join(profile, "DevToolsActivePort"), "utf8").catch(() => "");
+    const firstLine = data.split(/\r?\n/u)[0];
+    return /^\d+$/u.test(firstLine) ? firstLine : null;
+  });
+  const browserInfo = `http://127.0.0.1:${port}`;
+  const debug = async (path) => (await fetch(browserInfo + path, { signal: AbortSignal.timeout(3000) })).json();
+  const version = await debug("/json/version");
+  const page = (await debug("/json/list")).find(({ type }) => type === "page");
+  assert(page, "Chromium did not expose a page");
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await once(socket, "open", { signal: AbortSignal.timeout(8000) });
+  const exceptions = [];
+  command = browserCommands(socket, exceptions);
+  async function evaluate(expression) {
+    const response = await command("Runtime.evaluate", { expression, returnByValue: true });
+    assert(!response.exceptionDetails, "Browser evaluation failed");
+    return response.result.value;
+  }
+  async function submit(id, text) {
+    await evaluate(`document.querySelector(${JSON.stringify(id)}).focus()`);
+    await command("Input.insertText", { text });
+    await evaluate(`document.querySelector(${JSON.stringify(id)}).form.querySelector('button[type=submit]').click()`);
+  }
+  await command("Runtime.enable");
+  await command("Page.navigate", { url: app.listeningOrigin + "/workbench" });
+  await until(() => evaluate("!!document.querySelector('#domain-input')"));
+  assert.equal(await evaluate("document.querySelector('label[for=domain-input]').textContent.trim()"), definition.uiTerminology.inputLabel);
+
+  await submit("#task-description", "обобщи результаты тестирования");
+  const draft = await until(() => evaluate("document.querySelector('[aria-labelledby=blueprint-title]')?.textContent"));
+  for (const part of ["Черновик готов. Ожидает утверждения.", "Совместим с эталонным профилем", selectedId,
+    definition.revision, manifestRevision]) assert(draft.includes(part), part);
+  assert(!requests.some(({ url }) => url === "/api/v1/agent-runs"), "Draft submission executed the domain");
+
+  const expected = "QA gate: FAIL. Passed: 1. Failed: 0. Blocked: 1.";
+  await submit("#domain-input", '{"cases":[{"id":"login","status":"passed"},{"id":"upload","status":"blocked"}]}');
+  const resultExpression = "document.querySelector('[aria-labelledby=active-title]')";
+  await until(() => evaluate(`${resultExpression}.querySelector('[role=status]')?.textContent.includes(${JSON.stringify(expected)})`));
+  assert.equal(await evaluate(`${resultExpression}.querySelector('h3').textContent.trim()`), definition.uiTerminology.resultLabel);
+  const runId = await evaluate(`${resultExpression}.querySelector('p code').textContent.trim()`);
+  assert.match(runId, /^run-[a-z0-9-]+$/u);
+  const journal = await readFile(join(journalRoot, "domains", selectedId, definition.revision, manifestRevision, `${runId}.jsonl`), "utf8");
+  const events = journal.trim().split(/\r?\n/u).map((line) => RegisteredAgentEventEnvelopeSchema.parse(JSON.parse(line)));
+  assert(events.every((event) => event.runId === runId));
+  assert(events.some((event) => event.eventType === "tool.succeeded" && event.payload.toolName === "check_qa_report"));
+  assert.equal(events.at(-1).eventType, "run.succeeded");
+  assert.deepEqual(requests.map(({ url, status }) => [url, status]), [
+    ["/api/v1/active-domain", 200], ["/api/v1/task-blueprints", 200], ["/api/v1/agent-runs", 200],
+  ]);
+  assert.deepEqual(requests[2], {
+    url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(runtime.domain),
+    revision: definition.revision, manifest: manifestRevision,
+  });
+  assert.deepEqual(exceptions, []);
+  console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
+    qaAnswer: expected, runId, journalEvents: events.length, javascriptExceptions: exceptions.length }, null, 2));
+} finally {
+  try {
+    if (command) await command("Browser.close").catch(() => {});
+    if (socket) socket.close();
+    if (browser && browser.exitCode === null && browser.signalCode === null) browser.kill();
+    if (browserExited) await Promise.race([browserExited, pause(3000)]);
+    if (app) await app.close();
+  } finally {
+    assert.equal(dirname(await realpath(root)), temporaryRoot);
+    await rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  }
+}
