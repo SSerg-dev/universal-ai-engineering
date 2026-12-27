@@ -89,6 +89,10 @@ Milestone v2.0 consolidates the existing ten-iteration implementation into a dom
 - [ ] 14-01 — Produce dependency/removal evidence, migrate remaining capabilities and remove only proven dead runtime paths.
 - [ ] 14-02 — Run full validation, repair traceability and links, and assemble architecture/review/approval evidence for human review.
 
+## Deferred structure work
+
+- Review moving the root backend source from `src/` to `server/src/` after Phase 13, as a candidate for Phase 14 or a separate maintenance plan. Keep `ui/src/` in place. Inventory imports, TypeScript configuration, tests, npm commands, and compiled API/CLI entry points before deciding how to move.
+
 ## Requirement Coverage
 
 | Phase | Requirement IDs | Count |
