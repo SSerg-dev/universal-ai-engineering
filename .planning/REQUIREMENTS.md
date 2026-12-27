@@ -25,7 +25,7 @@ The v1.0 implementation already provides typed execution, tools, MCP, retrieval,
 
 - [x] **DOM-01**: Developer can define a task domain through a strict versioned DomainDefinition containing purpose, inputs, capabilities, tool bindings, policies, evaluations and UI terminology.
 - [x] **DOM-02**: Invalid, unknown-version, over-budget or internally inconsistent domain definitions are rejected before runtime effects.
-- [ ] **DOM-03**: Approved domain definitions have a content identity and immutable revision that bind composition, execution evidence and evaluations.
+- [x] **DOM-03**: Approved domain definitions have a content identity and immutable revision that bind composition, execution evidence and evaluations.
 
 ### Composition
 
@@ -94,7 +94,7 @@ Complete means that the assigned phase implementation and automated verification
 | CAP-03 | Phase 11 | Complete |
 | DOM-01 | Phase 11 | Complete |
 | DOM-02 | Phase 11 | Complete |
-| DOM-03 | Phase 11 | Partial. Definition identity, approved composition and execution evidence are verified; approved-domain evaluation binding remains open. |
+| DOM-03 | Phase 11 | Definition identity, approved execution and revision-bound QA evaluations verified across Phases 11, 12 and the Phase 14 follow-up. Review pending. |
 | COMP-01 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-02 | Phase 12 | Implemented and automatically verified in 12-01; review pending |
 | COMP-03 | Phase 12 | Offline example verified in 12-01; review pending |
@@ -115,8 +115,7 @@ Complete means that the assigned phase implementation and automated verification
 - v2.0 requirements: 24 total
 - Mapped to phases: 24
 - Unmapped: 0
-- Verified within current scope: 23
-- Partial: 1 (DOM-03)
+- Verified within current scope: 24
 
 [Requirement evidence and limitations](../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md#requirement-evidence)
 

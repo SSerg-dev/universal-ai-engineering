@@ -10,6 +10,7 @@ This packet covers the implementation through Phase 14 and is ready for architec
 | Approved composition | The host selects one registered domain and verifies a trusted operator approval for the exact definition and host manifest. Exact factory tuples are preflighted before construction and only admitted tools reach the shared engine. [Approved composition](../architecture/decisions/ADR-0020-approved-domain-composition.md), [manifest approval](../architecture/decisions/ADR-0021-domain-host-manifest-approval.md) |
 | Draft analysis | The provider-neutral analyzer returns a strict, immutable draft. The offline provider matches whole supported reference requests. Unmatched tasks report gaps and drafts carry no authority. [Draft analyzer](../architecture/decisions/ADR-0022-draft-task-analyzer.md) |
 | Interfaces | CLI, HTTP and Angular expose the draft identity and compatibility. The workbench reads labels from verified active metadata and submits the displayed revisions as an execution precondition. Analyzer-only startup has no execution route. [Workbench transport](../architecture/decisions/ADR-0023-workbench-transport.md) |
+| Approved-domain evaluation | A declared host suite is bound by digest to the approved manifest. The QA profile evaluates through the shared runtime and publishes reports under both approved revisions. [Evaluation evidence contract](../architecture/decisions/ADR-0024-approved-domain-evaluation.md) |
 | Compatibility surface | The two migrated offline domains share the same typed loop. Historical iterations remain callable through the compatibility selector, and their artifacts remain available without deciding admissibility in the approved-domain path. [Dependency inventory](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md), [archived foundation](../../.planning/MILESTONES.md) |
 
 ## Requirement evidence
@@ -24,7 +25,7 @@ This packet covers the implementation through Phase 14 and is ready for architec
 | CAP-03 | 11 | [Catalog tests](../../tests/unit/capability-catalog.test.ts) verify missing ports, adapter kinds and permissions fail closed. |
 | DOM-01 | 11 | [Contract tests](../../tests/contracts/universal-engine-contracts.test.ts) verify the strict versioned definition and canonical identity. |
 | DOM-02 | 11 | [Contract tests](../../tests/contracts/universal-engine-contracts.test.ts) reject invalid input before digesting and [catalog tests](../../tests/unit/capability-catalog.test.ts) reject work over the host budget. |
-| DOM-03 | 11 | [Contract tests](../../tests/contracts/universal-engine-contracts.test.ts) prove immutable definition identity and [cross-domain tests](../../tests/integration/cross-domain-conformance.test.ts) prove approval and execution evidence binding. **Partial.** The [approved composer](../../src/composition/create-approved-domain-runtime.ts) rejects nonempty evaluation bindings. Revision-bound evaluation reports for that path remain open. |
+| DOM-03 | 11 | [Contract tests](../../tests/contracts/universal-engine-contracts.test.ts) prove immutable definition identity. [Cross-domain tests](../../tests/integration/cross-domain-conformance.test.ts) cover approved execution and [approved evaluation tests](../../tests/integration/approved-domain-evaluation.test.ts) verify both revisions, persisted reports, journal references and mismatch rejection. |
 | COMP-01 | 12 | [Cross-domain tests](../../tests/integration/cross-domain-conformance.test.ts) compare CLI and Fastify execution, domain/manifest revisions and journals. |
 | COMP-02 | 12 | [Composition tests](../../tests/integration/approved-domain-composition.test.ts) verify signed approval, freshness, manifest and binding preflight, and configured tool isolation. |
 | COMP-03 | 12 | [Cross-domain tests](../../tests/integration/cross-domain-conformance.test.ts) run internal-docs as a selectable host profile. The original fixture CLI remains a compatibility entry point. |
@@ -43,16 +44,15 @@ This packet covers the implementation through Phase 14 and is ready for architec
 
 ## Open review items
 
-1. Decide the acceptance condition for DOM-03. To satisfy its current wording, bind an evaluation report to the approved definition and manifest revisions and prove that mismatched revisions fail closed. Historical evaluation fixtures do not verify this binding.
-2. Run database and database-backed browser verification when PostgreSQL can be started. Historical passes remain linked through the [capability inventory](../architecture/capability-inventory.md) and are evidence for their original revisions.
-3. Review the trusted-local operator assumption and the lifecycle of future adapter factories. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the current trust boundaries and remaining lifecycle work.
+1. Run database and database-backed browser verification when PostgreSQL can be started. Historical passes remain linked through the [capability inventory](../architecture/capability-inventory.md) and are evidence for their original revisions.
+2. Review the trusted-local operator assumption and the lifecycle of future adapter factories. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the current trust boundaries and remaining lifecycle work.
 
 ## Review states
 
 | State | v2.0 status |
 |---|---|
-| Implementation | Current offline engine, composition and workbench are implemented. Evaluation binding in DOM-03 is open. |
-| Automated verification | Offline backend, UI and transport verification recorded in 14-02. Database and dependent browser gates are deferred. |
+| Implementation | Current offline engine, composition, workbench and approved QA evaluation are implemented. |
+| Automated verification | Offline backend, UI and transport verification was recorded in 14-02. See the [DOM-03 follow-up](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) for evaluation binding. Database and dependent browser gates are deferred. |
 | Architectural review | Packet ready; reviewer verdict pending. |
 | Human approval | Pending for v2.0. The historical human approval applies only to Phase 1. |
 | Stability | Pending. |

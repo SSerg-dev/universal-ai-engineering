@@ -78,6 +78,16 @@ Invoke-RestMethod -Uri http://127.0.0.1:3000/api/v1/agent-runs -Method Post -Con
 
 The result is QA gate: FAIL. Passed: 1. Failed: 0. Blocked: 1.
 
+## Evaluate the approved QA profile
+
+Review and sign the current QA profile as above. The suite digest and evaluator version are in the reviewed manifest. The QA revision pair from before evaluation support requires a fresh approval. The [QA profile source](../../src/composition/qa-report-domain.ts) contains the three conformance cases for pass, fail and blocked behavior.
+
+```powershell
+npm run uaos -- eval
+```
+
+The command emits an `approved-domain-eval-report-1.0` JSON report and saves it under `.uaos/evaluations/domains/<domain-id>/<domain-revision>/<manifest-revision>/<evaluation-id>.json`. Set `UAOS_REPORT_ROOT` to select another base directory. Each case's `runId` points to the ordinary execution journal for that revision pair. Exit code `0` means the conformance cases passed, `2` means a case failed, and `1` means the report could not be produced. The current `internal-docs` profile has no approved suite. See the [evaluation contract](../architecture/decisions/ADR-0024-approved-domain-evaluation.md).
+
 ## Trust boundary
 
 This is a local operator approval workflow, not remote user authentication. Anyone who can read the operator's private key or modify trusted host startup config is inside the operator trust boundary. The Task Analyzer must not receive key material, the signing command, approval write access or startup configuration authority. No endpoint or model tool issues approval. A revoked key can be removed/replaced in trusted startup config; reissue approvals as needed. The manifest is versioned host metadata, not a hash of binaries or document contents; host-owned versions must be bumped on behavioral changes.
