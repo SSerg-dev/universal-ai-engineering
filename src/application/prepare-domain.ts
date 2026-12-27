@@ -8,7 +8,7 @@ import {
 import type { ContentIdentityPort } from "./ports/content-identity-port.js";
 
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
-type DeepReadonly<T> = { readonly [K in keyof T]: DeepReadonly<T[K]> };
+export type DeepReadonly<T> = { readonly [K in keyof T]: DeepReadonly<T[K]> };
 type PreparationCode = "INVALID_DEFINITION" | "REVISION_MISMATCH" | "IDENTITY_FAILURE";
 
 export type PrepareDomainResult =
@@ -59,7 +59,7 @@ function canonicalJson(value: JsonValue): string {
   return `{${members.map(([key, member]) => `${JSON.stringify(key)}:${canonicalJson(member)}`).join(",")}}`;
 }
 
-function deepFreeze<T>(value: T): DeepReadonly<T> {
+export function deepFreeze<T>(value: T): DeepReadonly<T> {
   if (value !== null && typeof value === "object") {
     for (const child of Object.values(value)) deepFreeze(child);
     Object.freeze(value);
