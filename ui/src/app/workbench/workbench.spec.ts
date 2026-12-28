@@ -14,6 +14,7 @@ const compatibility = {
   conflicting: [],
   unnecessary: [],
 };
+const approvedDomain = { approval: "approved", revision, manifestRevision, compatibility, terminology };
 const draft = {
   schemaVersion: "task-blueprint-1.0",
   status: "draft",
@@ -83,7 +84,7 @@ describe("Angular workbench", () => {
 
   it("uses approved terminology and sends the displayed revision as an execution precondition", async () => {
     const fetcher = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json({ approval: "approved", revision, manifestRevision, compatibility, terminology }))
+      .mockResolvedValueOnce(Response.json(approvedDomain))
       .mockResolvedValueOnce(Response.json({
         ok: true, answer: "QA gate: PASS", runId: "run-qa", sources: [], usage: { modelCalls: 2, toolCalls: 1 },
       }));
@@ -103,5 +104,90 @@ describe("Angular workbench", () => {
     }));
     expect(root.textContent).toContain(terminology.resultLabel);
     expect(root.textContent).toContain("run-qa");
+  });
+
+  it("shows an unmatched task as a draft with explicit gaps", async () => {
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(Response.json({ ok: true, blueprint: {
+        ...draft,
+        proposal: { ...draft.proposal, id: "proposed-task", requiredCapabilities: [] },
+        confidence: "low",
+        unsupportedNeeds: ["Inventory capability is unavailable."],
+        compatibility: { kind: "unavailable", code: "NO_EXACT_PROFILE_MATCH" },
+      } }));
+    const fixture = await render(fetcher);
+    const root = fixture.nativeElement as HTMLElement;
+    submit(root, "task-description", "plan inventory management");
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.textContent).toContain("Точного эталонного профиля нет.");
+    });
+    expect(root.textContent).toContain("Неподдержанные требования");
+    expect(root.textContent).toContain("Inventory capability is unavailable.");
+    expect(root.textContent).toContain("Ожидает утверждения");
+    expect(root.querySelector("#domain-input")).toBeNull();
+    expect(fetcher.mock.calls.map(([url]) => url)).toEqual(["/api/v1/active-domain", "/api/v1/task-blueprints"]);
+  });
+
+  it("reloads changed revisions without replaying the old execution input", async () => {
+    const newRevision = "c".repeat(64);
+    const newManifest = "d".repeat(64);
+    const updated = {
+      ...approvedDomain, revision: newRevision, manifestRevision: newManifest,
+      compatibility: { ...compatibility, revision: newRevision },
+    };
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json(approvedDomain))
+      .mockResolvedValueOnce(Response.json({ ok: false }, { status: 412 }))
+      .mockResolvedValueOnce(Response.json(updated))
+      .mockResolvedValueOnce(Response.json({
+        ok: true, answer: "QA gate: PASS", runId: "run-updated", sources: [], usage: { modelCalls: 2, toolCalls: 1 },
+      }));
+    const fixture = await render(fetcher);
+    const root = fixture.nativeElement as HTMLElement;
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.querySelector("#domain-input")).not.toBeNull();
+    });
+    submit(root, "domain-input", "previous input");
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.textContent).toContain(newManifest);
+      expect(root.querySelector<HTMLTextAreaElement>("#domain-input")?.disabled).toBe(false);
+    });
+    expect(root.querySelector("[role=alert]")?.textContent).toContain("Активный домен изменился");
+    expect(root.textContent).toContain(newRevision);
+    expect(root.querySelector<HTMLTextAreaElement>("#domain-input")?.value).toBe("");
+    expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
+      "/api/v1/active-domain", "/api/v1/agent-runs", "/api/v1/active-domain",
+    ]);
+    expect(fetcher).toHaveBeenNthCalledWith(2, "/api/v1/agent-runs", expect.objectContaining({
+      headers: expect.objectContaining({ "If-Match": `"${revision}.${manifestRevision}"` }),
+    }));
+
+    submit(root, "domain-input", "new input");
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.textContent).toContain("run-updated");
+    });
+    expect(fetcher).toHaveBeenNthCalledWith(4, "/api/v1/agent-runs", expect.objectContaining({
+      headers: expect.objectContaining({ "If-Match": `"${newRevision}.${newManifest}"` }),
+      body: JSON.stringify({ question: "new input" }),
+    }));
+    expect(root.querySelector("[role=alert]")).toBeNull();
+  });
+
+  it("keeps the execution form hidden when active domain metadata is inconsistent", async () => {
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ ...approvedDomain, revision: "c".repeat(64) }));
+    const fixture = await render(fetcher);
+    const root = fixture.nativeElement as HTMLElement;
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.querySelector("[role=alert]")?.textContent).toContain("Не удалось проверить активный домен");
+    });
+    expect(root.querySelector("#domain-input")).toBeNull();
+    expect(fetcher.mock.calls.map(([url]) => url)).toEqual(["/api/v1/active-domain"]);
   });
 });

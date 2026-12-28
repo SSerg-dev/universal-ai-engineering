@@ -74,8 +74,12 @@ describe("Task Analyzer transports", () => {
       expect(response.json()).toEqual(activeDomain);
       expect(response.headers["cache-control"]).toBe("no-store");
       const request = { method: "POST" as const, url: "/api/v1/agent-runs", payload: { question: "{}" } };
-      const stale = activeDomainTag({ ...activeDomain, manifestRevision: "1".repeat(64) });
-      expect((await app.inject({ ...request, headers: { "if-match": stale } })).statusCode).toBe(412);
+      for (const field of ["revision", "manifestRevision"] as const) {
+        const stale = activeDomainTag({ ...activeDomain, [field]: "1".repeat(64) });
+        const rejected = await app.inject({ ...request, headers: { "if-match": stale } });
+        expect(rejected.statusCode).toBe(412);
+        expect(rejected.json()).toMatchObject({ ok: false, error: { code: "ACTIVE_DOMAIN_CHANGED" } });
+      }
       expect(runAgent).not.toHaveBeenCalled();
       expect((await app.inject({ ...request, headers: { "if-match": activeDomainTag(activeDomain) } })).statusCode).toBe(200);
       expect(runAgent).toHaveBeenCalledOnce();
