@@ -6,9 +6,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
 
 import { buildHttpApp } from "../dist/src/adapters/inbound/http.js";
+import { Sha256ContentIdentity } from "../dist/src/adapters/outbound/sha256-content-identity.js";
+import { CapabilityCatalog } from "../dist/src/application/capability-catalog.js";
+import { defineTool } from "../dist/src/application/tool-registry.js";
+import { createApprovedDomainRuntime, describeApprovedDomainProfile } from "../dist/src/composition/create-approved-domain-runtime.js";
 import { createOfflineTaskAnalyzer } from "../dist/src/composition/create-offline-task-analyzer.js";
+import { createLocalDomainCore } from "../dist/src/composition/local-domain-core.js";
 import { reviewSelectedDomain, selectApprovedDomain } from "../dist/src/composition/select-approved-domain.js";
 import { activeDomainTag } from "../dist/src/domain/workbench-contracts.js";
 import { RegisteredAgentEventEnvelopeSchema } from "../dist/src/domain/tool-events.js";
@@ -57,6 +63,50 @@ function browserCommands(socket, exceptions) {
   });
 }
 
+async function createReplacementRuntime(reviewed, journalRoot, freshInput) {
+  const { definition, manifest } = reviewed;
+  const { revision: previousRevision, ...body } = definition;
+  const [adapter] = manifest.adapters;
+  const { toolName } = adapter;
+  // The replacement is a signed browser-test profile. Its tool accepts only the new input.
+  const profile = {
+    selectedId: body.id,
+    definition: {
+      ...body, evaluationBindings: [],
+      uiTerminology: { ...body.uiTerminology, inputLabel: "QA results JSON (updated)" },
+    },
+    identity: new Sha256ContentIdentity(),
+    capabilities: new CapabilityCatalog(manifest.capabilities.map(({ descriptor }) => descriptor), {
+      bindings: manifest.capabilities.map(({ binding }) => binding),
+      permissions: manifest.hostPermissions, budget: manifest.hostBudget, conflicts: [],
+    }),
+    coreProfile: { id: "qa-browser-test-core", version: "1.0.0" },
+    factories: [{
+      ...adapter,
+      create: () => defineTool({
+        name: toolName, description: "Verify the explicit retry input",
+        inputSchema: z.strictObject({ question: z.literal(freshInput) }),
+        outputSchema: z.literal("QA gate: PASS. Passed: 1. Failed: 0. Blocked: 0."),
+        execute: async () => "QA gate: PASS. Passed: 1. Failed: 0. Blocked: 0.",
+      }),
+    }],
+  };
+  const updated = describeApprovedDomainProfile(profile);
+  assert.notEqual(updated.definition.revision, previousRevision);
+  assert.notEqual(updated.manifestRevision, reviewed.manifestRevision);
+  return createApprovedDomainRuntime({
+    ...profile,
+    approval: testDomainSigner.sign(body.id, updated.definition.revision, updated.manifestRevision),
+    approvalPublicKey: testDomainSigner.publicKey,
+    createCore: (domain) => createLocalDomainCore(domain, journalRoot, {
+      async request(input) {
+        return input.state === "awaiting_tool" ? { type: "call_tool", toolName, arguments: { question: input.question } }
+          : { type: "final_answer", answer: input.toolResult.output, sourceIds: [] };
+      },
+    }),
+  });
+}
+
 const executable = await findBrowser();
 const assets = fileURLToPath(new URL("../ui/dist/inspector/browser/", import.meta.url));
 const index = await readFile(join(assets, "index.html"));
@@ -74,21 +124,25 @@ try {
     selectedId, approval, approvalPublicKey: testDomainSigner.publicKey,
     journalRoot, fixtureRoot: root,
   });
-  app = buildHttpApp({ ...runtime, taskAnalyzer: await createOfflineTaskAnalyzer() });
   const requests = [];
-  app.addHook("onResponse", async (request, reply) => {
-    if (request.url.startsWith("/api/")) requests.push({
-      url: request.url, status: reply.statusCode, ifMatch: request.headers["if-match"],
-      revision: reply.getHeader("x-uaos-domain-revision"), manifest: reply.getHeader("x-uaos-manifest-revision"),
+  const taskAnalyzer = await createOfflineTaskAnalyzer();
+  async function serve(approvedRuntime, port) {
+    app = buildHttpApp({ ...approvedRuntime, taskAnalyzer });
+    app.addHook("onResponse", async (request, reply) => {
+      if (request.url.startsWith("/api/")) requests.push({
+        url: request.url, status: reply.statusCode, ifMatch: request.headers["if-match"],
+        revision: reply.getHeader("x-uaos-domain-revision"), manifest: reply.getHeader("x-uaos-manifest-revision"),
+      });
     });
-  });
-  app.get("/workbench", async (_request, reply) => reply.type("text/html").send(index));
-  app.get("/:asset", async (request, reply) => {
-    const name = request.params.asset;
-    if (!assetNames.has(name)) return reply.code(404).send();
-    return reply.type(name.endsWith(".css") ? "text/css" : "text/javascript").send(await readFile(join(assets, name)));
-  });
-  await app.listen({ host: "127.0.0.1", port: 0 });
+    app.get("/workbench", async (_request, reply) => reply.type("text/html").send(index));
+    app.get("/:asset", async (request, reply) => {
+      const name = request.params.asset;
+      if (!assetNames.has(name)) return reply.code(404).send();
+      return reply.type(name.endsWith(".css") ? "text/css" : "text/javascript").send(await readFile(join(assets, name)));
+    });
+    await app.listen({ host: "127.0.0.1", port });
+  }
+  await serve(runtime, 0);
 
   const profile = join(root, "profile");
   browser = spawn(executable, ["--headless", "--remote-debugging-port=0", "--remote-debugging-address=127.0.0.1",
@@ -116,7 +170,7 @@ try {
     return response.result.value;
   }
   async function submit(id, text) {
-    await evaluate(`document.querySelector(${JSON.stringify(id)}).focus()`);
+    await evaluate(`(() => { const input = document.querySelector(${JSON.stringify(id)}); input.focus(); input.select(); })()`);
     await command("Input.insertText", { text });
     await evaluate(`document.querySelector(${JSON.stringify(id)}).form.querySelector('button[type=submit]').click()`);
   }
@@ -150,9 +204,48 @@ try {
     url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(runtime.domain),
     revision: definition.revision, manifest: manifestRevision,
   });
+  const freshInput = '{"cases":[{"id":"login","status":"passed"}]}';
+  const replacement = await createReplacementRuntime(reviewed, journalRoot, freshInput);
+  const { revision: nextRevision, manifestRevision: nextManifest } = replacement.domain;
+  const serverPort = Number(new URL(app.listeningOrigin).port);
+  let replacementRuns = 0;
+  await app.close();
+  await serve({
+    ...replacement,
+    runAgent(input, signal) {
+      replacementRuns++;
+      return replacement.runAgent(input, signal);
+    },
+  }, serverPort);
+
+  // Leave the open page on the old metadata and submit using its displayed revision pair.
+  assert(await evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(manifestRevision)})`));
+  await submit("#domain-input", '{"cases":[{"id":"stale","status":"blocked"}]}');
+  await until(() => evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})
+    && document.querySelector('#domain-input')?.disabled === false`));
+  assert(await evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(nextRevision)})`));
+  assert.equal(await evaluate("document.querySelector('label[for=domain-input]').textContent.trim()"), replacement.activeDomain.terminology.inputLabel);
+  assert.match(await evaluate(`${resultExpression}.querySelector('[role=alert]').textContent`), /Активный домен изменился/u);
+  assert.equal(await evaluate("document.querySelector('#domain-input').value"), "");
+  assert(await evaluate("document.querySelector('#domain-input').form.querySelector('button[type=submit]').disabled"));
+  assert.deepEqual(requests.slice(3).map(({ url, status }) => [url, status]), [
+    ["/api/v1/agent-runs", 412], ["/api/v1/active-domain", 200],
+  ]);
+  assert.equal(requests[3].ifMatch, activeDomainTag(runtime.domain));
+  assert.equal(replacementRuns, 0, "The stale input reached the replacement engine or was replayed");
+
+  await submit("#domain-input", freshInput);
+  await until(() => evaluate(`${resultExpression}.querySelector('[role=status]')?.textContent.includes('QA gate: PASS')`));
+  assert.equal(replacementRuns, 1);
+  assert.deepEqual(requests.slice(5), [{
+    url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(replacement.domain),
+    revision: nextRevision, manifest: nextManifest,
+  }]);
   assert.deepEqual(exceptions, []);
   console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
-    qaAnswer: expected, runId, journalEvents: events.length, javascriptExceptions: exceptions.length }, null, 2));
+    qaAnswer: expected, runId, journalEvents: events.length,
+    revisionChange: { from: runtime.domain, to: replacement.domain, staleStatus: 412, automaticRuns: 0, manualRuns: replacementRuns },
+    javascriptExceptions: exceptions.length }, null, 2));
 } finally {
   try {
     if (command) await command("Browser.close").catch(() => {});
