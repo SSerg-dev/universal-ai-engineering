@@ -125,9 +125,13 @@ try {
     journalRoot, fixtureRoot: root,
   });
   const requests = [];
+  let executionPosts = 0;
   const taskAnalyzer = await createOfflineTaskAnalyzer();
   async function serve(approvedRuntime, port) {
     app = buildHttpApp({ ...approvedRuntime, taskAnalyzer });
+    app.addHook("onRequest", async (request) => {
+      if (request.method === "POST" && request.url === "/api/v1/agent-runs") executionPosts++;
+    });
     app.addHook("onResponse", async (request, reply) => {
       if (request.url.startsWith("/api/")) requests.push({
         url: request.url, status: reply.statusCode, ifMatch: request.headers["if-match"],
@@ -241,10 +245,37 @@ try {
     url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(replacement.domain),
     revision: nextRevision, manifest: nextManifest,
   }]);
+
+  // Retire the active profile while the browser still holds the replacement revision.
+  const shutdownRequestStart = requests.length;
+  const shutdownPostsStart = executionPosts;
+  let inactiveRuns = 0;
+  await app.close();
+  await serve({
+    async runAgent() {
+      inactiveRuns++;
+      throw new Error("A request reached the engine after the active domain was removed");
+    },
+  }, serverPort);
+  await submit("#domain-input", freshInput);
+  await until(() => evaluate(`${resultExpression}.textContent.includes('Запущен режим анализа черновиков.')`));
+  assert.equal(await evaluate(`!${resultExpression}.querySelector('form')`), true);
+  assert.equal(await evaluate("!document.querySelector('#domain-input')"), true);
+  assert(!await evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})`));
+  assert(!await evaluate(`${resultExpression}.textContent.includes('QA gate: PASS')`));
+  assert.match(await evaluate(`${resultExpression}.querySelector('[role=alert]').textContent`), /Активный домен изменился/u);
+  assert(await evaluate("!!document.querySelector('#task-description') && !!document.querySelector('#blueprint-title')"));
+  assert.deepEqual(requests.slice(shutdownRequestStart).map(({ url, status }) => [url, status]), [
+    ["/api/v1/agent-runs", 412], ["/api/v1/active-domain", 404],
+  ]);
+  assert.equal(requests[shutdownRequestStart].ifMatch, activeDomainTag(replacement.domain));
+  assert.equal(executionPosts - shutdownPostsStart, 1, "The browser replayed a POST after the active domain disappeared");
+  assert.equal(inactiveRuns, 0);
   assert.deepEqual(exceptions, []);
   console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
     qaAnswer: expected, runId, journalEvents: events.length,
     revisionChange: { from: runtime.domain, to: replacement.domain, staleStatus: 412, automaticRuns: 0, manualRuns: replacementRuns },
+    domainUnavailable: { staleStatus: 412, metadataStatus: 404, executionPosts: executionPosts - shutdownPostsStart, engineRuns: inactiveRuns, formVisible: false },
     javascriptExceptions: exceptions.length }, null, 2));
 } finally {
   try {
