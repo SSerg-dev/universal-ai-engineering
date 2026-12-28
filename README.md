@@ -56,6 +56,8 @@ This mode uses the deterministic reference profiles and requires no database or 
 
 ## Documentation
 
+- [Как устроен движок v2.0 и как запустить его без базы](docs/architecture/engine-guide-v2.ru.md)
+- [Маршрут изучения проекта на примере QA-домена](docs/learning-roadmap-v2.ru.md)
 - [v2.0 architecture review packet](docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md)
 - [Approved-domain runbook](docs/how-to/run-approved-domain.md)
 - [Запуск и остановка с постоянной локальной базой](docs/how-to/run-persistent-local-database.ru.md)

@@ -224,3 +224,17 @@ TcpTestSucceeded : True
 3. Выполнить `docker compose -f compose.retrieval.yaml down`.
 
 Главное правило: сохраняйте тот же пароль и не используйте `docker compose down -v`.
+
+
+## 11 Первый PowerShell, API на порту 3000: =================================================
+cd D:\projects-ai\_devin\universal-ai-engineering
+npm run build
+node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+
+## Второй PowerShell, UI на порту 4200:
+cd D:\projects-ai\_devin\universal-ai-engineering
+npm --prefix ui start
+
+## Открыть UI в браузере:
+http://127.0.0.1:4200
+

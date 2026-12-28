@@ -127,7 +127,7 @@ try {
   const requests = [];
   let executionPosts = 0;
   const taskAnalyzer = await createOfflineTaskAnalyzer();
-  async function serve(approvedRuntime, port) {
+  async function serve(approvedRuntime, port, metadataFailure) {
     app = buildHttpApp({ ...approvedRuntime, taskAnalyzer });
     app.addHook("onRequest", async (request) => {
       if (request.method === "POST" && request.url === "/api/v1/agent-runs") executionPosts++;
@@ -138,6 +138,10 @@ try {
         revision: reply.getHeader("x-uaos-domain-revision"), manifest: reply.getHeader("x-uaos-manifest-revision"),
       });
     });
+    if (metadataFailure) {
+      app.get("/api/v1/active-domain", async (_request, reply) =>
+        reply.code(500).send({ error: metadataFailure }));
+    }
     app.get("/workbench", async (_request, reply) => reply.type("text/html").send(index));
     app.get("/:asset", async (request, reply) => {
       const name = request.params.asset;
@@ -250,13 +254,14 @@ try {
   const shutdownRequestStart = requests.length;
   const shutdownPostsStart = executionPosts;
   let inactiveRuns = 0;
-  await app.close();
-  await serve({
+  const inactiveRuntime = {
     async runAgent() {
       inactiveRuns++;
       throw new Error("A request reached the engine after the active domain was removed");
     },
-  }, serverPort);
+  };
+  await app.close();
+  await serve(inactiveRuntime, serverPort);
   await submit("#domain-input", freshInput);
   await until(() => evaluate(`${resultExpression}.textContent.includes('Запущен режим анализа черновиков.')`));
   assert.equal(await evaluate(`!${resultExpression}.querySelector('form')`), true);
@@ -269,13 +274,40 @@ try {
     ["/api/v1/agent-runs", 412], ["/api/v1/active-domain", 404],
   ]);
   assert.equal(requests[shutdownRequestStart].ifMatch, activeDomainTag(replacement.domain));
-  assert.equal(executionPosts - shutdownPostsStart, 1, "The browser replayed a POST after the active domain disappeared");
+  const shutdownPosts = executionPosts - shutdownPostsStart;
+  assert.equal(shutdownPosts, 1, "The browser replayed a POST after the active domain disappeared");
+  assert.equal(inactiveRuns, 0);
+
+  await app.close();
+  await serve(replacement, serverPort);
+  await command("Page.navigate", { url: app.listeningOrigin + "/workbench" });
+  await until(() => evaluate(`!!document.querySelector('#domain-input')
+    && ${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})`));
+
+  const failureRequestStart = requests.length;
+  const failurePostsStart = executionPosts;
+  const metadataFailure = "Synthetic internal metadata error";
+  await app.close();
+  await serve(inactiveRuntime, serverPort, metadataFailure);
+  await submit("#domain-input", freshInput);
+  await until(() => evaluate(`${resultExpression}.textContent.includes('Не удалось проверить активный домен. Обновите страницу.')`));
+  assert.equal(await evaluate(`!${resultExpression}.querySelector('form')`), true);
+  assert.equal(await evaluate("!document.querySelector('#domain-input')"), true);
+  assert(!await evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})`));
+  assert(!await evaluate(`${resultExpression}.textContent.includes(${JSON.stringify(metadataFailure)})`));
+  assert(await evaluate("!!document.querySelector('#task-description')"));
+  assert.deepEqual(requests.slice(failureRequestStart).map(({ url, status }) => [url, status]), [
+    ["/api/v1/agent-runs", 412], ["/api/v1/active-domain", 500],
+  ]);
+  assert.equal(requests[failureRequestStart].ifMatch, activeDomainTag(replacement.domain));
+  assert.equal(executionPosts - failurePostsStart, 1, "The browser replayed a POST after metadata retrieval failed");
   assert.equal(inactiveRuns, 0);
   assert.deepEqual(exceptions, []);
   console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
     qaAnswer: expected, runId, journalEvents: events.length,
     revisionChange: { from: runtime.domain, to: replacement.domain, staleStatus: 412, automaticRuns: 0, manualRuns: replacementRuns },
-    domainUnavailable: { staleStatus: 412, metadataStatus: 404, executionPosts: executionPosts - shutdownPostsStart, engineRuns: inactiveRuns, formVisible: false },
+    domainUnavailable: { staleStatus: 412, metadataStatus: 404, executionPosts: shutdownPosts, engineRuns: 0, formVisible: false },
+    metadataFailure: { staleStatus: 412, metadataStatus: 500, executionPosts: executionPosts - failurePostsStart, engineRuns: inactiveRuns, formVisible: false },
     javascriptExceptions: exceptions.length }, null, 2));
 } finally {
   try {
