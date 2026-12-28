@@ -1,6 +1,6 @@
 # Universal Agentic OS v2.0 — Architecture review packet
 
-This packet covers the implementation through Phase 14. See the [review verdict](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md), [project scope](../../.planning/PROJECT.md), [roadmap](../../.planning/ROADMAP.md) and [offline verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md).
+This packet covers the implementation through Phase 14. See the [review verdict](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md), [project scope](../../.planning/PROJECT.md), [roadmap](../../.planning/ROADMAP.md) and [offline verification](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md).
 
 ## Design to review
 
@@ -11,7 +11,7 @@ This packet covers the implementation through Phase 14. See the [review verdict]
 | Draft analysis | The provider-neutral analyzer returns a strict, immutable draft. The offline provider matches whole supported reference requests. Unmatched tasks report gaps and drafts carry no authority. [Draft analyzer](../architecture/decisions/ADR-0022-draft-task-analyzer.md) |
 | Interfaces | CLI, HTTP and Angular expose the draft identity and compatibility. The workbench reads labels from verified active metadata and submits the displayed revisions as an execution precondition. Analyzer-only startup has no execution route. [Workbench transport](../architecture/decisions/ADR-0023-workbench-transport.md) |
 | Approved-domain evaluation | A declared host suite is bound by digest to the approved manifest. The QA profile evaluates through the shared runtime and publishes reports under both approved revisions. [Evaluation evidence contract](../architecture/decisions/ADR-0024-approved-domain-evaluation.md) |
-| Compatibility surface | The two migrated offline domains share the same typed loop. Historical iterations remain callable through the compatibility selector, and their artifacts remain available without deciding admissibility in the approved-domain path. [Dependency inventory](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md), [archived foundation](../../.planning/MILESTONES.md) |
+| Compatibility surface | The two migrated offline domains share the same typed loop. Historical iterations remain callable through the compatibility selector, and their artifacts remain available without deciding admissibility in the approved-domain path. [Dependency inventory](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md), [archived foundation](../../.planning/MILESTONES.md) |
 
 ## Requirement evidence
 
@@ -39,20 +39,20 @@ This packet covers the implementation through Phase 14. See the [review verdict]
 | UX-03 | 13 | [Transport tests](../../tests/integration/task-workbench.test.ts) compare complete CLI/HTTP drafts and [UI tests](../../ui/src/app/workbench/workbench.spec.ts) verify rendered identity and compatibility with runtime validation. |
 | GOV-01 | 14 | [Archived foundation](../../.planning/MILESTONES.md), [historical threat model](../../.planning/milestones/v1.0-phases/UAOS-09-guardrails-approval/09-THREAT-MODEL.md), [Phase 1 approval](ITERATION-01-approval.json) and [current selectors](../../src/composition/select-approved-domain.ts) preserve history and keep runtime authority in the host. |
 | GOV-02 | 14 | [Cross-domain conformance](../../tests/integration/cross-domain-conformance.test.ts) and [composition checks](../../tests/integration/approved-domain-composition.test.ts) verify only the migrated offline document lookup and QA tools are admitted. Legacy PostgreSQL, MCP and other optional capabilities retain their own evidence. |
-| GOV-03 | 14 | The [removal inventory](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md) checks live and test consumers and records declaration-only cleanup. The folder move remains a separate maintenance task. |
-| GOV-04 | 14 | The [review states](#review-states) and [offline verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md) distinguish implementation, verification and acceptance. |
+| GOV-03 | 14 | The [removal inventory](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-01-SUMMARY.md) checks live and test consumers and records declaration-only cleanup. The folder move remains a separate maintenance task. |
+| GOV-04 | 14 | The [review states](#review-states) and [offline verification](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-02-SUMMARY.md) distinguish implementation, verification and acceptance. |
 
-## Open review items
+## Acceptance and deployment considerations
 
-1. Record explicit operator acceptance when the reviewer is satisfied with the [final release verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md). R14-01 was resolved by making unavailable evidence explicit in [ADR-0025](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
-2. Keep the trusted local operator assumption and future factory lifecycle constraints visible. The [Phase 12 findings](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the boundaries.
+1. The operator [accepted v2.0](../../.planning/milestones/v2.0-APPROVAL.md) after [final release verification](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md). R14-01 was resolved by making unavailable evidence explicit in [ADR-0025](../architecture/decisions/ADR-0025-evaluation-journal-evidence.md).
+2. Keep the trusted local operator assumption and future factory lifecycle constraints visible. The [Phase 12 findings](../../.planning/milestones/v2.0-phases/UAOS-12-domain-composition-and-conformance/12-ARCHITECTURE-REVIEW.md) and [hardening follow-up](../../.planning/milestones/v2.0-phases/UAOS-12-domain-composition-and-conformance/12-HARDENING-SUMMARY.md) document the boundaries.
 
 ## Review states
 
 | State | v2.0 status |
 |---|---|
 | Implementation | Current offline engine, composition, workbench and approved QA evaluation are implemented. |
-| Automated verification | Offline backend, UI, transport and [DOM-03 follow-up](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) passed. The [final release verification](../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md) records passing database and browser checks. |
-| Architectural review | Reviewed. R14-01 is resolved and the candidate is ready for operator acceptance. |
-| Human approval | Pending for v2.0. The historical human approval applies only to Phase 1. |
+| Automated verification | Offline backend, UI, transport and [DOM-03 follow-up](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-DOM-03-SUMMARY.md) passed. The [final release verification](../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md) records passing database and browser checks. |
+| Architectural review | Reviewed. R14-01 is resolved. |
+| Human approval | v2.0 milestone accepted on 2026-12-27. Runtime domain approvals remain separate. |
 | Stability | Pending. |

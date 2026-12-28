@@ -83,7 +83,7 @@ This mode uses the deterministic reference profiles and requires no database or 
 - [Legacy baseline index](docs/archive/LEGACY-BASELINE.md)
 - [Reset evidence](docs/reviews/RESET-0001-evidence.md)
 - [GSD project context](.planning/PROJECT.md)
-- [Requirements](.planning/REQUIREMENTS.md)
+- [Requirements](.planning/milestones/v2.0-REQUIREMENTS.md)
 - [Roadmap](.planning/ROADMAP.md)
 - [Current state](.planning/STATE.md)
 

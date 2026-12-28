@@ -19,4 +19,4 @@ npm run build:ui
 node scripts/check-workbench-browser.mjs
 ```
 
-The [browser smoke script](../../../scripts/check-workbench-browser.mjs) prints evidence and closes its temporary browser and server. The [acceptance checklist](14-ARCHITECTURE-REVIEW.md) tracks the remaining gates.
+The [browser smoke script](../../../../scripts/check-workbench-browser.mjs) prints evidence and closes its temporary browser and server. The [acceptance checklist](14-ARCHITECTURE-REVIEW.md) tracks the remaining gates.

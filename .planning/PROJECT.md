@@ -8,7 +8,15 @@ A configurable Agentic OS Engine that turns a reviewed task definition into a ty
 
 A new task can become a validated, human-approved Agentic OS configuration without rewriting the engine.
 
-## Current Milestone: v2.0 Universal Engine Consolidation
+## Current State
+
+v2.0 Universal Engine Consolidation was accepted and closed on 2026-12-27. The release covers the reviewed local engine, approved internal-docs and QA runtimes, draft-only Task Analyzer and revision-bound evaluation evidence. See the [operator decision](milestones/v2.0-APPROVAL.md) and [release verification](milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-ACCEPTANCE-VERIFICATION.md).
+
+## Next Milestone Goals
+
+The next milestone has yet to be defined. Deferred work is recorded in the [archived roadmap](milestones/v2.0-ROADMAP.md).
+
+## Completed Milestone: v2.0 Universal Engine Consolidation
 
 **Goal:** Separate engine, capabilities and domain definitions, then prove that a reviewed task can become a safe runnable configuration without rewriting the engine.
 
@@ -24,14 +32,14 @@ A new task can become a validated, human-approved Agentic OS configuration witho
 
 Phase 1 was explicitly approved on 2026-11-09 after the typed loop, CLI/HTTP adapters, JSONL, and 90-test validation were delivered.
 
-### Active
+### Delivered in v2.0
 
-- [ ] Separate the stable engine from optional capabilities and task-specific domain definitions.
-- [ ] Define a strict DomainDefinition and compatibility report that expose supported and missing capabilities.
-- [ ] Turn natural-language task analysis into a draft blueprint that requires explicit human approval before activation.
-- [ ] Preserve provider-neutral core contracts and existing capability behavior through compatibility tests.
-- [ ] Prove reuse with internal-docs as an optional conformance example and one second small domain.
-- [ ] Retain architecture decisions, threat models, tests and review evidence without course-specific product requirements.
+- [x] Separate the stable engine from optional capabilities and task-specific domain definitions.
+- [x] Define a strict DomainDefinition and compatibility report that expose supported and missing capabilities.
+- [x] Turn natural-language task analysis into a draft blueprint that requires explicit human approval before activation.
+- [x] Preserve provider-neutral core contracts and existing capability behavior through compatibility tests.
+- [x] Prove reuse with internal-docs as an optional conformance example and one second small domain.
+- [x] Retain architecture decisions, threat models, tests and review evidence without course-specific product requirements.
 
 ### Out of Scope
 
@@ -104,6 +112,6 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update context with evidence and lessons.
 
 ---
-*Last updated: 2026-12-03 for milestone v2.0 Universal Engine Consolidation*
+*Last updated: 2026-12-27 at v2.0 milestone closeout*
 
 Phase 9 implements a sealed host policy, required metadata audit, same guarded factory across execution paths, durable explicit approval/CAS/lease state and fixed-root Markdown publication with honest uncertain outcomes/reconciliation. GUARD-01 is implemented; review, human approval and stability remain pending. Phase 10 routing/course packaging is next.

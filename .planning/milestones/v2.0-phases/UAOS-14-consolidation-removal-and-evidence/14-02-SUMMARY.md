@@ -7,7 +7,7 @@ human_review: pending
 
 # 14-02 — Offline verification and review handoff
 
-The [architecture review packet](../../../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md) maps all 24 requirements to evidence, including 23 verified within scope and one partial requirement. DOM-03 currently binds a definition and host manifest to approved execution and journal evidence. Revision-bound evaluations for approved domains remain open.
+The [architecture review packet](../../../../docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md) maps all 24 requirements to evidence, including 23 verified within scope and one partial requirement. DOM-03 currently binds a definition and host manifest to approved execution and journal evidence. Revision-bound evaluations for approved domains remain open.
 
 ## Reproduction and results
 
@@ -19,4 +19,4 @@ The [architecture review packet](../../../docs/reviews/V2-ARCHITECTURE-REVIEW-PA
 | Requirement traceability | Confirmed that all 24 requirements appear exactly once in the requirements, phase coverage and review matrix, with matching phase assignments. |
 | PostgreSQL | Docker reported the container stopped before and after verification. Volume `universal-ai-engineering_retrieval-data` was attached. Database and database-backed browser checks remain deferred. |
 
-The [14-01 inventory](14-01-SUMMARY.md) preserves the `server/src/` migration assessment. The [roadmap](../../ROADMAP.md) tracks remaining milestone gates. This handoff leaves architectural review, human approval and stability pending.
+The [14-01 inventory](14-01-SUMMARY.md) preserves the `server/src/` migration assessment. The [roadmap](../../v2.0-ROADMAP.md) tracks remaining milestone gates. This handoff leaves architectural review, human approval and stability pending.

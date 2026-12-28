@@ -8,16 +8,16 @@ human_approval: pending
 
 # Phase 12 — Hardening verification
 
-User authorized this wave after the [Phase 12 architecture review](12-ARCHITECTURE-REVIEW.md). The implementation follows proposed [ADR-0021](../../../docs/architecture/decisions/ADR-0021-domain-host-manifest-approval.md). Neither Phase 13 nor real operator approval was started.
+User authorized this wave after the [Phase 12 architecture review](12-ARCHITECTURE-REVIEW.md). The implementation follows proposed [ADR-0021](../../../../docs/architecture/decisions/ADR-0021-domain-host-manifest-approval.md). Neither Phase 13 nor real operator approval was started.
 
 ## Implemented
 
 | Change | Commit | Evidence |
 |---|---|---|
-| QA duplicate and escaped-equivalent object keys fail closed; valid cases still work | `53a7a3b` | [Nine QA scenarios](../../../tests/integration/qa-report-json.test.ts) |
-| Effect-free review of exact domain plus versioned selected host manifest; v2 approval signs both revisions and operator label | `7c4f542` | [Composer](../../../src/composition/create-approved-domain-runtime.ts), [signature verifier](../../../src/composition/domain-approval.ts), [approval tests](../../../tests/integration/approved-domain-composition.test.ts) |
-| Separate local operator review/keygen/sign utility; existing v1 approvals rejected; no implicit activation | `7c4f542` | [Operator smoke test](../../../tests/smoke/domain-approval-cli.test.ts), [runbook](../../../docs/how-to/run-approved-domain.md) |
-| CLI and HTTP report exact domain and manifest revisions on success and failure; new journals scoped by both, historical journals unchanged | `7c4f542` | [Cross-domain conformance](../../../tests/integration/cross-domain-conformance.test.ts) |
+| QA duplicate and escaped-equivalent object keys fail closed; valid cases still work | `53a7a3b` | [Nine QA scenarios](../../../../tests/integration/qa-report-json.test.ts) |
+| Effect-free review of exact domain plus versioned selected host manifest; v2 approval signs both revisions and operator label | `7c4f542` | [Composer](../../../../src/composition/create-approved-domain-runtime.ts), [signature verifier](../../../../src/composition/domain-approval.ts), [approval tests](../../../../tests/integration/approved-domain-composition.test.ts) |
+| Separate local operator review/keygen/sign utility; existing v1 approvals rejected; no implicit activation | `7c4f542` | [Operator smoke test](../../../../tests/smoke/domain-approval-cli.test.ts), [runbook](../../../../docs/how-to/run-approved-domain.md) |
+| CLI and HTTP report exact domain and manifest revisions on success and failure; new journals scoped by both, historical journals unchanged | `7c4f542` | [Cross-domain conformance](../../../../tests/integration/cross-domain-conformance.test.ts) |
 
 The exact existing domain-definition digests remain valid as identities, but a v1 approval is not valid authority in the new domain path. Re-review and operator-sign the pair using a trusted public key. The legacy iteration-selected runtime, dependencies, PostgreSQL and document UI are unchanged by this wave.
 

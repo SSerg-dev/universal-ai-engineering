@@ -7,4 +7,4 @@ Approved-domain reports use `approved-domain-eval-report-1.1`. Each case records
 
 Unavailable or unverified evidence requires an `execution-failed` case and a failed gate. The runner preserves the existing CLI exit code `2` for a valid report with a failed gate. Publication uses the same approved-domain and manifest binding. Existing on-disk reports retain their original version. The suite, scoring rule and approval revisions stay the same.
 
-Verify the report and failed CLI status when the registered agent cannot write the start event, a success terminal event, or a failure terminal event. See the [architecture review](../../../.planning/phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md).
+Verify the report and failed CLI status when the registered agent cannot write the start event, a success terminal event, or a failure terminal event. See the [architecture review](../../../.planning/milestones/v2.0-phases/UAOS-14-consolidation-removal-and-evidence/14-ARCHITECTURE-REVIEW.md).

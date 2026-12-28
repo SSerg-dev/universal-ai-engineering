@@ -18,7 +18,7 @@ The analyzer accepts task text, parses one bounded provider proposal and returns
 
 | Requirement | Evidence |
 |---|---|
-| BLUE-01 | [Analyzer integration tests](../../../tests/integration/task-analyzer.test.ts) verify strict drafts with goals, inputs, capabilities, adapter bindings, policies, evaluation ideas and open decisions. |
+| BLUE-01 | [Analyzer integration tests](../../../../tests/integration/task-analyzer.test.ts) verify strict drafts with goals, inputs, capabilities, adapter bindings, policies, evaluation ideas and open decisions. |
 | BLUE-02 | Tests cover unknown and mixed tasks, altered revisions, explicit gaps and confidence limits. |
 | BLUE-03 | Duplicate keys, privileged fields and malformed drafts fail closed. The existing signed approval path rejects a draft submitted as an approval. |
 | BLUE-04 | Tests run the offline adapter against real read-only review snapshots and substitute an independent provider. |
@@ -34,4 +34,4 @@ Threats T-13-01, T-13-02 and T-13-03 are exercised by the hostile provider, alte
 
 ## Self-Check: PASSED
 
-[ADR-0022](../../../docs/architecture/decisions/ADR-0022-draft-task-analyzer.md) remains Proposed. Plan 13-02 owns CLI, HTTP and Angular presentation. Architectural review, human approval and stability remain pending.
+[ADR-0022](../../../../docs/architecture/decisions/ADR-0022-draft-task-analyzer.md) remains Proposed. Plan 13-02 owns CLI, HTTP and Angular presentation. Architectural review, human approval and stability remain pending.
