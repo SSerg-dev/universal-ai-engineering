@@ -1,9 +1,13 @@
-# Roadmap: Universal Agentic OS Course
+# Roadmap: Universal Agentic OS Engine
 
-## Overview
+## Completed milestones
 
-One internal-documentation assistant evolves through ten runnable vertical slices. Each phase introduces one capability, preserves earlier behavior, produces tests and evidence, and remains unapproved until explicit human review.
+- [x] [v2.0 Universal Engine Consolidation](milestones/v2.0-ROADMAP.md) · Phases 11–14 · [Accepted 2026-12-27](milestones/v2.0-APPROVAL.md)
+- [x] [v1.0 Ten-Iteration Foundation](milestones/v1.0-phases/) · Historical baseline superseded by v2.0
 
+<<<<<<< HEAD
+The next milestone has yet to be defined. See [milestone history](MILESTONES.md).
+=======
 ## Phases
 
 - [ ] **Phase 1: Typed Agent Loop** - Establish contracts and deliver one agent, one tool, shared CLI/API, journal, and deterministic tests.
@@ -190,3 +194,4 @@ Phases execute sequentially: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 �
 | 8. Streaming Angular UI | 0/2 | Not started | - |
 | 9. Guardrails and Approval | 0/2 | Not started | - |
 | 10. Router and Course Completion | 0/2 | Not started | - |
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc

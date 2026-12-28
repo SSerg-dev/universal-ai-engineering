@@ -1,0 +1,123 @@
+<header class="site-header">
+  <div class="shell header-row">
+    <span class="brand">Universal Agentic OS</span>
+    <a href="/">Журнал выполнения</a>
+  </div>
+</header>
+
+<main class="shell pb-12">
+  <section class="hero">
+    <h1>Анализ задач</h1>
+    <p class="intro text-muted">Опишите задачу, чтобы получить черновик домена и проверить совместимость.</p>
+  </section>
+
+  <section class="panel question-panel mb-6">
+    <form (submit)="analyze($event)">
+      <label for="task-description">Описание задачи</label>
+      <textarea #description id="task-description" rows="3" maxlength="2048" [value]="task()"
+        (input)="task.set(description.value)" [disabled]="analyzing()"
+        placeholder="Например, обобщи результаты тестирования"></textarea>
+      <button class="primary" type="submit" [disabled]="analyzing()">Создать черновик</button>
+      @if (analyzing()) { <p role="status">Анализируем задачу…</p> }
+      @if (analysisError()) { <p class="error-copy" role="alert">{{ analysisError() }}</p> }
+    </form>
+  </section>
+
+  @if (draft(); as blueprint) {
+    <section class="panel question-panel mb-6 break-words" aria-labelledby="blueprint-title">
+      <h2 id="blueprint-title">Черновик домена</h2>
+      <p role="status">Черновик готов. Ожидает утверждения.</p>
+      <dl class="my-4 grid gap-2">
+        <div><dt>Домен</dt><dd><code>{{ blueprint.proposal.id }}</code></dd></div>
+        <div><dt>Ревизия</dt><dd><code>{{ blueprint.revision }}</code></dd></div>
+        <div><dt>Уверенность</dt><dd>{{ { low: 'Низкая', medium: 'Средняя', high: 'Высокая' }[blueprint.confidence] }}</dd></div>
+        <div>
+          <dt>Совместимость</dt>
+          @if (blueprint.compatibility.kind === 'reference-match') {
+            <dd>{{ blueprint.compatibility.report.compatible ? 'Совместим с эталонным профилем' : 'Несовместим с эталонным профилем' }}</dd>
+            <dd>Ревизия манифеста <code>{{ blueprint.compatibility.manifestRevision }}</code></dd>
+          } @else {
+            <dd>Совместимость не проверена. Точного эталонного профиля нет.</dd>
+          }
+        </div>
+      </dl>
+      <div class="grid gap-4 sm:grid-cols-2">
+        @for (group of [
+          {label: 'Цели', items: blueprint.goals},
+          {label: 'Предположения', items: blueprint.assumptions},
+          {label: 'Возможности', items: blueprint.proposal.requiredCapabilities},
+          {label: 'Неподдержанные требования', items: blueprint.unsupportedNeeds},
+          {label: 'Открытые решения', items: blueprint.openDecisions},
+          {label: 'Идеи для проверок', items: blueprint.evaluationIdeas}
+        ]; track group.label) {
+          @if (group.items.length) {
+            <div>
+              <h3>{{ group.label }}</h3>
+              <ul class="list-disc pl-5">@for (item of group.items; track $index) { <li>{{ item }}</li> }</ul>
+            </div>
+          }
+        }
+      </div>
+      <details class="mt-4">
+        <summary>Технические детали</summary>
+        <dl class="my-2 grid gap-2">
+          <div><dt>Входы</dt><dd>{{ blueprint.proposal.purpose }}</dd>
+            @for (input of blueprint.proposal.inputs; track input.id) {
+              <dd><code>{{ input.id }}</code> · {{ input.kind }}{{ input.required ? ' · обязательный' : '' }}</dd>
+            }
+          </div>
+          @for (binding of blueprint.proposal.toolBindings; track binding.toolName) {
+            <div><dt>Инструмент <code>{{ binding.toolName }}</code></dt><dd>{{ binding.capabilityId }} · {{ binding.adapterKind }}</dd></div>
+          }
+          <div><dt>Разрешения</dt><dd>{{ blueprint.proposal.policies.allowedPermissions.join(', ') || 'Нет' }}</dd></div>
+          <div><dt>Бюджет</dt><dd>{{ blueprint.proposal.policies.budget.timeoutMs }} мс ·
+            модель: {{ blueprint.proposal.policies.budget.maxModelCalls }} · инструменты: {{ blueprint.proposal.policies.budget.maxToolCalls }}</dd></div>
+          @for (binding of blueprint.proposal.evaluationBindings; track binding.id) {
+            <div><dt>Проверка <code>{{ binding.id }}</code></dt><dd>{{ binding.capabilityId }}</dd></div>
+          }
+        </dl>
+      </details>
+    </section>
+  }
+
+  <section class="panel question-panel break-words" aria-labelledby="active-title">
+    <h2 id="active-title">Активный домен</h2>
+    @if (loadingDomain()) {
+      <p role="status">Проверяем активный домен…</p>
+    } @else if (domainError()) {
+      <p class="error-copy" role="alert">{{ domainError() }}</p>
+    } @else if (active(); as domain) {
+      <p>Утверждён · совместим с сервером</p>
+      <dl class="my-4 grid gap-2">
+        <div><dt>Домен</dt><dd><code>{{ domain.compatibility.domainId }}</code></dd></div>
+        <div><dt>Ревизия</dt><dd><code>{{ domain.revision }}</code></dd></div>
+        <div><dt>Ревизия манифеста</dt><dd><code>{{ domain.manifestRevision }}</code></dd></div>
+      </dl>
+      <form (submit)="run($event, domain)">
+        <label for="domain-input">{{ domain.terminology.inputLabel }}</label>
+        <textarea #domainInput id="domain-input" rows="3" maxlength="2048" [value]="question()"
+          (input)="question.set(domainInput.value)" [disabled]="running()"></textarea>
+        <button class="primary" type="submit" [disabled]="running() || !question().trim()">Выполнить</button>
+      </form>
+      @if (running()) { <p role="status">Домен выполняет запрос…</p> }
+      @if (execution(); as result) {
+        @if (result.ok) {
+          <h3 class="mt-4">{{ domain.terminology.resultLabel }}</h3>
+          <p role="status">{{ result.answer }}</p>
+          <p>ID запуска <code>{{ result.runId }}</code></p>
+          <p>Вызовы модели: {{ result.usage.modelCalls }} · инструменты: {{ result.usage.toolCalls }}</p>
+          @if (result.sources.length) {
+            <ul aria-label="Источники проверки">
+              @for (source of result.sources; track $index) { <li>{{ source.title }} · <code>{{ source.documentId }}</code></li> }
+            </ul>
+          }
+        } @else {
+          <p class="error-copy" role="alert">Выполнение прервано ({{ result.error.code }}).</p>
+        }
+      }
+    } @else {
+      <p>Запущен режим анализа черновиков. Для выполнения нужен утверждённый домен.</p>
+    }
+    @if (executionError()) { <p class="error-copy" role="alert">{{ executionError() }}</p> }
+  </section>
+</main>

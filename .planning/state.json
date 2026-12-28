@@ -1,0 +1,33 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "v2.0",
+  "phases": [
+    {
+      "number": "11",
+      "name": "Engine, Capability and Domain Contracts",
+      "status": "complete"
+    },
+    {
+      "number": "12",
+      "name": "Domain Composition and Conformance",
+      "status": "complete"
+    },
+    {
+      "number": "13",
+      "name": "Task Analyzer and Universal Workbench",
+      "status": "complete"
+    },
+    {
+      "number": "14",
+      "name": "Consolidation, Removal and Evidence",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd:progress",
+    "label": "Show progress",
+    "reason": "Unsure of state — showing progress"
+  },
+  "updated_at": "2026-12-27T14:50:42.113Z"
+}

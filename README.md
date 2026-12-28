@@ -1,12 +1,12 @@
-# Universal Agentic OS Course
+# Universal Agentic OS Engine
 
-A ten-iteration TypeScript course and reference implementation for building an Agentic OS around one internal-documentation assistant.
+A TypeScript engine for preparing domain definitions, checking capability compatibility and executing an explicitly approved domain. Internal docs and QA are local conformance profiles. The original ten-iteration course remains available as implementation history.
 
 The assistant evolves through a stable walkthrough:
 
 `question → document search → tools → answer → state → quality evaluation`
 
-## Current Scope
+## Historical foundation
 
 The first iteration is intentionally small:
 
@@ -22,7 +22,7 @@ Later iterations add typed tools, MCP, RAG, memory, evaluations, observability, 
 
 ## Technology
 
-- TypeScript and Node.js 24
+- TypeScript and Node.js 26 (`26.x`; verified on 26.11.1)
 - Zod
 - Fastify
 - Vitest
@@ -31,19 +31,69 @@ Later iterations add typed tools, MCP, RAG, memory, evaluations, observability, 
 
 React and Next.js are not part of the selected architecture.
 
+## Task Analyzer workbench
+
+With Node.js 26 and the root and UI dependencies installed, run the API in the first terminal:
+
+```powershell
+npm run build
+npm run serve:analyzer
+```
+
+Run Angular in a second terminal and open <http://127.0.0.1:4200/workbench>.
+
+```powershell
+npm --prefix ui start
+```
+
+Try `обобщи результаты тестирования` or `найди ответ во внутренней документации`. The same analyzer is available in the CLI:
+
+```powershell
+npm run uaos -- analyze "summarize qa results"
+```
+
+This mode uses the deterministic reference profiles and requires no database or model credentials. Other tasks return a draft with explicit gaps when no exact reference matches. Stop the API and Angular with `Ctrl+C` in their respective terminals. See the [workbench transport decision](docs/architecture/decisions/ADR-0023-workbench-transport.md).
+
 ## Documentation
 
+- [Как устроен движок v2.0 и как запустить его без базы](docs/architecture/engine-guide-v2.ru.md)
+- [Маршрут изучения проекта на примере QA-домена](docs/learning-roadmap-v2.ru.md)
+- [v2.0 architecture review packet](docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md)
+- [Approved-domain runbook](docs/how-to/run-approved-domain.md)
+- [Запуск и остановка с постоянной локальной базой](docs/how-to/run-persistent-local-database.ru.md)
+- [Local Markdown/TXT upload, preview and searchable document library](docs/how-to/local-document-library.md)
+- [Iteration 9 guardrails and explicit resumable approval](docs/iterations/09-guardrails-approval.md)
+- [Iteration 9 evidence](docs/reviews/ITERATION-09-evidence.md)
+- [Iteration 8 streaming Angular inspector](docs/iterations/08-streaming-angular-ui.md)
+- [Iteration 8 evidence and desktop/mobile previews](docs/reviews/ITERATION-08-evidence.md)
+- [Iteration 7 observability and failure diagnosis](docs/iterations/07-observability.md)
+- [Iteration 7 evidence](docs/reviews/ITERATION-07-evidence.md)
+- [Iteration 6 evaluation gates](docs/iterations/06-evaluation-system.md)
+- [Iteration 6 evidence](docs/reviews/ITERATION-06-evidence.md)
+- [Iteration 5 durable state and memory](docs/iterations/05-durable-state-memory.md)
+- [Iteration 5 evidence](docs/reviews/ITERATION-05-evidence.md)
+- [Iteration 4 grounded retrieval](docs/iterations/04-grounded-retrieval.md)
+- [Iteration 4 evidence](docs/reviews/ITERATION-04-evidence.md)
+- [Iteration 3 MCP boundary](docs/iterations/03-mcp-boundary.md)
+- [Iteration 3 evidence](docs/reviews/ITERATION-03-evidence.md)
+- [Iteration 2 typed tools](docs/iterations/02-typed-tool-system.md)
+- [Iteration 2 evidence](docs/reviews/ITERATION-02-evidence.md)
+- [Iteration 1 walkthrough](docs/iterations/01-typed-agent-loop.md)
+- [Iteration 1 evidence](docs/reviews/ITERATION-01-evidence.md)
 - [Project brief](docs/PROJECT-BRIEF.md)
 - [Greenfield restart decision](docs/architecture/decisions/ADR-0002-greenfield-restart.md)
 - [Legacy baseline index](docs/archive/LEGACY-BASELINE.md)
 - [Reset evidence](docs/reviews/RESET-0001-evidence.md)
 - [GSD project context](.planning/PROJECT.md)
-- [Requirements](.planning/REQUIREMENTS.md)
+- [Requirements](.planning/milestones/v2.0-REQUIREMENTS.md)
 - [Roadmap](.planning/ROADMAP.md)
 - [Current state](.planning/STATE.md)
 
 ## Status
 
+<<<<<<< HEAD
+Phase 1 implementation is complete with offline CLI, Fastify HTTP, JSONL evidence, and deterministic tests. Its original Node.js 24 verification remains historical evidence; the active workspace baseline is Node.js 26 per ADR-0017. Phase 1 was explicitly approved on 2026-11-09. Phase 2 adds a typed registry and a second tool. Phase 3 adds a consented local stdio MCP capability. Phase 4 adds PostgreSQL/pgvector ingestion, extractive grounding, and immutable passage citations. Phase 5 adds explicit durable conversation commands, idempotent replay, fenced recovery, and scoped TTL memory. Phase 6 adds a sealed dataset, independent quality gates, immutable safe reports, and uaos eval. Phase 7 adds safe optional telemetry, measured operation spans, state/quality links, and database-independent uaos inspect. Phase 8 adds bounded typed streaming/reconnect/cancellation and a Russian Angular/Tailwind answer/citation inspector with an isolated compatible build. Phase 9 adds host-owned audited guardrails and explicit resumable fixed-root export approval through CLI/API. Select iterations explicitly through composition; iteration 1 remains the default. Phase 2–9 review and approval are pending. Stability remains a separate decision.
+=======
 Phase 1 is in progress. The typed loop and deterministic fixture adapters are implemented. CLI, Fastify HTTP, and file-backed JSONL integration are planned for 01-03. Formal architectural review and phase approval are pending.
 
 From the repository root with Node.js 24:
@@ -55,3 +105,4 @@ npm test
 ```
 
 After dependency installation, the build and tests run offline.
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
