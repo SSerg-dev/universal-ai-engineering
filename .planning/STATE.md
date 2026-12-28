@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 gsd_state_version: "1.0"
 milestone: v2.0
 status: Awaiting next milestone
@@ -16,6 +17,16 @@ progress:
 milestone_name: Universal Engine Consolidation
 current_phase: 14
 current_phase_name: Consolidation, Removal and Evidence
+=======
+gsd_state_version: '1.0'
+status: executing
+progress:
+  total_phases: 10
+  completed_phases: 0
+  total_plans: 21
+  completed_plans: 2
+  percent: 10
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
 ---
 
 # Project State
@@ -29,6 +40,7 @@ See: .planning/PROJECT.md (updated 2026-12-27)
 
 ## Current Position
 
+<<<<<<< HEAD
 Phase: Milestone v2.0 complete
 Plan: —
 Status: Awaiting next milestone
@@ -38,6 +50,18 @@ Last activity: 2026-12-27 — Milestone v2.0 completed and archived
 
 - v2.0 completed: 8 roadmap plans and 2 follow-up plans
 - Historical v1.0 plans completed: 25
+=======
+Phase: 1 of 10 (Typed Agent Loop)
+Plan: 2 of 3 complete in current phase
+Status: Ready for 01-03
+Last activity: 2026-11-06 — Implemented and tested the typed loop and deterministic adapters.
+
+Progress: 2/21 plans (10%)
+
+## Performance Metrics
+
+- Total plans completed: 2
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
 - Average duration: -
 - Total execution time: Not tracked; no cumulative duration claim
 
@@ -101,9 +125,14 @@ Deferred work is listed below. No next milestone has been defined.
 
 ### Blockers/Concerns
 
+<<<<<<< HEAD
 - Phase 1 approval is recorded in the archived v1.0 evidence. Stability and historical reset governance remain separate.
 - Historical Phases 2–9 are implemented but not human-approved; migration must preserve that distinction.
 - Active runtime validation uses Node.js 26.x, verified on 26.11.1. Node.js 24 references are historical evidence only.
+=======
+- The reset and proposed roadmap are implemented for review but not yet architecturally reviewed or approved.
+- Use Node.js 24 for project validation. Check node --version before running the project.
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
 
 ## Deferred Items
 
@@ -114,6 +143,7 @@ Deferred work is listed below. No next milestone has been defined.
 
 ## Session Continuity
 
+<<<<<<< HEAD
 Last session: 2026-12-27T14:50:42.015Z
 Stopped at: v2.0 accepted and archived
 Resume file: .planning/milestones/v2.0-APPROVAL.md
@@ -152,3 +182,8 @@ Phase 12 hardening on 2026-12-26: QA duplicate object keys fail closed; signed A
 ## Operator Next Steps
 
 - Start the next milestone with $gsd-new-milestone
+=======
+Last session: 2026-11-06
+Stopped at: 01-02 core verified. Next is 01-03, the CLI, Fastify API, and JSONL journal.
+Resume file: .planning/phases/01-typed-agent-loop/01-02-SUMMARY.md
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc

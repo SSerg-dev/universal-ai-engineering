@@ -116,8 +116,12 @@ The Phase 1 contract-first pass independently rechecked this record before any s
 ## Residual Notes
 
 - `.codex/.gsd-staging/` could not be removed because the host denied access. It is local GSD state under the Git-ignored `.codex/` directory and does not affect repository contents.
+<<<<<<< HEAD
 - At the original evidence capture, the greenfield working tree was uncommitted pending roadmap review and explicit acceptance. It was later committed as `b8650a3` without changing the recovery point or converting any Pending review, approval, or stability state.
 
 ## 2026-11-09 Forward Revalidation
 
 The [Iteration 1 evidence](ITERATION-01-evidence.md) links automated recovery, migration, retired-path, and governance checks to the implemented slice. The recovery commit remains e4a25e9, prior findings are preserved, and reset architectural review, approval, and stability remain Pending. The externally archived untracked planning ZIP was not independently verified in this session.
+=======
+- The reset was committed as b8650a3. Comparing it with e4a25e9 confirms 23 tracked baseline files and the deleted and migrated paths listed above. The old brownfield .planning projection and .gsd-ingest-manifest.yaml were untracked at the recovery commit. The external ZIP is the recorded recovery source for that material; its availability was not verified in 01-01. Architectural review and explicit approval of the reset remain pending.
+>>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
