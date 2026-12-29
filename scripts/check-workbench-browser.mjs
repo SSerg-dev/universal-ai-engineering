@@ -289,7 +289,7 @@ try {
   const metadataFailure = "Synthetic internal metadata error";
   await app.close();
   await serve(inactiveRuntime, serverPort, metadataFailure);
-  await submit("#domain-input", freshInput);
+  await submit("#domain-input", '{"cases":[{"id":"metadata-failure","status":"blocked"}]}');
   await until(() => evaluate(`${resultExpression}.textContent.includes('Не удалось проверить активный домен. Обновите страницу.')`));
   assert.equal(await evaluate(`!${resultExpression}.querySelector('form')`), true);
   assert.equal(await evaluate("!document.querySelector('#domain-input')"), true);
@@ -300,14 +300,58 @@ try {
     ["/api/v1/agent-runs", 412], ["/api/v1/active-domain", 500],
   ]);
   assert.equal(requests[failureRequestStart].ifMatch, activeDomainTag(replacement.domain));
-  assert.equal(executionPosts - failurePostsStart, 1, "The browser replayed a POST after metadata retrieval failed");
+  const failurePosts = executionPosts - failurePostsStart;
+  assert.equal(failurePosts, 1, "The browser replayed a POST after metadata retrieval failed");
   assert.equal(inactiveRuns, 0);
+
+  // Recover by reloading the same page after the approved runtime is restored.
+  const recoveryRequestStart = requests.length;
+  const recoveryPostsStart = executionPosts;
+  const recoveryInputs = [];
+  await app.close();
+  await serve({
+    ...replacement,
+    runAgent(input, signal) {
+      recoveryInputs.push(input.question);
+      return replacement.runAgent(input, signal);
+    },
+  }, serverPort);
+  await command("Page.reload", { ignoreCache: true });
+  await until(() => evaluate(`!!document.querySelector('#domain-input')
+    && document.querySelector('#domain-input').disabled === false
+    && ${resultExpression}.textContent.includes(${JSON.stringify(nextRevision)})
+    && ${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})`));
+  assert.equal(await evaluate("document.querySelector('#domain-input').value"), "");
+  assert(await evaluate("document.querySelector('#domain-input').form.querySelector('button[type=submit]').disabled"));
+  assert(!await evaluate(`${resultExpression}.querySelector('[role=alert]')`));
+  assert(!await evaluate(`${resultExpression}.textContent.includes('QA gate: PASS')`));
+  assert.deepEqual(requests.slice(recoveryRequestStart).map(({ url, status }) => [url, status]), [
+    ["/api/v1/active-domain", 200],
+  ]);
+  assert.equal(executionPosts - recoveryPostsStart, 0, "Reload replayed the failed POST");
+  assert.deepEqual(recoveryInputs, []);
+
+  await evaluate("document.querySelector('#domain-input').focus()");
+  await command("Input.insertText", { text: freshInput });
+  await until(() => evaluate(`document.querySelector('#domain-input').value === ${JSON.stringify(freshInput)}
+    && !document.querySelector('#domain-input').form.querySelector('button[type=submit]').disabled`));
+  assert.equal(executionPosts - recoveryPostsStart, 0, "Entering input executed the domain before manual submission");
+  assert.deepEqual(recoveryInputs, []);
+  await evaluate("document.querySelector('#domain-input').form.querySelector('button[type=submit]').click()");
+  await until(() => evaluate(`${resultExpression}.querySelector('[role=status]')?.textContent.includes('QA gate: PASS')`));
+  assert.equal(executionPosts - recoveryPostsStart, 1, "Manual submission must issue exactly one POST");
+  assert.deepEqual(recoveryInputs, [freshInput]);
+  assert.deepEqual(requests.slice(recoveryRequestStart + 1), [{
+    url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(replacement.domain),
+    revision: nextRevision, manifest: nextManifest,
+  }]);
   assert.deepEqual(exceptions, []);
   console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
     qaAnswer: expected, runId, journalEvents: events.length,
     revisionChange: { from: runtime.domain, to: replacement.domain, staleStatus: 412, automaticRuns: 0, manualRuns: replacementRuns },
     domainUnavailable: { staleStatus: 412, metadataStatus: 404, executionPosts: shutdownPosts, engineRuns: 0, formVisible: false },
-    metadataFailure: { staleStatus: 412, metadataStatus: 500, executionPosts: executionPosts - failurePostsStart, engineRuns: inactiveRuns, formVisible: false },
+    metadataFailure: { staleStatus: 412, metadataStatus: 500, executionPosts: failurePosts, engineRuns: inactiveRuns, formVisible: false },
+    metadataRecovery: { metadataStatus: 200, initialInput: "empty", automaticPosts: 0, manualPosts: executionPosts - recoveryPostsStart, engineRuns: recoveryInputs.length },
     javascriptExceptions: exceptions.length }, null, 2));
 } finally {
   try {
