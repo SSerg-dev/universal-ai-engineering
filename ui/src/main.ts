@@ -7,10 +7,10 @@ import { WorkbenchComponent } from "./app/workbench/workbench";
   selector: "uaos-app",
   imports: [InspectorComponent, WorkbenchComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `@if (workbench) { <uaos-workbench /> } @else { <uaos-inspector /> }`,
+  template: `@if (legacyDocs) { <uaos-inspector /> } @else { <uaos-workbench /> }`,
 })
 class AppComponent {
-  protected readonly workbench = /^\/workbench\/?$/u.test(window.location.pathname);
+  protected readonly legacyDocs = /^\/legacy\/docs\/?$/u.test(window.location.pathname);
 }
 
 bootstrapApplication(AppComponent, { providers: [provideZonelessChangeDetection()] }).catch(() => {

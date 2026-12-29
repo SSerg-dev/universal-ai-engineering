@@ -1,35 +1,12 @@
 # Universal Agentic OS Engine
 
-A TypeScript engine for preparing domain definitions, checking capability compatibility and executing an explicitly approved domain. Internal docs and QA are local conformance profiles. The original ten-iteration course remains available as implementation history.
+A TypeScript learning laboratory for understanding how agents work: preparing a task, selecting a tool, observing its result, and completing a typed agent loop. QA Report is the primary deterministic example. Document search and the original ten-iteration course remain optional conformance and historical exercises.
 
-The assistant evolves through a stable walkthrough:
-
-`question → document search → tools → answer → state → quality evaluation`
-
-## Historical foundation
-
-The first iteration is intentionally small:
-
-- one agent;
-- one tool;
-- a typed agent loop;
-- Node CLI and Fastify API adapters;
-- a structured JSONL execution journal;
-- deterministic automated tests;
-- no RAG, durable memory, MCP, UI, or multi-agent coordination.
-
-Later iterations add typed tools, MCP, RAG, memory, evaluations, observability, streaming with Angular/Tailwind, guardrails, and routing.
+`task → model → tool → observation → answer → journal`
 
 ## Technology
 
-- TypeScript and Node.js 26 (`26.x`; verified on 26.11.1)
-- Zod
-- Fastify
-- Vitest
-- PostgreSQL and pgvector when retrieval is introduced
-- Angular and Tailwind when the UI is introduced
-
-React and Next.js are not part of the selected architecture.
+TypeScript/Node.js 26, Zod, Fastify, Vitest, Angular/Tailwind. PostgreSQL/pgvector are optional for retrieval and durable-state lessons.
 
 ## Source layout and learning laboratory
 
@@ -49,13 +26,13 @@ npm run build
 npm run serve:analyzer
 ```
 
-Run Angular in a second terminal and open <http://127.0.0.1:4200/workbench>.
+Run Angular in a second terminal and open <http://127.0.0.1:4200/> (the existing /workbench URL also works).
 
 ```powershell
 npm --prefix ui start
 ```
 
-Try `обобщи результаты тестирования` or `найди ответ во внутренней документации`. The same analyzer is available in the CLI:
+Try `обобщи результаты тестирования`. The same analyzer is available in the CLI:
 
 ```powershell
 npm run uaos -- analyze "summarize qa results"
@@ -63,12 +40,20 @@ npm run uaos -- analyze "summarize qa results"
 
 This mode uses the deterministic reference profiles and requires no database or model credentials. Other tasks return a draft with explicit gaps when no exact reference matches. Stop the API and Angular with `Ctrl+C` in their respective terminals. See the [workbench transport decision](docs/architecture/decisions/ADR-0023-workbench-transport.md).
 
+## Optional document search
+
+The legacy Document Assistant is available at <http://127.0.0.1:4200/legacy/docs> when the corresponding legacy server is configured. It is not the default screen and does not require starting PostgreSQL for the primary QA lesson. Keep it for a future RAG/MCP exercise; see the [document runbook](docs/how-to/local-document-library.md). The registered internal-docs profile remains available for explicit domain review.
+
 ## Documentation
 
 - [Как устроен движок v2.0 и как запустить его без базы](docs/architecture/engine-guide-v2.ru.md)
 - [Маршрут изучения проекта на примере QA-домена](docs/learning-roadmap-v2.ru.md)
 - [v2.0 architecture review packet](docs/reviews/V2-ARCHITECTURE-REVIEW-PACKET.md)
 - [Approved-domain runbook](docs/how-to/run-approved-domain.md)
+
+<details>
+<summary>Optional legacy exercises and historical evidence</summary>
+
 - [Запуск и остановка с постоянной локальной базой](docs/how-to/run-persistent-local-database.ru.md)
 - [Local Markdown/TXT upload, preview and searchable document library](docs/how-to/local-document-library.md)
 - [Iteration 9 guardrails and explicit resumable approval](docs/iterations/09-guardrails-approval.md)
@@ -98,6 +83,15 @@ This mode uses the deterministic reference profiles and requires no database or 
 - [Roadmap](.planning/ROADMAP.md)
 - [Current state](.planning/STATE.md)
 
-## Status
+</details>
 
-Phase 1 implementation is complete with offline CLI, Fastify HTTP, JSONL evidence, and deterministic tests. Its original Node.js 24 verification remains historical evidence; the active workspace baseline is Node.js 26 per ADR-0017. Phase 1 was explicitly approved on 2026-11-09. Phase 2 adds a typed registry and a second tool. Phase 3 adds a consented local stdio MCP capability. Phase 4 adds PostgreSQL/pgvector ingestion, extractive grounding, and immutable passage citations. Phase 5 adds explicit durable conversation commands, idempotent replay, fenced recovery, and scoped TTL memory. Phase 6 adds a sealed dataset, independent quality gates, immutable safe reports, and uaos eval. Phase 7 adds safe optional telemetry, measured operation spans, state/quality links, and database-independent uaos inspect. Phase 8 adds bounded typed streaming/reconnect/cancellation and a Russian Angular/Tailwind answer/citation inspector with an isolated compatible build. Phase 9 adds host-owned audited guardrails and explicit resumable fixed-root export approval through CLI/API. Select iterations explicitly through composition; iteration 1 remains the default. Phase 2–9 review and approval are pending. Stability remains a separate decision.
+## Status and verification
+
+v2.0 was accepted and archived on 2026-12-27. The current baseline is the learning laboratory; no new milestone is required. Historical phase details remain in the linked guides and [changelog](CHANGELOG.md). Stability and future production deployment are separate decisions.
+
+```powershell
+npm run validate:all
+node scripts/check-workbench-browser.mjs
+```
+
+Both checks run without PostgreSQL. Database-backed legacy tests remain separate.

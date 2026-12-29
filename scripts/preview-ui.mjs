@@ -30,7 +30,8 @@ try {
   await ingestFixtures(options, AbortSignal.timeout(20_000));
   if (!stopped) {
     app = buildHttpApp(await createStreamingRuntime({ ...options, documentLibrary: true }));
-    app.get("/", async (_request, reply) => reply.type("text/html; charset=utf-8").send(html));
+    app.get("/", async (_request, reply) => reply.redirect("/legacy/docs"));
+    app.get("/legacy/docs", async (_request, reply) => reply.type("text/html; charset=utf-8").send(html));
     app.get("/:asset", async (request, reply) => {
       const name = request.params?.asset;
       if (typeof name !== "string" || !files.has(name)) return reply.code(404).send();
@@ -38,7 +39,7 @@ try {
         .send(await readFile(join(assets, name)));
     });
     await app.listen({ host: "127.0.0.1", port: 0 });
-    console.log(`Local iteration 8 preview: http://127.0.0.1:${app.server.address().port}`);
+    console.log(`Local iteration 8 preview: http://127.0.0.1:${app.server.address().port}/legacy/docs`);
     console.log("Controlled fixtures only. Stops automatically after 30 minutes; Ctrl+C also stops it.");
     await done;
   }

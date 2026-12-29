@@ -4,7 +4,7 @@ Universal Agentic OS принимает описание задачи, форм�
 
 | Профиль | Что получает | Что делает |
 |---|---|---|
-| `internal-docs` | Вопрос по документации | Ищет ответ в контролируемом наборе Markdown-документов и возвращает ссылки на источники. |
+| `internal-docs` (дополнительный) | Вопрос по документации | Ищет ответ в контролируемом наборе Markdown-документов и возвращает ссылки на источники. |
 | `qa-report` | JSON со статусами тестовых случаев | Считает успешные, проваленные и заблокированные случаи. Выдаёт итог `PASS` или `FAIL` по переданным результатам. |
 
 ## Два пути через систему
@@ -39,11 +39,11 @@ flowchart LR
 | `server/src/adapters/inbound/` | [CLI](../../server/src/adapters/inbound/cli.ts) и [Fastify HTTP](../../server/src/adapters/inbound/http.ts) переводят запросы в вызовы сценариев приложения. |
 | `server/src/adapters/outbound/` | Реализации портов. Здесь находятся [JSONL-журнал](../../server/src/adapters/outbound/jsonl-journal.ts), [хранилище отчётов](../../server/src/adapters/outbound/filesystem-evaluation-report.ts) и [адаптер PostgreSQL](../../server/src/adapters/outbound/postgres-passage-repository.ts). |
 | `server/src/composition/` | Выбор режима и сборка зависимостей. Начни с [серверной точки входа](../../server/src/composition/server.ts) и [регистрации доменов](../../server/src/composition/select-approved-domain.ts). |
-| `ui/src/` | Отдельная сборка Angular. [Точка входа](../../ui/src/main.ts) выбирает Workbench по пути `/workbench`, а по `/` открывает прежний инспектор документации. |
+| `ui/src/` | Отдельная сборка Angular. [Точка входа](../../ui/src/main.ts) открывает Workbench по умолчанию (`/` и `/workbench`); прежний инспектор документации доступен отдельно по `/legacy/docs`. |
 | `tests/`, `scripts/` | Контрактные и интеграционные тесты, проверки базы и браузера. [Границы ядра](../../tests/contracts/dependency-boundaries.test.ts) · [Проверка Workbench в Chrome](../../scripts/check-workbench-browser.mjs) |
 | `.planning/milestones/` | Принятые требования, планы, проверки и решения. [Архив v2.0](../../.planning/milestones/v2.0-ROADMAP.md) |
 
-Две папки `src` принадлежат разным сборкам. Корневая папка содержит сервер и движок, `ui/src` — Angular. Политики и сценарии ядра остаются независимыми от Angular, Fastify и PostgreSQL. Браузер может импортировать разрешённые схемы протокола для проверки ответа API. [Проверка границ UI](../../tests/contracts/ui-boundaries.test.ts)
+Две папки `src` принадлежат разным сборкам. Папка `server/src` содержит сервер и движок, `ui/src` — Angular. Политики и сценарии ядра остаются независимыми от Angular, Fastify и PostgreSQL. Браузер может импортировать разрешённые схемы протокола для проверки ответа API. [Проверка границ UI](../../tests/contracts/ui-boundaries.test.ts)
 
 ## Первый запуск без базы
 
@@ -69,7 +69,7 @@ npm run serve:analyzer
 npm --prefix ui start
 ```
 
-Открой [Workbench](http://127.0.0.1:4200/workbench). Angular перенаправляет запросы `/api/**` на порт 3000. Введи «обобщи результаты тестирования» и создай черновик. Для остановки нажми `Ctrl+C` в обоих терминалах. [Конфигурация прокси](../../ui/proxy.conf.json)
+Открой [Workbench](http://127.0.0.1:4200/). Angular перенаправляет запросы `/api/**` на порт 3000. Введи «обобщи результаты тестирования» и создай черновик. Для остановки нажми `Ctrl+C` в обоих терминалах. [Конфигурация прокси](../../ui/proxy.conf.json)
 
 ## Режимы и данные
 

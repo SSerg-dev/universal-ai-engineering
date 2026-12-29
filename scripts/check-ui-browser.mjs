@@ -88,7 +88,7 @@ try {
   } } });
   app = buildHttpApp(runtime);
   const filenames = new Set((await readdir(assets, { withFileTypes: true })).filter((item) => item.isFile() && /\.(?:js|css)$/u.test(item.name)).map(({ name }) => name));
-  app.get("/", async (_request, reply) => reply.type("text/html; charset=utf-8").send(await readFile(join(assets, "index.html"))));
+  app.get("/legacy/docs", async (_request, reply) => reply.type("text/html; charset=utf-8").send(await readFile(join(assets, "index.html"))));
   app.get("/:asset", async (request, reply) => {
     const name = request.params?.asset;
     if (typeof name !== "string" || !filenames.has(name)) return reply.code(404).send();
@@ -138,7 +138,7 @@ try {
   const ready = () => wait("document.querySelector('[role=status]')?.textContent.includes('Ответ готов') && !!document.querySelector('.answer-badge')");
 
   step = "desktop-empty-and-validation";
-  await viewport(1440, 1000, false); await command("Page.navigate", { url: origin });
+  await viewport(1440, 1000, false); await command("Page.navigate", { url: origin + "/legacy/docs" });
   await wait("!!document.querySelector('#question') && document.querySelector('h1')?.textContent.includes('Как рождается ответ')");
   await noOverflow(); assert(await evaluate("document.querySelectorAll('.source-card').length===0"));
   await screenshot("desktop-empty");

@@ -98,7 +98,7 @@ npm --prefix ui start
 
 Откройте приложение в браузере:
 
-<http://127.0.0.1:4200>
+<http://127.0.0.1:4200/legacy/docs>
 
 Схема локального запуска:
 
@@ -131,7 +131,7 @@ cd D:\projects-ai\_devin\universal-ai-engineering
 npm --prefix ui start
 ```
 
-Откройте <http://127.0.0.1:4200>.
+Откройте <http://127.0.0.1:4200/legacy/docs>.
 
 При обычном запуске не требуется повторять:
 
@@ -215,7 +215,7 @@ TcpTestSucceeded : True
 3. Выполнить `docker compose -f compose.retrieval.yaml up -d --wait`.
 4. Запустить API в первом терминале.
 5. Запустить UI во втором терминале.
-6. Открыть <http://127.0.0.1:4200>.
+6. Открыть <http://127.0.0.1:4200/legacy/docs>.
 
 Остановка:
 
@@ -236,5 +236,5 @@ cd D:\projects-ai\_devin\universal-ai-engineering
 npm --prefix ui start
 
 ## Открыть UI в браузере:
-http://127.0.0.1:4200
+http://127.0.0.1:4200/legacy/docs
 

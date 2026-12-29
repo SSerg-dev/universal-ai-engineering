@@ -142,7 +142,9 @@ try {
       app.get("/api/v1/active-domain", async (_request, reply) =>
         reply.code(500).send({ error: metadataFailure }));
     }
-    app.get("/workbench", async (_request, reply) => reply.type("text/html").send(index));
+    for (const route of ["/", "/workbench", "/legacy/docs"]) {
+      app.get(route, async (_request, reply) => reply.type("text/html").send(index));
+    }
     app.get("/:asset", async (request, reply) => {
       const name = request.params.asset;
       if (!assetNames.has(name)) return reply.code(404).send();
@@ -183,8 +185,10 @@ try {
     await evaluate(`document.querySelector(${JSON.stringify(id)}).form.querySelector('button[type=submit]').click()`);
   }
   await command("Runtime.enable");
-  await command("Page.navigate", { url: app.listeningOrigin + "/workbench" });
+  await command("Page.navigate", { url: app.listeningOrigin + "/" });
   await until(() => evaluate("!!document.querySelector('#domain-input')"));
+  assert.equal(await evaluate("location.pathname"), "/");
+  assert(!await evaluate("!!document.querySelector('uaos-document-library') || !!document.querySelector('#question')"));
   assert.equal(await evaluate("document.querySelector('label[for=domain-input]').textContent.trim()"), definition.uiTerminology.inputLabel);
 
   await submit("#task-description", "обобщи результаты тестирования");
@@ -283,6 +287,8 @@ try {
   await command("Page.navigate", { url: app.listeningOrigin + "/workbench" });
   await until(() => evaluate(`!!document.querySelector('#domain-input')
     && ${resultExpression}.textContent.includes(${JSON.stringify(nextManifest)})`));
+  assert.equal(await evaluate("location.pathname"), "/workbench");
+  assert(!await evaluate("!!document.querySelector('uaos-document-library') || !!document.querySelector('#question')"));
 
   const failureRequestStart = requests.length;
   const failurePostsStart = executionPosts;
@@ -345,8 +351,17 @@ try {
     url: "/api/v1/agent-runs", status: 200, ifMatch: activeDomainTag(replacement.domain),
     revision: nextRevision, manifest: nextManifest,
   }]);
+  // The legacy documents shell is opt-in; merely opening it must not execute a domain.
+  const beforeLegacyPosts = executionPosts;
+  const beforeLegacyRequests = requests.length;
+  await command("Page.navigate", { url: app.listeningOrigin + "/legacy/docs" });
+  await until(() => evaluate("!!document.querySelector('uaos-document-library') && !!document.querySelector('#question')"));
+  assert.equal(await evaluate("location.pathname"), "/legacy/docs");
+  assert(!await evaluate("!!document.querySelector('#task-description')"));
+  assert.equal(executionPosts, beforeLegacyPosts);
+  assert.deepEqual(requests.slice(beforeLegacyRequests), []);
   assert.deepEqual(exceptions, []);
-  console.log(JSON.stringify({ browser: version.Browser, route: "/workbench", draft: "reference-match", domain: runtime.domain,
+  console.log(JSON.stringify({ browser: version.Browser, route: "/", workbenchAlias: "/workbench", legacyDocs: "/legacy/docs", draft: "reference-match", domain: runtime.domain,
     qaAnswer: expected, runId, journalEvents: events.length,
     revisionChange: { from: runtime.domain, to: replacement.domain, staleStatus: 412, automaticRuns: 0, manualRuns: replacementRuns },
     domainUnavailable: { staleStatus: 412, metadataStatus: 404, executionPosts: shutdownPosts, engineRuns: 0, formVisible: false },

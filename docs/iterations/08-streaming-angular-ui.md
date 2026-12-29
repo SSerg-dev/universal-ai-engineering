@@ -28,7 +28,7 @@ In a second terminal, from the same checkout:
 npm --prefix ui start
 ```
 
-Open http://127.0.0.1:4200 in your browser. The loopback UI development server proxies relative /api requests to the loopback API at port 3000, preserving browser Host/Origin. No CORS wildcard is configured. The browser never receives database configuration. A production AOT build is under ui/dist/inspector/browser; serving/publishing it remotely is a separate authorization/hosting decision.
+Open http://127.0.0.1:4200/legacy/docs in your browser. The loopback UI development server proxies relative /api requests to the loopback API at port 3000, preserving browser Host/Origin. No CORS wildcard is configured. The browser never receives database configuration. A production AOT build is under ui/dist/inspector/browser; serving/publishing it remotely is a separate authorization/hosting decision.
 
 Try «Журнал выполнения» (execution journal), «Политика выполнения» (run policy), and «Без совпадений» (!!!). The controlled documents are English; the interface identifies that fact. Empty input is rejected without a request. Questions are bounded to 2048 characters. Ctrl/Cmd+Enter submits, ordinary Enter edits. The active form/examples prevent duplicate submission. Exact source quotes render as text, with revision/span metadata under disclosure. The CLI's serialized Markdown/JSON answer is not dumped into the default visual result.
 
