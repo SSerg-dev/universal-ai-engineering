@@ -2,7 +2,6 @@
   "compilerOptions": {
     "target": "ES2024",
     "module": "NodeNext",
-<<<<<<< HEAD
     "moduleResolution": "NodeNext",
     "resolveJsonModule": true,
     "lib": ["ES2024"],
@@ -18,16 +17,4 @@
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "vitest.database.config.ts"],
   "exclude": ["node_modules", "dist"]
-=======
-    "lib": ["ES2024"],
-    "types": ["node"],
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "verbatimModuleSyntax": true,
-    "noEmitOnError": true,
-    "rootDir": "src",
-    "outDir": "dist"
-  },
-  "include": ["src/**/*.ts"]
->>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
 }

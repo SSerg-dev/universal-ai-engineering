@@ -91,18 +91,4 @@ This mode uses the deterministic reference profiles and requires no database or 
 
 ## Status
 
-<<<<<<< HEAD
 Phase 1 implementation is complete with offline CLI, Fastify HTTP, JSONL evidence, and deterministic tests. Its original Node.js 24 verification remains historical evidence; the active workspace baseline is Node.js 26 per ADR-0017. Phase 1 was explicitly approved on 2026-11-09. Phase 2 adds a typed registry and a second tool. Phase 3 adds a consented local stdio MCP capability. Phase 4 adds PostgreSQL/pgvector ingestion, extractive grounding, and immutable passage citations. Phase 5 adds explicit durable conversation commands, idempotent replay, fenced recovery, and scoped TTL memory. Phase 6 adds a sealed dataset, independent quality gates, immutable safe reports, and uaos eval. Phase 7 adds safe optional telemetry, measured operation spans, state/quality links, and database-independent uaos inspect. Phase 8 adds bounded typed streaming/reconnect/cancellation and a Russian Angular/Tailwind answer/citation inspector with an isolated compatible build. Phase 9 adds host-owned audited guardrails and explicit resumable fixed-root export approval through CLI/API. Select iterations explicitly through composition; iteration 1 remains the default. Phase 2–9 review and approval are pending. Stability remains a separate decision.
-=======
-Phase 1 is in progress. The typed loop and deterministic fixture adapters are implemented. CLI, Fastify HTTP, and file-backed JSONL integration are planned for 01-03. Formal architectural review and phase approval are pending.
-
-From the repository root with Node.js 24:
-
-```sh
-npm ci
-npm run build
-npm test
-```
-
-After dependency installation, the build and tests run offline.
->>>>>>> 50fb76b724297a623f3157d430fd0758591deccc
