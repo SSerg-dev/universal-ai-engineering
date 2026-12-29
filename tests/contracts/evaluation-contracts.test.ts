@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   EVALUATION_DIMENSIONS, EvaluationCaseSchema, EvaluationDatasetSchema, EvaluationReportSchema,
   type EvaluationCheck, type EvaluationDimension,
-} from "../../src/domain/evaluation-contracts.js";
+} from "../../server/src/domain/evaluation-contracts.js";
 
 const execution = { toolName: "retrieve_passages", modelCalls: 2, toolCalls: 1 };
 const cases = [

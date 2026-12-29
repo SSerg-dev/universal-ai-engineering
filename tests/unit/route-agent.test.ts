@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import manifestJson from "../../fixtures/routing/local-course.v1.json" with { type: "json" };
 import policyJson from "../../fixtures/policies/local-course-router.v1.json" with { type: "json" };
-import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createRegisteredRunAgentUseCase } from "../../src/application/run-registered-agent.js";
-import { createRouteAgent, loadRouteManifest, validateRouteExecution } from "../../src/application/route-agent.js";
-import type { RouteExecutionPort } from "../../src/application/ports/routing-port.js";
-import { GuardPolicySchema } from "../../src/domain/guard-contracts.js";
-import { RouteAuditEventSchema, RouteManifestSchema, type RouteAuditEvent, type RouteProfile } from "../../src/domain/routing-contracts.js";
-import type { RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
-import type { ToolObservation } from "../../src/domain/tool-contracts.js";
+import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createRegisteredRunAgentUseCase } from "../../server/src/application/run-registered-agent.js";
+import { createRouteAgent, loadRouteManifest, validateRouteExecution } from "../../server/src/application/route-agent.js";
+import type { RouteExecutionPort } from "../../server/src/application/ports/routing-port.js";
+import { GuardPolicySchema } from "../../server/src/domain/guard-contracts.js";
+import { RouteAuditEventSchema, RouteManifestSchema, type RouteAuditEvent, type RouteProfile } from "../../server/src/domain/routing-contracts.js";
+import type { RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
+import type { ToolObservation } from "../../server/src/domain/tool-contracts.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 function harness(mode = "success") {

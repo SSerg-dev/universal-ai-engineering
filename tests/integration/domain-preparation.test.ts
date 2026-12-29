@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { CapabilityCatalog } from "../../src/application/capability-catalog.js";
-import { createUniversalEngine } from "../../src/application/universal-engine.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { CapabilityCatalog } from "../../server/src/application/capability-catalog.js";
+import { createUniversalEngine } from "../../server/src/application/universal-engine.js";
 
 const domain = {
   schemaVersion: "domain-definition-1.0",

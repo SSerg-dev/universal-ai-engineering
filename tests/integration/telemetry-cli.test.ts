@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import { TelemetryBoundaryError } from "../../src/domain/telemetry-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import { TelemetryBoundaryError } from "../../server/src/domain/telemetry-contracts.js";
 import { telemetryTraceFixture } from "../fixtures/telemetry-trace.js";
 
 describe("Operator telemetry inspection CLI", () => {

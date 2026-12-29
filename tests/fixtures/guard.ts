@@ -1,8 +1,8 @@
 import policy from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { renderGroundedAnswer } from "../../src/application/grounded-answer.js";
-import { ApprovalIntentSchema, ApprovalSnapshotSchema, ExportReceiptSchema, GuardPolicySchema, PreparedExportPayloadSchema } from "../../src/domain/guard-contracts.js";
-import { GroundedAnswerSchema } from "../../src/domain/retrieval-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { renderGroundedAnswer } from "../../server/src/application/grounded-answer.js";
+import { ApprovalIntentSchema, ApprovalSnapshotSchema, ExportReceiptSchema, GuardPolicySchema, PreparedExportPayloadSchema } from "../../server/src/domain/guard-contracts.js";
+import { GroundedAnswerSchema } from "../../server/src/domain/retrieval-contracts.js";
 
 export function guardFixture(approvalId = "approval-one", runId = "run-one") {
   const identity = new Sha256ContentIdentity(), quote = "# Controlled evidence\nOnly the reviewed answer is exported.";

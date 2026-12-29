@@ -8,9 +8,9 @@ import {
   McpConsentSchema,
   McpDiscoverySchema,
   McpReadCallSchema,
-} from "../../src/domain/mcp-contracts.js";
-import { ToolCallContextSchema } from "../../src/domain/tool-contracts.js";
-import { defineTool, ToolRegistry } from "../../src/application/tool-registry.js";
+} from "../../server/src/domain/mcp-contracts.js";
+import { ToolCallContextSchema } from "../../server/src/domain/tool-contracts.js";
+import { defineTool, ToolRegistry } from "../../server/src/application/tool-registry.js";
 
 const context = { runId: "run-1", callId: "tool-1" };
 const consent = { serverId: "uaos-docs", toolName: "read_doc", granted: true };

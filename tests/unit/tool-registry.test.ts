@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 async function loadRegistry() {
-  const module = await import("../../src/application/tool-registry.js").catch(() => undefined);
+  const module = await import("../../server/src/application/tool-registry.js").catch(() => undefined);
   expect(module?.ToolRegistry, "ToolRegistry must enforce typed invocation policy").toBeTypeOf("function");
   return module!;
 }

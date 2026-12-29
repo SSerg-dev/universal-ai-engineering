@@ -36,7 +36,7 @@ Ask `Nebula recovery code`. Confirm that the answer quotes ORBIT-42 and that the
 Use the persistent local database setup from [Iteration 4](../iterations/04-grounded-retrieval.md). Retain its volume and credentials outside Git. Build root/UI assets, ingest fixtures once if desired, and explicitly enable this extension on the iteration 8 API:
 
 ```powershell
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 In another terminal run `npm --prefix ui start` and open http://127.0.0.1:4200. Existing runtime defaults do not activate upload endpoints. The library UI reports unavailability if the host has not enabled it. The extension is intended for a local operator; remote authentication/tenant isolation is not implemented.

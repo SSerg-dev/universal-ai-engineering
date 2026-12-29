@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { createOfflineTaskAnalyzer } from "../../src/composition/create-offline-task-analyzer.js";
-import { activeDomainTag, ActiveDomainResponseSchema, TaskBlueprintResponseSchema } from "../../src/domain/workbench-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { createOfflineTaskAnalyzer } from "../../server/src/composition/create-offline-task-analyzer.js";
+import { activeDomainTag, ActiveDomainResponseSchema, TaskBlueprintResponseSchema } from "../../server/src/domain/workbench-contracts.js";
 
 describe("Task Analyzer transports", () => {
   it("returns identical drafts through CLI and HTTP with execution disabled", async () => {
@@ -55,7 +55,7 @@ describe("Task Analyzer transports", () => {
   });
 
   it("binds execution to the inspected definition and manifest", async () => {
-    const { describeQaReportDomain } = await import("../../src/composition/qa-report-domain.js");
+    const { describeQaReportDomain } = await import("../../server/src/composition/qa-report-domain.js");
     const reviewed = describeQaReportDomain();
     if (!reviewed.ok) throw new Error("QA reference is invalid");
     const activeDomain = ActiveDomainResponseSchema.parse({

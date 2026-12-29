@@ -4,18 +4,18 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createRunAgentUseCase } from "../../src/application/run-agent.js";
-import type { JournalPort } from "../../src/application/ports/journal-port.js";
+import { createRunAgentUseCase } from "../../server/src/application/run-agent.js";
+import type { JournalPort } from "../../server/src/application/ports/journal-port.js";
 import {
   AgentEventEnvelopeSchema,
   type AgentEventEnvelope,
-} from "../../src/domain/agent-events.js";
+} from "../../server/src/domain/agent-events.js";
 import {
   FakeSearchDocs,
   FixedClock,
   ScriptedModel,
   SequenceIdGenerator,
-} from "../../src/adapters/outbound/deterministic-test-adapters.js";
+} from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
 
 const temporaryPaths: string[] = [];
 
@@ -27,9 +27,9 @@ async function makeTemporaryPath(name: string): Promise<string> {
 
 async function loadSystemAdapters() {
   const [journalModule, clockModule, idModule] = await Promise.all([
-    import("../../src/adapters/outbound/jsonl-journal.js").catch(() => undefined),
-    import("../../src/adapters/outbound/system-clock.js").catch(() => undefined),
-    import("../../src/adapters/outbound/system-id-generator.js").catch(
+    import("../../server/src/adapters/outbound/jsonl-journal.js").catch(() => undefined),
+    import("../../server/src/adapters/outbound/system-clock.js").catch(() => undefined),
+    import("../../server/src/adapters/outbound/system-id-generator.js").catch(
       () => undefined,
     ),
   ]);

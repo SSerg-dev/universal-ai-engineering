@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { createRegisteredRunAgentUseCase } from "../../src/application/run-registered-agent.js";
-import type { RunCheckpointsPort } from "../../src/application/ports/run-checkpoints-port.js";
-import type { ToolObservation } from "../../src/domain/tool-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
+import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { createRegisteredRunAgentUseCase } from "../../server/src/application/run-registered-agent.js";
+import type { RunCheckpointsPort } from "../../server/src/application/ports/run-checkpoints-port.js";
+import type { ToolObservation } from "../../server/src/domain/tool-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
 
 const call = { type: "call_tool", toolName: "retrieve_passages", arguments: { query: "question" } };
 const final = { type: "final_answer", answer: "Private answer", sourceIds: [] };

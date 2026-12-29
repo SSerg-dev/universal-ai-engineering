@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createIngestDocument, prepareDocument } from "../../src/application/ingest-document.js";
-import { createRetrievePassages } from "../../src/application/retrieve-passages.js";
-import { FixtureHashEmbedding } from "../../src/adapters/outbound/fixture-hash-embedding.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import type { PassageRepositoryPort } from "../../src/application/ports/passage-repository-port.js";
+import { createIngestDocument, prepareDocument } from "../../server/src/application/ingest-document.js";
+import { createRetrievePassages } from "../../server/src/application/retrieve-passages.js";
+import { FixtureHashEmbedding } from "../../server/src/adapters/outbound/fixture-hash-embedding.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import type { PassageRepositoryPort } from "../../server/src/application/ports/passage-repository-port.js";
 
 const identity = new Sha256ContentIdentity();
 const embeddings = new FixtureHashEmbedding();

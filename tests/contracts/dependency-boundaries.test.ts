@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const coreRoots = ["src/domain", "src/application"] as const;
+const coreRoots = ["server/src/domain", "server/src/application"] as const;
 const universalModules = new Set([
   "capability-contracts.ts",
   "domain-definition-contracts.ts",
@@ -51,7 +51,7 @@ describe("core dependency boundaries", () => {
 
       const modules = importedModules(source);
       for (const moduleName of modules.filter((name) => name.startsWith("."))) {
-        const target = relative(resolve("src"), resolve(dirname(file), moduleName)).replaceAll("\\", "/");
+        const target = relative(resolve("server/src"), resolve(dirname(file), moduleName)).replaceAll("\\", "/");
         expect(target, `${file} imports ${moduleName}`).not.toMatch(
           /^(?:adapters|composition|domains|examples)(?:\/|$)/u,
         );
@@ -91,7 +91,7 @@ describe("core dependency boundaries", () => {
 
     expect(config.compilerOptions).toMatchObject({ noEmit: true, strict: true });
     expect(config.include).toEqual(
-      expect.arrayContaining(["src/domain/**/*.ts", "src/application/**/*.ts"]),
+      expect.arrayContaining(["server/src/domain/**/*.ts", "server/src/application/**/*.ts"]),
     );
     expect(config.include).not.toEqual(
       expect.arrayContaining([expect.stringContaining("adapters")]),

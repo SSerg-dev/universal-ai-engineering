@@ -2,10 +2,10 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { FilesystemApprovedExport } from "../../src/adapters/outbound/filesystem-approved-export.js";
-import { FixedClock } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { validateApprovalSnapshot, validatePreparedExport } from "../../src/application/validate-approval.js";
-import { renderGroundedAnswer } from "../../src/application/grounded-answer.js";
+import { FilesystemApprovedExport } from "../../server/src/adapters/outbound/filesystem-approved-export.js";
+import { FixedClock } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { validateApprovalSnapshot, validatePreparedExport } from "../../server/src/application/validate-approval.js";
+import { renderGroundedAnswer } from "../../server/src/application/grounded-answer.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 const roots: string[] = [];

@@ -3,12 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { CapabilityCatalog } from "../../src/application/capability-catalog.js";
-import { createApprovedDomainRuntime, describeApprovedDomainProfile } from "../../src/composition/create-approved-domain-runtime.js";
-import { describeInternalDocsDomain } from "../../src/composition/internal-docs-domain.js";
-import { startServer } from "../../src/composition/server.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { CapabilityCatalog } from "../../server/src/application/capability-catalog.js";
+import { createApprovedDomainRuntime, describeApprovedDomainProfile } from "../../server/src/composition/create-approved-domain-runtime.js";
+import { describeInternalDocsDomain } from "../../server/src/composition/internal-docs-domain.js";
+import { startServer } from "../../server/src/composition/server.js";
 import { createTestDomainSigner, testDomainSigner } from "../fixtures/domain-approval.js";
 
 const approvalFor = testDomainSigner.sign;

@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { describe, expect, it } from "vitest";
-import { createLocalDocumentLibrary } from "../../src/composition/create-document-library.js";
-import { createRetrievalResources } from "../../src/composition/create-retrieval-resources.js";
-import { UploadPreviewSchema, LibraryDocumentSchema, LibraryListSchema } from "../../src/domain/document-library-contracts.js";
-import { PassageSchema, RetrievalOutputSchema } from "../../src/domain/retrieval-contracts.js";
+import { createLocalDocumentLibrary } from "../../server/src/composition/create-document-library.js";
+import { createRetrievalResources } from "../../server/src/composition/create-retrieval-resources.js";
+import { UploadPreviewSchema, LibraryDocumentSchema, LibraryListSchema } from "../../server/src/domain/document-library-contracts.js";
+import { PassageSchema, RetrievalOutputSchema } from "../../server/src/domain/retrieval-contracts.js";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
 if (!databaseUrl || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use the owned database runner");

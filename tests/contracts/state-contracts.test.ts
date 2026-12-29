@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   ConversationSnapshotSchema, ConversationTurnSchema, CreateConversationInputSchema,
   MemoryRecordSchema, RunConversationTurnInputSchema, StateAuditEventSchema, WriteMemoryInputSchema,
-} from "../../src/domain/state-contracts.js";
+} from "../../server/src/domain/state-contracts.js";
 
 const createdAt = "2026-11-09T00:00:00.000Z";
 const expiresAt = "2026-11-09T01:00:00.000Z";

@@ -1,4 +1,4 @@
-import { TelemetryRecordSchema, type TelemetryOperation, type TelemetryRecord } from "../../src/domain/telemetry-contracts.js";
+import { TelemetryRecordSchema, type TelemetryOperation, type TelemetryRecord } from "../../server/src/domain/telemetry-contracts.js";
 
 export function telemetryTraceFixture() {
   const traceId = "run-fixture", records: TelemetryRecord[] = [];

@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from "@angular/core";
-import { RunAgentResultSchema, type RunAgentResult } from "../../../../src/domain/agent-contracts.js";
-import { TaskDescriptionSchema, type TaskBlueprint } from "../../../../src/domain/task-blueprint-contracts.js";
+import { RunAgentResultSchema, type RunAgentResult } from "../../../../server/src/domain/agent-contracts.js";
+import { TaskDescriptionSchema, type TaskBlueprint } from "../../../../server/src/domain/task-blueprint-contracts.js";
 import {
   activeDomainTag,
   ActiveDomainResponseSchema,
   TaskBlueprintResponseSchema,
   type ActiveDomainResponse,
-} from "../../../../src/domain/workbench-contracts.js";
+} from "../../../../server/src/domain/workbench-contracts.js";
 
 @Component({
   selector: "uaos-workbench",

@@ -8,17 +8,17 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import dataset from "../../fixtures/evaluations/internal-docs.v1.json" with { type: "json" };
-import { FilesystemEvaluationReport } from "../../src/adapters/outbound/filesystem-evaluation-report.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { SystemClock } from "../../src/adapters/outbound/system-clock.js";
-import { createRunEvaluation } from "../../src/application/run-evaluation.js";
-import type { EvaluationExecutionPort } from "../../src/application/ports/evaluation-execution-port.js";
-import { createEvaluationExecution } from "../../src/composition/create-evaluation-execution.js";
-import { createGroundedRuntime } from "../../src/composition/create-grounded-runtime.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { EvaluationDatasetSchema, EvaluationReportSchema } from "../../src/domain/evaluation-contracts.js";
-import { GroundedRunAgentResultSchema } from "../../src/domain/retrieval-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { FilesystemEvaluationReport } from "../../server/src/adapters/outbound/filesystem-evaluation-report.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { SystemClock } from "../../server/src/adapters/outbound/system-clock.js";
+import { createRunEvaluation } from "../../server/src/application/run-evaluation.js";
+import type { EvaluationExecutionPort } from "../../server/src/application/ports/evaluation-execution-port.js";
+import { createEvaluationExecution } from "../../server/src/composition/create-evaluation-execution.js";
+import { createGroundedRuntime } from "../../server/src/composition/create-grounded-runtime.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { EvaluationDatasetSchema, EvaluationReportSchema } from "../../server/src/domain/evaluation-contracts.js";
+import { GroundedRunAgentResultSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
 if (!databaseUrl || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use npm run test:database for an owned disposable database");
@@ -86,7 +86,7 @@ describe("Real grounded evaluation", () => {
 
   it("runs the bundled dataset through the real iteration 6 CLI from another directory", async () => {
     const { root, options, reportRoot } = await context();
-    const child = spawnSync(process.execPath, [join(repositoryRoot, "dist/src/adapters/inbound/cli.js"), "eval"], {
+    const child = spawnSync(process.execPath, [join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js"), "eval"], {
       cwd: root, encoding: "utf8", timeout: 15_000,
       env: { ...process.env, UAOS_ITERATION: "6", UAOS_DATABASE_URL: databaseUrl, UAOS_INDEX_ID: options.indexId,
         UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: options.journalRoot, UAOS_REPORT_ROOT: reportRoot },

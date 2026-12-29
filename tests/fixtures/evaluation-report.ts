@@ -1,4 +1,4 @@
-import { EVALUATION_DIMENSIONS, EvaluationReportSchema, type EvaluationCheck, type EvaluationDimension } from "../../src/domain/evaluation-contracts.js";
+import { EVALUATION_DIMENSIONS, EvaluationReportSchema, type EvaluationCheck, type EvaluationDimension } from "../../server/src/domain/evaluation-contracts.js";
 
 export function evaluationReportFixture(evaluationId = "evaluation-fixture") {
   return EvaluationReportSchema.parse({

@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createTaskAnalyzer } from "../../src/application/analyze-task.js";
-import type { TaskAnalysisPort } from "../../src/application/ports/task-analysis-port.js";
-import { createOfflineTaskAnalyzer } from "../../src/composition/create-offline-task-analyzer.js";
-import { reviewSelectedDomain, selectApprovedDomain } from "../../src/composition/select-approved-domain.js";
-import { TaskBlueprintSchema } from "../../src/domain/task-blueprint-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createTaskAnalyzer } from "../../server/src/application/analyze-task.js";
+import type { TaskAnalysisPort } from "../../server/src/application/ports/task-analysis-port.js";
+import { createOfflineTaskAnalyzer } from "../../server/src/composition/create-offline-task-analyzer.js";
+import { reviewSelectedDomain, selectApprovedDomain } from "../../server/src/composition/select-approved-domain.js";
+import { TaskBlueprintSchema } from "../../server/src/domain/task-blueprint-contracts.js";
 
 async function providerFixture() {
   const reference = await reviewSelectedDomain("qa-report");

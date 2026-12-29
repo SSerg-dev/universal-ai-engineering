@@ -1,5 +1,5 @@
-import { GroundedRunAgentResultSchema } from "../../src/domain/retrieval-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { GroundedRunAgentResultSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 
 export function streamResultFixture(runId: string) {
   return GroundedRunAgentResultSchema.parse({ ok: true, runId, answer: "No indexed evidence supports this answer.", sources: [],

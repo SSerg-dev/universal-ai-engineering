@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { EvaluationReportSchema } from "../../src/domain/evaluation-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { EvaluationReportSchema } from "../../server/src/domain/evaluation-contracts.js";
 import { evaluationReportFixture } from "../fixtures/evaluation-report.js";
 
 const unusedRun = vi.fn(async () => { throw new Error("Unexpected standalone execution"); });

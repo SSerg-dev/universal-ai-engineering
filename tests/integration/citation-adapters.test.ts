@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { RetrievalBoundaryError } from "../../src/domain/retrieval-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { RetrievalBoundaryError } from "../../server/src/domain/retrieval-contracts.js";
 
 const citation = { indexId: "course", documentId: "doc", revision: "a".repeat(64), passageId: "b".repeat(64), start: 0, end: 5 };
 const passage = { ...citation, title: "Document", ordinal: 0, text: "quote" };

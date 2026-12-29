@@ -4,7 +4,7 @@ import {
   AgentEventEnvelopeSchema,
   AgentEventTypeSchema,
   TERMINAL_EVENT_TYPES,
-} from "../../src/domain/agent-events.js";
+} from "../../server/src/domain/agent-events.js";
 
 const eventTypes = [
   "run.started",

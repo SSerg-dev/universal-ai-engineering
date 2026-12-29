@@ -1,5 +1,5 @@
-import { initialStreamState, reduceStream, type StreamState } from "../../../src/application/reduce-stream.js";
-import { StreamCancelResultSchema, StreamCreatedSchema, StreamInputSchema } from "../../../src/domain/stream-contracts.js";
+import { initialStreamState, reduceStream, type StreamState } from "../../../server/src/application/reduce-stream.js";
+import { StreamCancelResultSchema, StreamCreatedSchema, StreamInputSchema } from "../../../server/src/domain/stream-contracts.js";
 
 export type ClientProblem = "CREATE_FAILED" | "NETWORK_FAILED" | "PROTOCOL_INVALID" | "RUN_UNAVAILABLE" | "CANCEL_FAILED";
 export interface ClientSnapshot {

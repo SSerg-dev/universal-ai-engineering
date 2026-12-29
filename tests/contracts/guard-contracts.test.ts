@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import policy from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
-import { assertApprovalTransition } from "../../src/domain/approval-transitions.js";
-import { ApprovalSnapshotSchema, ApprovalViewSchema, ExportReceiptSchema, GuardAuditEventSchema, GuardCommandSchema, GuardPolicyBodySchema, GuardPolicySchema } from "../../src/domain/guard-contracts.js";
+import { assertApprovalTransition } from "../../server/src/domain/approval-transitions.js";
+import { ApprovalSnapshotSchema, ApprovalViewSchema, ExportReceiptSchema, GuardAuditEventSchema, GuardCommandSchema, GuardPolicyBodySchema, GuardPolicySchema } from "../../server/src/domain/guard-contracts.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 describe("Host guard policy and explicit approval contracts", () => {

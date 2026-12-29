@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DocumentLibraryComponent } from "./document-library";
-import { TEXT_UPLOAD_MAX_BYTES } from "../../../src/domain/document-library-contracts.js";
+import { TEXT_UPLOAD_MAX_BYTES } from "../../../server/src/domain/document-library-contracts.js";
 
 const content = "# Nebula\n\n<img src=x onerror=alert(1)> Nebula recovery ORBIT-42.";
 const documentId = `upload-${"a".repeat(64)}`, revision = "a".repeat(64);

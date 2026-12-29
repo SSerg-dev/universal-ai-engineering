@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import policyJson from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { FixedClock } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { createGuardCheckpoints, loadGuardPolicy } from "../../src/application/guard-policy.js";
-import { GuardAuditEventSchema, GuardPolicyBodySchema, type GuardAuditEvent } from "../../src/domain/guard-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { FixedClock } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { createGuardCheckpoints, loadGuardPolicy } from "../../server/src/application/guard-policy.js";
+import { GuardAuditEventSchema, GuardPolicyBodySchema, type GuardAuditEvent } from "../../server/src/domain/guard-contracts.js";
 
 const identity = new Sha256ContentIdentity();
 export function testPolicy(change: (body: Omit<typeof policyJson, "revision">) => void = () => {}) {

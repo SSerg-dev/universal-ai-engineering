@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { MarkdownSearchDocs } from "../../src/adapters/outbound/markdown-search-docs.js";
+import { MarkdownSearchDocs } from "../../server/src/adapters/outbound/markdown-search-docs.js";
 
 const rootsToRemove: string[] = [];
 

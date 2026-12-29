@@ -3,12 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { describeInternalDocsDomain } from "../../src/composition/internal-docs-domain.js";
-import { describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
-import { selectApprovedDomain } from "../../src/composition/select-approved-domain.js";
-import { startServer } from "../../src/composition/server.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { describeInternalDocsDomain } from "../../server/src/composition/internal-docs-domain.js";
+import { describeQaReportDomain } from "../../server/src/composition/qa-report-domain.js";
+import { selectApprovedDomain } from "../../server/src/composition/select-approved-domain.js";
+import { startServer } from "../../server/src/composition/server.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 import { testDomainSigner } from "../fixtures/domain-approval.js";
 
 const fixtures = fileURLToPath(new URL("../../fixtures/docs", import.meta.url));

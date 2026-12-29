@@ -31,6 +31,15 @@ Later iterations add typed tools, MCP, RAG, memory, evaluations, observability, 
 
 React and Next.js are not part of the selected architecture.
 
+## Source layout and learning laboratory
+
+- `server/src/` — provider-neutral domain and application core, ports, adapters and runtime composition.
+- `ui/src/` — Angular/Tailwind workbench and inspector.
+- `tests/`, `scripts/`, `fixtures/` — shared verification, examples and local run tooling.
+- `docs/`, `.planning/` — guidance and historical implementation/evidence.
+
+The root npm package stays in place; server compilation emits `dist/server/src/`. Use the existing v2.0 implementation as a learning laboratory, starting with a single loop (model → tool → observation → answer), then explicit analyst/executor/reviewer and orchestration experiments as separate small exercises. Add mechanisms only to answer a specific learning question; multi-agent orchestration is not claimed by the existing single-agent loop.
+
 ## Task Analyzer workbench
 
 With Node.js 26 and the root and UI dependencies installed, run the API in the first terminal:

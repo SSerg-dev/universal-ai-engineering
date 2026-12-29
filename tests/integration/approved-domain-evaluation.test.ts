@@ -2,13 +2,13 @@ import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { FilesystemEvaluationReport } from "../../src/adapters/outbound/filesystem-evaluation-report.js";
-import { createRunApprovedDomainEvaluation } from "../../src/application/run-approved-domain-evaluation.js";
-import { createRegisteredRunAgentUseCase } from "../../src/application/run-registered-agent.js";
-import { describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
-import { ApprovedDomainEvaluationReportSchema } from "../../src/domain/approved-evaluation-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { FilesystemEvaluationReport } from "../../server/src/adapters/outbound/filesystem-evaluation-report.js";
+import { createRunApprovedDomainEvaluation } from "../../server/src/application/run-approved-domain-evaluation.js";
+import { createRegisteredRunAgentUseCase } from "../../server/src/application/run-registered-agent.js";
+import { describeQaReportDomain } from "../../server/src/composition/qa-report-domain.js";
+import { ApprovedDomainEvaluationReportSchema } from "../../server/src/domain/approved-evaluation-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
 import { testDomainSigner } from "../fixtures/domain-approval.js";
 
 describe("approved domain evaluation", () => {

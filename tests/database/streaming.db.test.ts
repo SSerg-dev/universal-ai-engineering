@@ -7,11 +7,11 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
 
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { initialStreamState, reduceStream } from "../../src/application/reduce-stream.js";
-import { createIterationRuntime } from "../../src/composition/create-iteration-runtime.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { StreamEventSchema, type StreamEvent } from "../../src/domain/stream-contracts.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { initialStreamState, reduceStream } from "../../server/src/application/reduce-stream.js";
+import { createIterationRuntime } from "../../server/src/composition/create-iteration-runtime.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { StreamEventSchema, type StreamEvent } from "../../server/src/domain/stream-contracts.js";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
 if (!databaseUrl || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use npm run test:database for an owned disposable database");

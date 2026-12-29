@@ -1,8 +1,8 @@
 import { TestBed } from "@angular/core/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { initialStreamState, reduceStream, type StreamState } from "../../../src/application/reduce-stream.js";
-import { StreamEventSchema } from "../../../src/domain/stream-contracts.js";
+import { initialStreamState, reduceStream, type StreamState } from "../../../server/src/application/reduce-stream.js";
+import { StreamEventSchema } from "../../../server/src/domain/stream-contracts.js";
 import { InspectorComponent, STREAM_CLIENT } from "./inspector";
 import type { ClientSnapshot } from "./stream-client";
 

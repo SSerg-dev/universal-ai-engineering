@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createConversationService } from "../../src/application/conversation-service.js";
-import type { TurnExecutionPort } from "../../src/application/ports/turn-execution-port.js";
-import type { StateIdKind } from "../../src/application/ports/state-id-generator-port.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createConversationService } from "../../server/src/application/conversation-service.js";
+import type { TurnExecutionPort } from "../../server/src/application/ports/turn-execution-port.js";
+import type { StateIdKind } from "../../server/src/application/ports/state-id-generator-port.js";
 import { FakeConversationStore } from "../fixtures/fake-conversation-store.js";
 
 function harness(options: { store?: FakeConversationStore; execute?: TurnExecutionPort["execute"]; settlementTimeoutMs?: number } = {}) {

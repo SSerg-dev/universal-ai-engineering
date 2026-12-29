@@ -34,7 +34,7 @@ The punctuation-only question has no usable embedding and returns grounding.stat
 Start the server in a terminal with the same database/index configuration.
 
 ```powershell
-node --input-type=module -e "import { startServer } from './dist/src/composition/server.js'; await startServer({ iteration: 4, databaseUrl: process.env.UAOS_DATABASE_URL, indexId: process.env.UAOS_INDEX_ID });"
+node --input-type=module -e "import { startServer } from './dist/server/src/composition/server.js'; await startServer({ iteration: 4, databaseUrl: process.env.UAOS_DATABASE_URL, indexId: process.env.UAOS_INDEX_ID });"
 ```
 
 ```powershell

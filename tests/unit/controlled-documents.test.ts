@@ -4,7 +4,7 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { loadControlledDocuments } from "../../src/adapters/outbound/load-controlled-documents.js";
+import { loadControlledDocuments } from "../../server/src/adapters/outbound/load-controlled-documents.js";
 
 const roots: string[] = [];
 async function root() {

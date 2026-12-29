@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import type { TelemetryReadPort } from "../../src/application/ports/telemetry-port.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import type { TelemetryReadPort } from "../../server/src/application/ports/telemetry-port.js";
 import { telemetryTraceFixture } from "../fixtures/telemetry-trace.js";
 
 describe("Honest telemetry completeness diagnosis", () => {

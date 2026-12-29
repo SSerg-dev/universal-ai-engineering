@@ -30,12 +30,12 @@ describe("Isolated Angular adapter boundary", () => {
   it("allows UI to share only admitted browser-safe protocols and the stream reducer", () => {
     const uiRoot = resolve("ui");
     const allowed = new Set([
-      "src/application/reduce-stream.ts",
-      "src/domain/stream-contracts.ts",
-      "src/domain/document-library-contracts.ts",
-      "src/domain/agent-contracts.ts",
-      "src/domain/task-blueprint-contracts.ts",
-      "src/domain/workbench-contracts.ts",
+      "server/src/application/reduce-stream.ts",
+      "server/src/domain/stream-contracts.ts",
+      "server/src/domain/document-library-contracts.ts",
+      "server/src/domain/agent-contracts.ts",
+      "server/src/domain/task-blueprint-contracts.ts",
+      "server/src/domain/workbench-contracts.ts",
     ].map((path) => resolve(path)));
     const browserPackages = Object.keys(json("ui/package.json").dependencies);
     for (const file of files("ui/src")) {

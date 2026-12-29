@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { RunStreamBroker } from "../../src/application/run-stream-broker.js";
-import type { StreamExecutionPort } from "../../src/application/ports/stream-port.js";
-import { initialStreamState, reduceStream } from "../../src/application/reduce-stream.js";
-import type { StreamEvent } from "../../src/domain/stream-contracts.js";
+import { RunStreamBroker } from "../../server/src/application/run-stream-broker.js";
+import type { StreamExecutionPort } from "../../server/src/application/ports/stream-port.js";
+import { initialStreamState, reduceStream } from "../../server/src/application/reduce-stream.js";
+import type { StreamEvent } from "../../server/src/domain/stream-contracts.js";
 import { streamJournalFixture, streamResultFixture } from "../fixtures/run-stream.js";
 
 const brokers: RunStreamBroker[] = [];

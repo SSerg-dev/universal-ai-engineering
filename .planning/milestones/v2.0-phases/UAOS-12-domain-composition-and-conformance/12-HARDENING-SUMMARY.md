@@ -15,7 +15,7 @@ User authorized this wave after the [Phase 12 architecture review](12-ARCHITECTU
 | Change | Commit | Evidence |
 |---|---|---|
 | QA duplicate and escaped-equivalent object keys fail closed; valid cases still work | `53a7a3b` | [Nine QA scenarios](../../../../tests/integration/qa-report-json.test.ts) |
-| Effect-free review of exact domain plus versioned selected host manifest; v2 approval signs both revisions and operator label | `7c4f542` | [Composer](../../../../src/composition/create-approved-domain-runtime.ts), [signature verifier](../../../../src/composition/domain-approval.ts), [approval tests](../../../../tests/integration/approved-domain-composition.test.ts) |
+| Effect-free review of exact domain plus versioned selected host manifest; v2 approval signs both revisions and operator label | `7c4f542` | [Composer](../../../../server/src/composition/create-approved-domain-runtime.ts), [signature verifier](../../../../server/src/composition/domain-approval.ts), [approval tests](../../../../tests/integration/approved-domain-composition.test.ts) |
 | Separate local operator review/keygen/sign utility; existing v1 approvals rejected; no implicit activation | `7c4f542` | [Operator smoke test](../../../../tests/smoke/domain-approval-cli.test.ts), [runbook](../../../../docs/how-to/run-approved-domain.md) |
 | CLI and HTTP report exact domain and manifest revisions on success and failure; new journals scoped by both, historical journals unchanged | `7c4f542` | [Cross-domain conformance](../../../../tests/integration/cross-domain-conformance.test.ts) |
 

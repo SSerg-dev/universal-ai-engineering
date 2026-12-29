@@ -8,14 +8,14 @@ import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { PostgresConversationStore } from "../../src/adapters/outbound/postgres-conversation-store.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createConversationService } from "../../src/application/conversation-service.js";
-import type { TurnExecutionPort } from "../../src/application/ports/turn-execution-port.js";
-import { ConversationCommandSuccessSchema } from "../../src/domain/conversation-command-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { startServer } from "../../src/composition/server.js";
+import { PostgresConversationStore } from "../../server/src/adapters/outbound/postgres-conversation-store.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createConversationService } from "../../server/src/application/conversation-service.js";
+import type { TurnExecutionPort } from "../../server/src/application/ports/turn-execution-port.js";
+import { ConversationCommandSuccessSchema } from "../../server/src/domain/conversation-command-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { startServer } from "../../server/src/composition/server.js";
 
 const connectionString = process.env.UAOS_TEST_DATABASE_URL;
 if (!connectionString || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use npm run test:database for an owned disposable database");
@@ -139,7 +139,7 @@ describe("PostgreSQL durable conversation state", () => {
     await ingestFixtures({ databaseUrl: connectionString, indexId, fixtureRoot }, signal());
     const root = await mkdtemp(join(tmpdir(), "uaos-conversation-"));
     const journalRoot = join(root, "journal");
-    const cliPath = join(repositoryRoot, "dist/src/adapters/inbound/cli.js");
+    const cliPath = join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js");
     const env = { ...process.env, UAOS_ITERATION: "5", UAOS_DATABASE_URL: connectionString, UAOS_INDEX_ID: indexId,
       UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: journalRoot };
     const app = await startServer({ iteration: 5, databaseUrl: connectionString, indexId, fixtureRoot, journalRoot, port: 0 });

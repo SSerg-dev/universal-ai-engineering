@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { FixedClock } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { GroundedTeachingModel } from "../../src/adapters/outbound/grounded-teaching-model.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { prepareDocument } from "../../src/application/ingest-document.js";
-import { createRunEvaluation } from "../../src/application/run-evaluation.js";
-import { createGroundedRunAgentUseCase } from "../../src/application/run-grounded-agent.js";
-import { defineTool, ToolRegistry } from "../../src/application/tool-registry.js";
-import type { EvaluationExecutionPort } from "../../src/application/ports/evaluation-execution-port.js";
-import { EvaluationDatasetBodySchema, EvaluationReportSchema, type EvaluationReport } from "../../src/domain/evaluation-contracts.js";
-import { RetrievalInputSchema, RetrievalOutputSchema } from "../../src/domain/retrieval-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
+import { FixedClock } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { GroundedTeachingModel } from "../../server/src/adapters/outbound/grounded-teaching-model.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { prepareDocument } from "../../server/src/application/ingest-document.js";
+import { createRunEvaluation } from "../../server/src/application/run-evaluation.js";
+import { createGroundedRunAgentUseCase } from "../../server/src/application/run-grounded-agent.js";
+import { defineTool, ToolRegistry } from "../../server/src/application/tool-registry.js";
+import type { EvaluationExecutionPort } from "../../server/src/application/ports/evaluation-execution-port.js";
+import { EvaluationDatasetBodySchema, EvaluationReportSchema, type EvaluationReport } from "../../server/src/domain/evaluation-contracts.js";
+import { RetrievalInputSchema, RetrievalOutputSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
 
 const identity = new Sha256ContentIdentity();
 const manifest = { indexId: "course", embedding: { id: "fixture", dimensions: 2 }, chunker: "utf16-v1" } as const;

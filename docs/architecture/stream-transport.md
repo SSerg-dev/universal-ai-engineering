@@ -12,7 +12,7 @@ npm run build
 $env:UAOS_ITERATION = '8'
 $env:UAOS_INDEX_ID = 'course-docs-v1'
 npm run ingest
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 From another PowerShell session:

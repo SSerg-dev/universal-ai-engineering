@@ -4,15 +4,15 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { createRunAgentUseCase } from "../../src/application/run-agent.js";
-import { MarkdownSearchDocs } from "../../src/adapters/outbound/markdown-search-docs.js";
+import { createRunAgentUseCase } from "../../server/src/application/run-agent.js";
+import { MarkdownSearchDocs } from "../../server/src/adapters/outbound/markdown-search-docs.js";
 
 async function loadDeterministicAdapters() {
   const [modelModule, testAdaptersModule] = await Promise.all([
-    import("../../src/adapters/outbound/deterministic-model.js").catch(
+    import("../../server/src/adapters/outbound/deterministic-model.js").catch(
       () => undefined,
     ),
-    import("../../src/adapters/outbound/deterministic-test-adapters.js").catch(
+    import("../../server/src/adapters/outbound/deterministic-test-adapters.js").catch(
       () => undefined,
     ),
   ]);
@@ -37,7 +37,7 @@ async function loadDeterministicAdapters() {
 describe("Iteration 1 teaching scenario", () => {
   it("runs the same scenario through default composition and persisted evidence", async () => {
     const runtimeModule = await import(
-      "../../src/composition/create-runtime.js"
+      "../../server/src/composition/create-runtime.js"
     ).catch(() => undefined);
     expect(
       runtimeModule?.createRuntime,

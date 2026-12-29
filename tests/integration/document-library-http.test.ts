@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { DocumentLibraryError } from "../../src/domain/document-library-contracts.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { DocumentLibraryError } from "../../server/src/domain/document-library-contracts.js";
 
 const apps: ReturnType<typeof buildHttpApp>[] = [];
 afterEach(async () => { for (const app of apps.splice(0)) await app.close(); });

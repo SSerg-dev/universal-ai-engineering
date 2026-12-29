@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { createGuardedRuntime } from "../../src/composition/create-guarded-runtime.js";
-import { GuardBoundaryError, GuardCommandSchema, GuardCommandSuccessSchema, type GuardBoundaryCode } from "../../src/domain/guard-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { createGuardedRuntime } from "../../server/src/composition/create-guarded-runtime.js";
+import { GuardBoundaryError, GuardCommandSchema, GuardCommandSuccessSchema, type GuardBoundaryCode } from "../../server/src/domain/guard-contracts.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 function runtime() {

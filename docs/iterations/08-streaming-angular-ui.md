@@ -19,7 +19,7 @@ Set up the controlled PostgreSQL/pgvector database as in [Iteration 4](04-ground
 $env:UAOS_ITERATION = '8'
 $env:UAOS_INDEX_ID = 'course-docs-v1'
 npm run ingest
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 In a second terminal, from the same checkout:

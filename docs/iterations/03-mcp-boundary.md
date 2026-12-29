@@ -34,7 +34,7 @@ Set UAOS_ITERATION to 1 or 2 to reproduce the preceding iterations. An unset sel
 HTTP selects the same runtime using composition options. The request body accepts the established question contract; it cannot authorize MCP access.
 
 ```powershell
-node --input-type=module -e "import { startServer } from './dist/src/composition/server.js'; await startServer({ iteration: 3, mcpConsent: 'read_doc' });"
+node --input-type=module -e "import { startServer } from './dist/server/src/composition/server.js'; await startServer({ iteration: 3, mcpConsent: 'read_doc' });"
 ```
 
 ```powershell
@@ -49,7 +49,7 @@ Starting iteration 3 without mcpConsent leaves the capability denied. HTTP statu
 
 [ADR-0005](../architecture/decisions/ADR-0005-mcp-boundary.md) pins protocol 2026-07-28 and the official client/server SDK 2.4.0. The SDK handles modern discovery and per-request protocol metadata. The host separately verifies the expected server name/version, tools capability, and exact local input/output JSON schemas. A legacy-only server fails negotiation without fallback.
 
-The outbound [adapter](../../src/adapters/outbound/mcp-read-doc.ts) receives only a narrow [session port](../../src/application/ports/mcp-session-port.ts). SDK imports live in infrastructure adapters. The application still dispatches a registered tool through the shared state machine.
+The outbound [adapter](../../server/src/adapters/outbound/mcp-read-doc.ts) receives only a narrow [session port](../../server/src/application/ports/mcp-session-port.ts). SDK imports live in infrastructure adapters. The application still dispatches a registered tool through the shared state machine.
 
 Each invocation owns a fresh session. Before the remote call, the host validates arguments and filename-safe runId/callId values. It sends those IDs under org.uaos/runId and org.uaos/callId in request metadata. The controlled server echoes them in its response. Missing or mismatched receipts reject the result.
 

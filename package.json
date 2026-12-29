@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "bin": {
-    "uaos": "./dist/src/adapters/inbound/cli.js"
+    "uaos": "./dist/server/src/adapters/inbound/cli.js"
   },
   "engines": {
     "node": "26.x"
@@ -15,9 +15,9 @@
     "test": "vitest run",
     "test:database": "node scripts/test-database.mjs",
     "build": "tsc",
-    "uaos": "node ./dist/src/adapters/inbound/cli.js",
-    "serve:analyzer": "node --input-type=module -e \"import { startTaskAnalyzerServer } from './dist/src/composition/server.js'; const app = await startTaskAnalyzerServer(); console.log(app.listeningOrigin);\"",
-    "ingest": "node ./dist/src/composition/ingest-fixtures.js",
+    "uaos": "node ./dist/server/src/adapters/inbound/cli.js",
+    "serve:analyzer": "node --input-type=module -e \"import { startTaskAnalyzerServer } from './dist/server/src/composition/server.js'; const app = await startTaskAnalyzerServer(); console.log(app.listeningOrigin);\"",
+    "ingest": "node ./dist/server/src/composition/ingest-fixtures.js",
     "validate": "npm run typecheck && npm run typecheck:core && npm test && npm run build",
     "build:ui": "npm --prefix ui run build",
     "test:ui": "npm --prefix ui run test",

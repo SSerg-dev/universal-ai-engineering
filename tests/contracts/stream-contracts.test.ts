@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { StreamEventSchema, StreamInputSchema, StreamRunIdSchema } from "../../src/domain/stream-contracts.js";
+import { StreamEventSchema, StreamInputSchema, StreamRunIdSchema } from "../../server/src/domain/stream-contracts.js";
 
 const base = { schemaVersion: "stream-1.0", runId: "run-one", sequence: 1, timestamp: "2026-11-15T00:00:00.000Z" };
 describe("Content streaming boundary contracts", () => {

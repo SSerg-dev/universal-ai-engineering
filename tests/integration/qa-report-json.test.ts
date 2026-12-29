@@ -2,7 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createQaReportDomainRuntime, describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
+import { createQaReportDomainRuntime, describeQaReportDomain } from "../../server/src/composition/qa-report-domain.js";
 import { testDomainSigner } from "../fixtures/domain-approval.js";
 
 describe("strict QA JSON object keys", () => {

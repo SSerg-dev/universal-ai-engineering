@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createPrepareDomain } from "../../src/application/prepare-domain.js";
-import { CapabilityDescriptorSchema } from "../../src/domain/capability-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createPrepareDomain } from "../../server/src/application/prepare-domain.js";
+import { CapabilityDescriptorSchema } from "../../server/src/domain/capability-contracts.js";
 
 const body = {
   schemaVersion: "domain-definition-1.0",

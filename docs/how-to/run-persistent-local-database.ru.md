@@ -76,7 +76,7 @@ npm run ingest
 Оставьте первое окно PowerShell открытым и выполните:
 
 ```powershell
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 API будет работать по адресу:
@@ -121,7 +121,7 @@ $env:UAOS_INDEX_ID = 'course-docs-v1'
 
 docker compose -f compose.retrieval.yaml up -d --wait
 
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 ### Терминал №2 — UI
@@ -229,7 +229,7 @@ TcpTestSucceeded : True
 ## 11 Первый PowerShell, API на порту 3000: =================================================
 cd D:\projects-ai\_devin\universal-ai-engineering
 npm run build
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:8,documentLibrary:true,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 
 ## Второй PowerShell, UI на порту 4200:
 cd D:\projects-ai\_devin\universal-ai-engineering

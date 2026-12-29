@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from "node:crypto";
-import { encodeDomainApprovalBody, type DomainApprovalBody } from "../../src/composition/domain-approval.js";
+import { encodeDomainApprovalBody, type DomainApprovalBody } from "../../server/src/composition/domain-approval.js";
 
 export function createTestDomainSigner() {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");

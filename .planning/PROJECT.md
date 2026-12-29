@@ -14,7 +14,7 @@ v2.0 Universal Engine Consolidation was accepted and closed on 2026-12-27. The r
 
 ## Next Milestone Goals
 
-The next milestone has yet to be defined. Deferred work is recorded in the [archived roadmap](milestones/v2.0-ROADMAP.md).
+The next milestone has yet to be defined. The operator selected the existing v2.0 implementation as a learning laboratory: first trace a single agent loop, then small multi-agent and orchestration experiments. Add a mechanism only when an experiment demonstrates its need. Deferred work is recorded in the [archived roadmap](milestones/v2.0-ROADMAP.md).
 
 ## Completed Milestone: v2.0 Universal Engine Consolidation
 

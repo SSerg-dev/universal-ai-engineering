@@ -6,13 +6,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
-import { McpReadDocAdapter } from "../../src/adapters/outbound/mcp-read-doc.js";
-import { SdkMcpSession } from "../../src/adapters/outbound/sdk-mcp-session.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { McpReadDocAdapter } from "../../server/src/adapters/outbound/mcp-read-doc.js";
+import { SdkMcpSession } from "../../server/src/adapters/outbound/sdk-mcp-session.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const fixtureRoot = join(root, "fixtures/docs");
-const serverPath = join(root, "dist/src/adapters/mcp/document-server.js");
+const serverPath = join(root, "dist/server/src/adapters/mcp/document-server.js");
 const consent = { serverId: "uaos-docs", toolName: "read_doc", granted: true };
 const temporaryRoots: string[] = [];
 async function temporaryRoot(): Promise<string> {
@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 async function compiledRuntime() {
-  return await import(pathToFileURL(join(root, "dist/src/composition/create-mcp-runtime.js")).href) as typeof import("../../src/composition/create-mcp-runtime.js");
+  return await import(pathToFileURL(join(root, "dist/server/src/composition/create-mcp-runtime.js")).href) as typeof import("../../server/src/composition/create-mcp-runtime.js");
 }
 
 beforeAll(() => {
@@ -116,7 +116,7 @@ describe("pinned MCP stdio boundary", () => {
   });
 
   it("runs the consented MCP capability through a real HTTP entry point", async () => {
-    const { startServer } = await import(pathToFileURL(join(root, "dist/src/composition/server.js")).href) as typeof import("../../src/composition/server.js");
+    const { startServer } = await import(pathToFileURL(join(root, "dist/server/src/composition/server.js")).href) as typeof import("../../server/src/composition/server.js");
     const app = await startServer({ fixtureRoot, journalRoot: await temporaryRoot(), iteration: 3, mcpConsent: "read_doc", port: 0 });
     try {
       const address = app.server.address();

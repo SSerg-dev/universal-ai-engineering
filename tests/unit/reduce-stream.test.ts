@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { initialStreamState, reduceStream } from "../../src/application/reduce-stream.js";
-import { StreamEventSchema } from "../../src/domain/stream-contracts.js";
+import { initialStreamState, reduceStream } from "../../server/src/application/reduce-stream.js";
+import { StreamEventSchema } from "../../server/src/domain/stream-contracts.js";
 import { streamResultFixture } from "../fixtures/run-stream.js";
 
 function frames() {

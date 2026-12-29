@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import policyJson from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
+import policyJson from "../../../fixtures/policies/local-course.v1.json" with { type: "json" };
 import { FilesystemApprovedExport } from "../adapters/outbound/filesystem-approved-export.js";
 import { PostgresApprovalStore } from "../adapters/outbound/postgres-approval-store.js";
 import { Sha256ContentIdentity } from "../adapters/outbound/sha256-content-identity.js";

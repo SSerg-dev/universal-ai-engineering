@@ -10,8 +10,8 @@ Use Node.js 24, `npm ci`, and `npm run build`. Set up controlled PostgreSQL/pgve
 $env:UAOS_ITERATION = '9'
 $env:UAOS_INDEX_ID = 'course-docs-v1'
 npm run ingest
-node ./dist/src/adapters/inbound/cli.js ask 'execution journal'
-node ./dist/src/adapters/inbound/cli.js ask '<<private>>'
+node ./dist/server/src/adapters/inbound/cli.js ask 'execution journal'
+node ./dist/server/src/adapters/inbound/cli.js ask '<<private>>'
 ```
 
 The first question retrieves controlled evidence with two model attempts/one tool attempt. The marker question is denied before model/tool work. Default input/output limits are 2048/8192 UTF-16 characters; serialized tool argument/observation bounds are 4096/16384 characters. Literal markers normalize NFKC/case and use plain substring checks. The allowed tool is retrieve_passages; export_answer is not a registry capability. Call budgets are two model/one tool attempts, run deadline 5000ms, tool deadline 4000ms. Existing ten public agent errors and metadata-only JSONL remain unchanged. These are explicit teaching rules, not semantic injection/PII detection or monetary/provider-token budgets.
@@ -24,7 +24,7 @@ The default export root is `.uaos/exports`; the host may set UAOS_EXPORT_ROOT. N
 
 ```powershell
 $request = @{ operation = 'prepare_export'; requestId = "request-$([guid]::NewGuid())"; question = 'execution journal' } | ConvertTo-Json -Compress
-$proposal = (node ./dist/src/adapters/inbound/cli.js guard $request | ConvertFrom-Json).value
+$proposal = (node ./dist/server/src/adapters/inbound/cli.js guard $request | ConvertFrom-Json).value
 $proposal | ConvertTo-Json -Depth 20
 $proposal.payload.markdown
 ```
@@ -35,21 +35,21 @@ The next command is a deliberate operator choice. Development permission to impl
 
 ```powershell
 $decision = @{ operation = 'deny'; approvalId = $proposal.approvalId; expectedVersion = $proposal.version; proposalDigest = $proposal.proposalDigest } | ConvertTo-Json -Compress
-node ./dist/src/adapters/inbound/cli.js guard $decision
+node ./dist/server/src/adapters/inbound/cli.js guard $decision
 ```
 
 Or, only after review, explicitly approve that same bound proposal:
 
 ```powershell
 $decision = @{ operation = 'approve'; approvalId = $proposal.approvalId; expectedVersion = $proposal.version; proposalDigest = $proposal.proposalDigest } | ConvertTo-Json -Compress
-$approved = (node ./dist/src/adapters/inbound/cli.js guard $decision | ConvertFrom-Json).value
+$approved = (node ./dist/server/src/adapters/inbound/cli.js guard $decision | ConvertFrom-Json).value
 ```
 
 Approval does not publish. A later process can claim the approved action without asking the question again:
 
 ```powershell
 $execution = @{ operation = 'execute'; approvalId = $approved.approvalId; expectedVersion = $approved.version; proposalDigest = $approved.proposalDigest } | ConvertTo-Json -Compress
-node ./dist/src/adapters/inbound/cli.js guard $execution
+node ./dist/server/src/adapters/inbound/cli.js guard $execution
 ```
 
 The artifact is `.uaos/exports/<approvalId>.md` unless the host selected another root. Exact bytes are staged/flushed privately and linked without replacing an existing artifact. Matching content can acknowledge the same action; unexpected existing content is preserved. A policy change invalidates unexecuted proposals; expiry prevents a new execution claim. Approval and publication claims are versioned transactional database/audit changes; late workers are fenced.
@@ -60,18 +60,18 @@ Database and filesystem are separate transactions. A file may exist even if publ
 
 ```powershell
 $read = @{ operation = 'read'; approvalId = $proposal.approvalId } | ConvertTo-Json -Compress
-$current = (node ./dist/src/adapters/inbound/cli.js guard $read | ConvertFrom-Json).value
+$current = (node ./dist/server/src/adapters/inbound/cli.js guard $read | ConvertFrom-Json).value
 $reconcile = @{ operation = 'reconcile'; approvalId = $current.approvalId; expectedVersion = $current.version; proposalDigest = $current.proposalDigest } | ConvertTo-Json -Compress
-node ./dist/src/adapters/inbound/cli.js guard $reconcile
+node ./dist/server/src/adapters/inbound/cli.js guard $reconcile
 ```
 
 Reconcile is for uncertain state. It verifies an existing artifact by bound digest/byte count; positive evidence can record success, absence remains uncertain and does not publish again. An active execution lease returns busy; read after expiry may advance the version. Cancellation bounds authorization/waiting, not arbitrary underlying I/O at an exact instant. There is no exactly-once claim or automatic filesystem rollback.
 
 ```powershell
 $audit = @{ operation = 'audit'; scopeId = $proposal.approvalId } | ConvertTo-Json -Compress
-node ./dist/src/adapters/inbound/cli.js guard $audit
-node ./dist/src/adapters/inbound/cli.js guard '{"operation":"purge_expired"}'
-node ./dist/src/adapters/inbound/cli.js inspect $proposal.runId
+node ./dist/server/src/adapters/inbound/cli.js guard $audit
+node ./dist/server/src/adapters/inbound/cli.js guard '{"operation":"purge_expired"}'
+node ./dist/server/src/adapters/inbound/cli.js inspect $proposal.runId
 ```
 
 Access/maintenance removes expired private payloads and retains metadata audit/receipts. Published user artifacts are not silently deleted. Conversation retention remains independent. This is one trusted local operator with a trusted host/database/filesystem, not a remote authentication or tenant system. A hash binds data but does not authenticate a malicious administrator.
@@ -79,7 +79,7 @@ Access/maintenance removes expired private payloads and retains metadata audit/r
 ## HTTP, streaming and verification
 
 ```powershell
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:9,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:9,databaseUrl:process.env.UAOS_DATABASE_URL,indexId:process.env.UAOS_INDEX_ID});'
 ```
 
 POST the same strict JSON commands to `/api/v1/guard-commands`. Origin, when supplied, must match the server origin; proposal responses use no-store. Existing `/api/v1/agent-runs`, conversations, citations and stream endpoints remain available. The [Iteration 8 Angular inspector](08-streaming-angular-ui.md) can consume guarded streams unchanged; approval is explicit CLI/API work in this slice.

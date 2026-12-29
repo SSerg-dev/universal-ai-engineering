@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import { createObservedGroundedRuntime } from "../../src/composition/create-observed-grounded-runtime.js";
-import type { TelemetryRecord } from "../../src/domain/telemetry-contracts.js";
-import type { RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import { createObservedGroundedRuntime } from "../../server/src/composition/create-observed-grounded-runtime.js";
+import type { TelemetryRecord } from "../../server/src/domain/telemetry-contracts.js";
+import type { RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
 
 describe("Observed grounded composition without retrieval access", () => {
   it("recognizes a valid cancellation-only journal when the caller aborted before execution", async () => {

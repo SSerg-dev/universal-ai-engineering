@@ -22,7 +22,7 @@ Run the original teaching behavior by setting UAOS_ITERATION to 1. An unset sele
 From a second terminal at the repository root, select iteration 2 in server composition.
 
 ```powershell
-node --input-type=module -e "import { startServer } from './dist/src/composition/server.js'; await startServer({ iteration: 2 });"
+node --input-type=module -e "import { startServer } from './dist/server/src/composition/server.js'; await startServer({ iteration: 2 });"
 ```
 
 ```powershell
@@ -36,7 +36,7 @@ The endpoint and result fields match iteration 1. CLI and HTTP share the selecte
 
 ## Follow registration and dispatch
 
-The [registry](../../src/application/tool-registry.ts) snapshots tool descriptors and rejects duplicate names before execution. Names are bounded lower-case identifiers. Invocation checks the caller signal, validates the generic envelope, resolves the name, verifies an explicit allow-list, and validates invocation policy. Permission is checked before argument refinements or handler code can run.
+The [registry](../../server/src/application/tool-registry.ts) snapshots tool descriptors and rejects duplicate names before execution. Names are bounded lower-case identifiers. Invocation checks the caller signal, validates the generic envelope, resolves the name, verifies an explicit allow-list, and validates invocation policy. Permission is checked before argument refinements or handler code can run.
 
 Arguments enter the registered schema as unknown values. safeParseAsync applies defaults, transforms, and async refinements. The handler receives the parsed input. Its unknown result crosses the output schema before source projection. Successful observations contain the tool name, validated output, and validated sources. The registry also rejects substituted observations claiming another tool's identity.
 

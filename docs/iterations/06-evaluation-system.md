@@ -30,7 +30,7 @@ The default policy requires rate 1.0 and at least one applicable case per dimens
 ```powershell
 $env:UAOS_REPORT_ROOT = Join-Path $PWD '.uaos/evaluations'
 $env:UAOS_JOURNAL_ROOT = Join-Path $PWD '.uaos/journal'
-$json = node ./dist/src/adapters/inbound/cli.js eval
+$json = node ./dist/server/src/adapters/inbound/cli.js eval
 $exit = $LASTEXITCODE
 $report = $json | ConvertFrom-Json
 $report.gate
@@ -81,7 +81,7 @@ The database suite uses the existing digest-pinned, owner-verified disposable Po
 
 [ADR-0008](../architecture/decisions/ADR-0008-deterministic-evaluation.md) fixes revision and scoring rules. The dataset revision is SHA-256 over JSON.stringify of the parsed EvaluationDatasetBodySchema. For the published v1 fixture it is 1d04a965af0ff9b85355dbaaa5df72089a8c4971dc4b1155fc3178aaf9e931d2. Revision verification precedes case effects. A changed case or expectation requires a new versioned fixture; scorerVersion is recorded independently as extractive-1.0.
 
-The [report adapter](../../src/adapters/outbound/filesystem-evaluation-report.ts) writes a validated report to an exclusive private temporary file inside the operator root, flushes file contents, closes it, and publishes a no-replace hard link. Existing files/symlinks are not overwritten. Unsupported hard links fail closed. Temporary files are cleaned, including when publication encounters pre-existing content.
+The [report adapter](../../server/src/adapters/outbound/filesystem-evaluation-report.ts) writes a validated report to an exclusive private temporary file inside the operator root, flushes file contents, closes it, and publishes a no-replace hard link. Existing files/symlinks are not overwritten. Unsupported hard links fail closed. Temporary files are cleaned, including when publication encounters pre-existing content.
 
 The [I/O contract](../architecture/evaluation-io.md) distinguishes awaited file persistence from universal power-loss durability. Directory-entry durability is filesystem/platform dependent. Cancellation or cleanup failure racing a successful publication may leave a complete artifact even when acknowledgment fails; inspect the unique report ID and never overwrite it as a retry.
 

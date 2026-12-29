@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   CitationSchema, EmbeddingSchema, GroundedAnswerSchema, GroundedRunAgentResultSchema,
   IndexedDocumentSchema, IndexManifestSchema, PassageSchema, RetrievalOutputSchema,
-} from "../../src/domain/retrieval-contracts.js";
-import { RunAgentResultSchema } from "../../src/domain/agent-contracts.js";
+} from "../../server/src/domain/retrieval-contracts.js";
+import { RunAgentResultSchema } from "../../server/src/domain/agent-contracts.js";
 
 const digest = "a".repeat(64);
 const passage = {

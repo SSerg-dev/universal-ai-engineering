@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createRunAgentUseCase } from "../../src/application/run-agent.js";
-import type { ClockPort } from "../../src/application/ports/clock-port.js";
-import type { IdGeneratorPort } from "../../src/application/ports/id-generator-port.js";
-import type { JournalPort } from "../../src/application/ports/journal-port.js";
-import type { ModelPort } from "../../src/application/ports/model-port.js";
-import type { SearchDocsPort } from "../../src/application/ports/search-docs-port.js";
+import { createRunAgentUseCase } from "../../server/src/application/run-agent.js";
+import type { ClockPort } from "../../server/src/application/ports/clock-port.js";
+import type { IdGeneratorPort } from "../../server/src/application/ports/id-generator-port.js";
+import type { JournalPort } from "../../server/src/application/ports/journal-port.js";
+import type { ModelPort } from "../../server/src/application/ports/model-port.js";
+import type { SearchDocsPort } from "../../server/src/application/ports/search-docs-port.js";
 
 const policy = {
   timeoutMs: 5000,

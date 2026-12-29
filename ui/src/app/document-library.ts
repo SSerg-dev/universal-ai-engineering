@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from "@angular/core";
-import { LibraryDocumentSchema, LibraryListSchema, TEXT_UPLOAD_MAX_BYTES, UploadPreviewSchema, type LibraryEntry, type UploadPreview } from "../../../src/domain/document-library-contracts.js";
+import { LibraryDocumentSchema, LibraryListSchema, TEXT_UPLOAD_MAX_BYTES, UploadPreviewSchema, type LibraryEntry, type UploadPreview } from "../../../server/src/domain/document-library-contracts.js";
 
 export async function documentRequest(action: string, body: unknown = {}) {
   const response = await fetch(`/api/v1/documents/${action}`, { method: "POST", headers: { "content-type": "application/json" },

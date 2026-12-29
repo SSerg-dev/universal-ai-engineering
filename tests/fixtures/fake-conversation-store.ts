@@ -1,8 +1,8 @@
-import type { ConversationStorePort, StateMutationMetadata } from "../../src/application/ports/conversation-store-port.js";
+import type { ConversationStorePort, StateMutationMetadata } from "../../server/src/application/ports/conversation-store-port.js";
 import {
   ConversationSnapshotSchema, StateAuditEventSchema, StateBoundaryError,
   type ConversationSnapshot, type StateAuditEvent,
-} from "../../src/domain/state-contracts.js";
+} from "../../server/src/domain/state-contracts.js";
 
 type Input<K extends keyof ConversationStorePort> = Parameters<ConversationStorePort[K]>[0];
 export class FakeConversationStore implements ConversationStorePort {

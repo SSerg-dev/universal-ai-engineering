@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { EVALUATION_DIMENSIONS } from "../../src/domain/evaluation-contracts.js";
-import { TelemetryDiagnosisSchema, TelemetryRecordSchema } from "../../src/domain/telemetry-contracts.js";
+import { EVALUATION_DIMENSIONS } from "../../server/src/domain/evaluation-contracts.js";
+import { TelemetryDiagnosisSchema, TelemetryRecordSchema } from "../../server/src/domain/telemetry-contracts.js";
 
 const meta = { schemaVersion: "telemetry-1.0", traceId: "run-one", sequence: 1, timestamp: "2026-11-15T00:00:00.000Z" };
 const span = { ...meta, kind: "span.completed", payload: {

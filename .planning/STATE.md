@@ -25,7 +25,7 @@ current_phase_name: Consolidation, Removal and Evidence
 See: .planning/PROJECT.md (updated 2026-12-27)
 
 **Core value:** A new task can become a validated, human-approved Agentic OS configuration without rewriting the engine.
-**Current focus:** v2.0 accepted and closed. Next milestone planning pending.
+**Current focus:** v2.0 accepted and closed; use the verified engine as a learning laboratory. No new milestone selected.
 
 ## Current Position
 
@@ -110,7 +110,7 @@ Deferred work is listed below. No next milestone has been defined.
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
 | Productization | Multi-tenancy, production SLOs, and autonomous agent teams | Deferred | Initialization | v2 |
-| Structure | Move root `src/` to `server/src/` using the 14-01 consumer inventory | Assessed and deferred | 14-01 | Separate maintenance plan |
+| Structure | Move root `src/` to `server/src/` using the 14-01 consumer inventory | Implemented and locally verified | 14-01 | [Maintenance summary](quick/261229-source-layout/SUMMARY.md) |
 
 ## Session Continuity
 

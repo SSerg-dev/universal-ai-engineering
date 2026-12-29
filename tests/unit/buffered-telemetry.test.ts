@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { BufferedTelemetry } from "../../src/application/buffered-telemetry.js";
-import type { TelemetrySinkPort } from "../../src/application/ports/telemetry-port.js";
+import { BufferedTelemetry } from "../../server/src/application/buffered-telemetry.js";
+import type { TelemetrySinkPort } from "../../server/src/application/ports/telemetry-port.js";
 import { telemetryTraceFixture } from "../fixtures/telemetry-trace.js";
 
 const clock = { now: () => "2026-11-15T00:00:00.000Z" };

@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import { GroundedTeachingModel } from "../../src/adapters/outbound/grounded-teaching-model.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import { prepareDocument } from "../../src/application/ingest-document.js";
-import { ObservedRun } from "../../src/application/observed-run.js";
-import { createGroundedRunAgentUseCase } from "../../src/application/run-grounded-agent.js";
-import { defineTool, ToolRegistry } from "../../src/application/tool-registry.js";
-import type { ModelPort } from "../../src/application/ports/model-port.js";
-import type { TelemetrySinkPort } from "../../src/application/ports/telemetry-port.js";
-import { RetrievalInputSchema, RetrievalOutputSchema } from "../../src/domain/retrieval-contracts.js";
-import { TelemetryRecordSchema, type TelemetryRecord } from "../../src/domain/telemetry-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
-import type { ToolObservation } from "../../src/domain/tool-contracts.js";
+import { GroundedTeachingModel } from "../../server/src/adapters/outbound/grounded-teaching-model.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import { prepareDocument } from "../../server/src/application/ingest-document.js";
+import { ObservedRun } from "../../server/src/application/observed-run.js";
+import { createGroundedRunAgentUseCase } from "../../server/src/application/run-grounded-agent.js";
+import { defineTool, ToolRegistry } from "../../server/src/application/tool-registry.js";
+import type { ModelPort } from "../../server/src/application/ports/model-port.js";
+import type { TelemetrySinkPort } from "../../server/src/application/ports/telemetry-port.js";
+import { RetrievalInputSchema, RetrievalOutputSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { TelemetryRecordSchema, type TelemetryRecord } from "../../server/src/domain/telemetry-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
+import type { ToolObservation } from "../../server/src/domain/tool-contracts.js";
 
 const clock = { now: () => "2026-11-15T00:00:00.000Z" };
 const passage = prepareDocument({ indexId: "course", embedding: { id: "fixture", dimensions: 2 }, chunker: "utf16-v1" },

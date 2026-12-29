@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import dataset from "../../fixtures/evaluations/internal-docs.v1.json" with { type: "json" };
+import dataset from "../../../fixtures/evaluations/internal-docs.v1.json" with { type: "json" };
 import { FilesystemEvaluationReport } from "../adapters/outbound/filesystem-evaluation-report.js";
 import { Sha256ContentIdentity } from "../adapters/outbound/sha256-content-identity.js";
 import { SystemClock } from "../adapters/outbound/system-clock.js";

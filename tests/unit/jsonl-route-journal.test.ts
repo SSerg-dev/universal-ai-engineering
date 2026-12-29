@@ -2,8 +2,8 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { JsonlRouteJournal } from "../../src/adapters/outbound/jsonl-route-journal.js";
-import { RouteAuditEventSchema, type RouteAuditEvent } from "../../src/domain/routing-contracts.js";
+import { JsonlRouteJournal } from "../../server/src/adapters/outbound/jsonl-route-journal.js";
+import { RouteAuditEventSchema, type RouteAuditEvent } from "../../server/src/domain/routing-contracts.js";
 import manifest from "../../fixtures/routing/local-course.v1.json" with { type: "json" };
 
 const roots: string[] = [], signal = () => new AbortController().signal;

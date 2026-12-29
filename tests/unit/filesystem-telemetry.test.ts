@@ -4,8 +4,8 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { FilesystemTelemetry } from "../../src/adapters/outbound/filesystem-telemetry.js";
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
+import { FilesystemTelemetry } from "../../server/src/adapters/outbound/filesystem-telemetry.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
 import { telemetryTraceFixture } from "../fixtures/telemetry-trace.js";
 
 const roots: string[] = [], signal = () => new AbortController().signal;

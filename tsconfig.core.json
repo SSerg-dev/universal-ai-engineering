@@ -14,6 +14,6 @@
     "rootDir": ".",
     "noEmit": true
   },
-  "include": ["src/domain/**/*.ts", "src/application/**/*.ts"],
-  "exclude": ["src/adapters", "tests", "node_modules", "dist"]
+  "include": ["server/src/domain/**/*.ts", "server/src/application/**/*.ts"],
+  "exclude": ["server/src/adapters", "tests", "node_modules", "dist"]
 }

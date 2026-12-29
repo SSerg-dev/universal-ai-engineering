@@ -8,16 +8,16 @@ import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
-import { buildHttpApp } from "../dist/src/adapters/inbound/http.js";
-import { Sha256ContentIdentity } from "../dist/src/adapters/outbound/sha256-content-identity.js";
-import { CapabilityCatalog } from "../dist/src/application/capability-catalog.js";
-import { defineTool } from "../dist/src/application/tool-registry.js";
-import { createApprovedDomainRuntime, describeApprovedDomainProfile } from "../dist/src/composition/create-approved-domain-runtime.js";
-import { createOfflineTaskAnalyzer } from "../dist/src/composition/create-offline-task-analyzer.js";
-import { createLocalDomainCore } from "../dist/src/composition/local-domain-core.js";
-import { reviewSelectedDomain, selectApprovedDomain } from "../dist/src/composition/select-approved-domain.js";
-import { activeDomainTag } from "../dist/src/domain/workbench-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../dist/src/domain/tool-events.js";
+import { buildHttpApp } from "../dist/server/src/adapters/inbound/http.js";
+import { Sha256ContentIdentity } from "../dist/server/src/adapters/outbound/sha256-content-identity.js";
+import { CapabilityCatalog } from "../dist/server/src/application/capability-catalog.js";
+import { defineTool } from "../dist/server/src/application/tool-registry.js";
+import { createApprovedDomainRuntime, describeApprovedDomainProfile } from "../dist/server/src/composition/create-approved-domain-runtime.js";
+import { createOfflineTaskAnalyzer } from "../dist/server/src/composition/create-offline-task-analyzer.js";
+import { createLocalDomainCore } from "../dist/server/src/composition/local-domain-core.js";
+import { reviewSelectedDomain, selectApprovedDomain } from "../dist/server/src/composition/select-approved-domain.js";
+import { activeDomainTag } from "../dist/server/src/domain/workbench-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../dist/server/src/domain/tool-events.js";
 import { testDomainSigner } from "../dist/tests/fixtures/domain-approval.js";
 
 async function until(check) {

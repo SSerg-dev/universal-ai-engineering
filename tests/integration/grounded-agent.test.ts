@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { GroundedTeachingModel } from "../../src/adapters/outbound/grounded-teaching-model.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { citationFor } from "../../src/application/grounded-answer.js";
-import { prepareDocument } from "../../src/application/ingest-document.js";
-import { createGroundedRunAgentUseCase } from "../../src/application/run-grounded-agent.js";
-import { createResolveCitation } from "../../src/application/resolve-citation.js";
-import { defineTool, ToolRegistry } from "../../src/application/tool-registry.js";
-import type { ModelPort } from "../../src/application/ports/model-port.js";
-import type { PassageRepositoryPort } from "../../src/application/ports/passage-repository-port.js";
-import { GroundedRunAgentResultSchema, RetrievalInputSchema, RetrievalOutputSchema } from "../../src/domain/retrieval-contracts.js";
-import type { ToolObservation } from "../../src/domain/tool-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../src/domain/tool-events.js";
+import { FixedClock, ScriptedModel, SequenceIdGenerator } from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { GroundedTeachingModel } from "../../server/src/adapters/outbound/grounded-teaching-model.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { citationFor } from "../../server/src/application/grounded-answer.js";
+import { prepareDocument } from "../../server/src/application/ingest-document.js";
+import { createGroundedRunAgentUseCase } from "../../server/src/application/run-grounded-agent.js";
+import { createResolveCitation } from "../../server/src/application/resolve-citation.js";
+import { defineTool, ToolRegistry } from "../../server/src/application/tool-registry.js";
+import type { ModelPort } from "../../server/src/application/ports/model-port.js";
+import type { PassageRepositoryPort } from "../../server/src/application/ports/passage-repository-port.js";
+import { GroundedRunAgentResultSchema, RetrievalInputSchema, RetrievalOutputSchema } from "../../server/src/domain/retrieval-contracts.js";
+import type { ToolObservation } from "../../server/src/domain/tool-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema, type RegisteredAgentEventEnvelope } from "../../server/src/domain/tool-events.js";
 
 const manifest = { indexId: "course", embedding: { id: "fixture", dimensions: 2 }, chunker: "utf16-v1" } as const;
 const passage = prepareDocument(manifest, { documentId: "journal", title: "Journal", content: "# Journal\nSensitive controlled quotation.\n" }, new Sha256ContentIdentity()).passages[0]!;

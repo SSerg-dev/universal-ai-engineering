@@ -7,15 +7,15 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { FilesystemTelemetry } from "../../src/adapters/outbound/filesystem-telemetry.js";
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import { createIterationRuntime } from "../../src/composition/create-iteration-runtime.js";
-import { createObservedGroundedRuntime } from "../../src/composition/create-observed-grounded-runtime.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { GroundedRunAgentResultSchema } from "../../src/domain/retrieval-contracts.js";
-import { TelemetryDiagnosisSchema, TelemetryRecordSchema } from "../../src/domain/telemetry-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { FilesystemTelemetry } from "../../server/src/adapters/outbound/filesystem-telemetry.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import { createIterationRuntime } from "../../server/src/composition/create-iteration-runtime.js";
+import { createObservedGroundedRuntime } from "../../server/src/composition/create-observed-grounded-runtime.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { GroundedRunAgentResultSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { TelemetryDiagnosisSchema, TelemetryRecordSchema } from "../../server/src/domain/telemetry-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
 if (!databaseUrl || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use npm run test:database for an owned disposable database");
@@ -88,7 +88,7 @@ describe("Live iteration seven observability", () => {
   });
 
   it("inspects a real CLI run from another directory without any database configuration", async () => {
-    const { root, options } = await context(), cli = join(repositoryRoot, "dist/src/adapters/inbound/cli.js");
+    const { root, options } = await context(), cli = join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js");
     const env = { ...process.env, UAOS_ITERATION: "7", UAOS_DATABASE_URL: databaseUrl, UAOS_INDEX_ID: options.indexId,
       UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: options.journalRoot, UAOS_TELEMETRY_ROOT: options.telemetryRoot };
     const ask = spawnSync(process.execPath, [cli, "ask", "execution journal"], { cwd: root, env, encoding: "utf8", timeout: 15_000 });

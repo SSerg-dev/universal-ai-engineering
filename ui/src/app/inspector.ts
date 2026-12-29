@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, InjectionToken, Injector, afterNextRender, computed, inject, signal, viewChild } from "@angular/core";
 
-import type { StreamEvent } from "../../../src/domain/stream-contracts.js";
+import type { StreamEvent } from "../../../server/src/domain/stream-contracts.js";
 import { RunStreamClient, type ClientProblem, type ClientSnapshot } from "./stream-client";
 import { DocumentLibraryComponent } from "./document-library";
 

@@ -1,6 +1,6 @@
-import type { ApprovalStorePort, GuardAuditPort } from "../../src/application/ports/guard-ports.js";
-import { assertApprovalTransition, assertApprovalTransitionAudit } from "../../src/domain/approval-transitions.js";
-import { GuardAuditEventSchema, GuardBoundaryError, type ApprovalSnapshot, type GuardAuditDraft, type GuardAuditEvent } from "../../src/domain/guard-contracts.js";
+import type { ApprovalStorePort, GuardAuditPort } from "../../server/src/application/ports/guard-ports.js";
+import { assertApprovalTransition, assertApprovalTransitionAudit } from "../../server/src/domain/approval-transitions.js";
+import { GuardAuditEventSchema, GuardBoundaryError, type ApprovalSnapshot, type GuardAuditDraft, type GuardAuditEvent } from "../../server/src/domain/guard-contracts.js";
 
 export class FakeApprovalStore implements ApprovalStorePort, GuardAuditPort {
   readonly snapshots = new Map<string, ApprovalSnapshot>();

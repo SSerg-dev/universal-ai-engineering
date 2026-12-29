@@ -4,8 +4,8 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { FilesystemEvaluationReport } from "../../src/adapters/outbound/filesystem-evaluation-report.js";
-import { EvaluationReportSchema, type EvaluationReport } from "../../src/domain/evaluation-contracts.js";
+import { FilesystemEvaluationReport } from "../../server/src/adapters/outbound/filesystem-evaluation-report.js";
+import { EvaluationReportSchema, type EvaluationReport } from "../../server/src/domain/evaluation-contracts.js";
 import { evaluationReportFixture } from "../fixtures/evaluation-report.js";
 
 const roots: string[] = [];

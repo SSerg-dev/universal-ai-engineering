@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { createDiagnoseTelemetry } from "../../src/application/diagnose-telemetry.js";
-import { observeEvaluation, observeStateCommand, type OperationObservationOptions } from "../../src/application/observe-operations.js";
-import { StateBoundaryError } from "../../src/domain/state-contracts.js";
-import type { TelemetryRecord } from "../../src/domain/telemetry-contracts.js";
+import { createDiagnoseTelemetry } from "../../server/src/application/diagnose-telemetry.js";
+import { observeEvaluation, observeStateCommand, type OperationObservationOptions } from "../../server/src/application/observe-operations.js";
+import { StateBoundaryError } from "../../server/src/domain/state-contracts.js";
+import type { TelemetryRecord } from "../../server/src/domain/telemetry-contracts.js";
 import { evaluationReportFixture } from "../fixtures/evaluation-report.js";
 
 function harness() {

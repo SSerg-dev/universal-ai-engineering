@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { EvaluationDatasetBodySchema, EvaluationDatasetSchema } from "../../src/domain/evaluation-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { EvaluationDatasetBodySchema, EvaluationDatasetSchema } from "../../server/src/domain/evaluation-contracts.js";
 
 describe("Published internal-documentation evaluation dataset", () => {
   it("pins v1 expectations and the canonical dataset revision", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { ModelActionSchema } from "../../src/domain/agent-contracts.js";
-import { AgentEventEnvelopeSchema } from "../../src/domain/agent-events.js";
+import { ModelActionSchema } from "../../server/src/domain/agent-contracts.js";
+import { AgentEventEnvelopeSchema } from "../../server/src/domain/agent-events.js";
 import {
   ReadDocInputSchema,
   ReadDocOutputSchema,
@@ -10,11 +10,11 @@ import {
   ToolErrorCodeSchema,
   ToolExecutionResultSchema,
   ToolInvocationSchema,
-} from "../../src/domain/tool-contracts.js";
+} from "../../server/src/domain/tool-contracts.js";
 import {
   ExecutionEventEnvelopeSchema,
   RegisteredAgentEventEnvelopeSchema,
-} from "../../src/domain/tool-events.js";
+} from "../../server/src/domain/tool-events.js";
 
 const toolEvent = {
   schemaVersion: "1.1",

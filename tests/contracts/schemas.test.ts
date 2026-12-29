@@ -6,12 +6,12 @@ import {
   RunAgentResultSchema,
   SearchDocsInputSchema,
   SearchDocsOutputSchema,
-} from "../../src/domain/agent-contracts.js";
+} from "../../server/src/domain/agent-contracts.js";
 import {
   AgentErrorCodeSchema,
   AgentErrorSchema,
   AgentErrorStageSchema,
-} from "../../src/domain/agent-errors.js";
+} from "../../server/src/domain/agent-errors.js";
 
 const errorCodes = [
   "INVALID_REQUEST",

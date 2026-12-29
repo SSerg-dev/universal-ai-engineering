@@ -6,10 +6,10 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildHttpApp } from "../dist/src/adapters/inbound/http.js";
-import { createStreamingExecution } from "../dist/src/composition/create-streaming-execution.js";
-import { createStreamingRuntime } from "../dist/src/composition/create-streaming-runtime.js";
-import { ingestFixtures } from "../dist/src/composition/ingest-fixtures.js";
+import { buildHttpApp } from "../dist/server/src/adapters/inbound/http.js";
+import { createStreamingExecution } from "../dist/server/src/composition/create-streaming-execution.js";
+import { createStreamingRuntime } from "../dist/server/src/composition/create-streaming-runtime.js";
+import { ingestFixtures } from "../dist/server/src/composition/ingest-fixtures.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url)), owner = randomUUID();
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;

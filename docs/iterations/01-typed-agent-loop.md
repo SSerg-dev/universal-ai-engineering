@@ -29,7 +29,7 @@ The CLI prints the answer, document source references, usage counters, and a gen
 Start HTTP in a second terminal from the same repository root.
 
 ```powershell
-node --input-type=module -e "import { startServer } from './dist/src/composition/server.js'; await startServer();"
+node --input-type=module -e "import { startServer } from './dist/server/src/composition/server.js'; await startServer();"
 ```
 
 Submit the same question and inspect its journal.

@@ -1,17 +1,17 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { createRunAgentUseCase } from "../../src/application/run-agent.js";
-import { DeterministicTeachingModel } from "../../src/adapters/outbound/deterministic-model.js";
+import { createRunAgentUseCase } from "../../server/src/application/run-agent.js";
+import { DeterministicTeachingModel } from "../../server/src/adapters/outbound/deterministic-model.js";
 import {
   FakeSearchDocs,
   FixedClock,
   InMemoryJournal,
   ScriptedModel,
   SequenceIdGenerator,
-} from "../../src/adapters/outbound/deterministic-test-adapters.js";
-import { MarkdownSearchDocs } from "../../src/adapters/outbound/markdown-search-docs.js";
-import type { AgentEventEnvelope } from "../../src/domain/agent-events.js";
+} from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
+import { MarkdownSearchDocs } from "../../server/src/adapters/outbound/markdown-search-docs.js";
+import type { AgentEventEnvelope } from "../../server/src/domain/agent-events.js";
 
 const policy = {
   timeoutMs: 5000,

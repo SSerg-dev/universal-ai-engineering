@@ -2,8 +2,8 @@ import { createPrivateKey, generateKeyPairSync, sign } from "node:crypto";
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DomainApprovalBodySchema, encodeDomainApprovalBody } from "../dist/src/composition/domain-approval.js";
-import { reviewSelectedDomain } from "../dist/src/composition/select-approved-domain.js";
+import { DomainApprovalBodySchema, encodeDomainApprovalBody } from "../dist/server/src/composition/domain-approval.js";
+import { reviewSelectedDomain } from "../dist/server/src/composition/select-approved-domain.js";
 
 const root = await realpath(resolve(fileURLToPath(new URL("../", import.meta.url))));
 function ensureOutsideRepo(path) {

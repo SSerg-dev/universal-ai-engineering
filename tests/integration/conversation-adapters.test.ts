@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { runCli } from "../../src/adapters/inbound/cli.js";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createConversationCommandHandler } from "../../src/application/conversation-command.js";
-import { createConversationService } from "../../src/application/conversation-service.js";
-import { ConversationCommandSchema } from "../../src/domain/conversation-command-contracts.js";
-import { StateBoundaryError } from "../../src/domain/state-contracts.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createConversationCommandHandler } from "../../server/src/application/conversation-command.js";
+import { createConversationService } from "../../server/src/application/conversation-service.js";
+import { ConversationCommandSchema } from "../../server/src/domain/conversation-command-contracts.js";
+import { StateBoundaryError } from "../../server/src/domain/state-contracts.js";
 import { FakeConversationStore } from "../fixtures/fake-conversation-store.js";
 
 const runAgent = vi.fn(async () => ({ ok: false as const, runId: "unused", error: {

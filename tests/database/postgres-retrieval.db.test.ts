@@ -8,16 +8,16 @@ import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
-import { PostgresPassageRepository } from "../../src/adapters/outbound/postgres-passage-repository.js";
-import { FixtureHashEmbedding } from "../../src/adapters/outbound/fixture-hash-embedding.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createIngestDocument, prepareDocument } from "../../src/application/ingest-document.js";
-import { createRetrievePassages } from "../../src/application/retrieve-passages.js";
-import { EmbeddingSchema, PassageSchema, RetrievalOutputSchema, type Citation } from "../../src/domain/retrieval-contracts.js";
-import { GroundedRunAgentResultSchema } from "../../src/domain/retrieval-contracts.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { startServer } from "../../src/composition/server.js";
+import { PostgresPassageRepository } from "../../server/src/adapters/outbound/postgres-passage-repository.js";
+import { FixtureHashEmbedding } from "../../server/src/adapters/outbound/fixture-hash-embedding.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createIngestDocument, prepareDocument } from "../../server/src/application/ingest-document.js";
+import { createRetrievePassages } from "../../server/src/application/retrieve-passages.js";
+import { EmbeddingSchema, PassageSchema, RetrievalOutputSchema, type Citation } from "../../server/src/domain/retrieval-contracts.js";
+import { GroundedRunAgentResultSchema } from "../../server/src/domain/retrieval-contracts.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { startServer } from "../../server/src/composition/server.js";
 
 const connectionString = process.env.UAOS_TEST_DATABASE_URL;
 if (!connectionString || !process.env.UAOS_TEST_DATABASE_OWNER) throw new Error("Use npm run test:database for an owned disposable database");
@@ -247,8 +247,8 @@ describe("Real PostgreSQL/pgvector repository", () => {
     const root = await temporaryRoot();
     const env = { ...process.env, UAOS_ITERATION: "4", UAOS_DATABASE_URL: connectionString, UAOS_INDEX_ID: selected.indexId,
       UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: join(root, "journal") };
-    const ingestPath = join(repositoryRoot, "dist/src/composition/ingest-fixtures.js");
-    const cliPath = join(repositoryRoot, "dist/src/adapters/inbound/cli.js");
+    const ingestPath = join(repositoryRoot, "dist/server/src/composition/ingest-fixtures.js");
+    const cliPath = join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js");
     const ingested = spawnSync(process.execPath, [ingestPath], { cwd: root, env, encoding: "utf8", timeout: 10_000 });
     expect(ingested.status, ingested.stderr).toBe(0);
     expect(ingested.stdout).toMatch(/execution-journal [a-f0-9]{64} passages=1/u);

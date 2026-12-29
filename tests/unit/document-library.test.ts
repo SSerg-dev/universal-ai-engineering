@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { BoundedDocumentExtractor } from "../../src/adapters/outbound/bounded-document-extractor.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { FixtureHashEmbedding } from "../../src/adapters/outbound/fixture-hash-embedding.js";
-import { createDocumentLibrary, prepareUpload } from "../../src/application/document-library.js";
-import { UploadPreviewSchema } from "../../src/domain/document-library-contracts.js";
+import { BoundedDocumentExtractor } from "../../server/src/adapters/outbound/bounded-document-extractor.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { FixtureHashEmbedding } from "../../server/src/adapters/outbound/fixture-hash-embedding.js";
+import { createDocumentLibrary, prepareUpload } from "../../server/src/application/document-library.js";
+import { UploadPreviewSchema } from "../../server/src/domain/document-library-contracts.js";
 
 const identity = new Sha256ContentIdentity(), embeddings = new FixtureHashEmbedding(), extractor = new BoundedDocumentExtractor();
 const manifest = { indexId: "uploads", embedding: embeddings.profile, chunker: "utf16-v1" } as const;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import manifestJson from "../../fixtures/routing/local-course.v1.json" with { type: "json" };
 import policyJson from "../../fixtures/policies/local-course-router.v1.json" with { type: "json" };
-import { RouteAuditEventSchema, RouteManifestBodySchema, RouteManifestSchema, RouteRequestSchema, RouteResultSchema } from "../../src/domain/routing-contracts.js";
-import { loadGuardPolicy } from "../../src/application/guard-policy.js";
+import { RouteAuditEventSchema, RouteManifestBodySchema, RouteManifestSchema, RouteRequestSchema, RouteResultSchema } from "../../server/src/domain/routing-contracts.js";
+import { loadGuardPolicy } from "../../server/src/application/guard-policy.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 function fixture() {

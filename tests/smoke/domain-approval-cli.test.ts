@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import { SignedDomainApprovalSchema, verifyDomainApproval } from "../../src/composition/domain-approval.js";
-import { describeQaReportDomain } from "../../src/composition/qa-report-domain.js";
+import { SignedDomainApprovalSchema, verifyDomainApproval } from "../../server/src/composition/domain-approval.js";
+import { describeQaReportDomain } from "../../server/src/composition/qa-report-domain.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const script = join(root, "scripts/domain-approval.mjs");
@@ -49,7 +49,7 @@ describe("separate local domain approval utility", () => {
       // A separate executable runs the signed configuration with only its trusted public key.
       const env = { ...process.env };
       delete env.UAOS_ITERATION;
-      const cli = join(root, "dist/src/adapters/inbound/cli.js");
+      const cli = join(root, "dist/server/src/adapters/inbound/cli.js");
       const run = spawnSync(process.execPath, [cli, "ask", '{"cases":[{"id":"login","status":"passed"}]}'], {
         cwd: root, encoding: "utf8", timeout: 15_000,
         env: { ...env, UAOS_DOMAIN_ID: id, UAOS_DOMAIN_APPROVAL: JSON.stringify(approval),

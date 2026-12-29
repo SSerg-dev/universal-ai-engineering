@@ -48,7 +48,7 @@ npm run uaos -- ask "execution journal"
 The CLI prints domain ID, domain revision, manifest revision, and run ID. Use the same trusted startup approval and public key for the HTTP server.
 
 ```powershell
-node --input-type=module -e 'import { startServer } from "./dist/src/composition/server.js"; await startServer({domainId: process.env.UAOS_DOMAIN_ID, domainApproval: JSON.parse(process.env.UAOS_DOMAIN_APPROVAL), domainApprovalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY});'
+node --input-type=module -e 'import { startServer } from "./dist/server/src/composition/server.js"; await startServer({domainId: process.env.UAOS_DOMAIN_ID, domainApproval: JSON.parse(process.env.UAOS_DOMAIN_APPROVAL), domainApprovalPublicKey: process.env.UAOS_DOMAIN_APPROVAL_PUBLIC_KEY});'
 ```
 
 ```powershell
@@ -71,7 +71,7 @@ Use the same separate signing step with the QA domain ID and its own two reviewe
 ```powershell
 $report = '{"cases":[{"id":"login","status":"passed"},{"id":"upload","status":"blocked"}]}'
 $env:UAOS_QA_REPORT = $report
-node --input-type=module -e 'import { runCli } from "./dist/src/adapters/inbound/cli.js"; process.exitCode = await runCli({argv: ["ask", process.env.UAOS_QA_REPORT]});'
+node --input-type=module -e 'import { runCli } from "./dist/server/src/adapters/inbound/cli.js"; process.exitCode = await runCli({argv: ["ask", process.env.UAOS_QA_REPORT]});'
 $payload = @{ question = $report } | ConvertTo-Json -Compress
 Invoke-RestMethod -Uri http://127.0.0.1:3000/api/v1/agent-runs -Method Post -ContentType application/json -Body $payload
 ```
@@ -80,7 +80,7 @@ The result is QA gate: FAIL. Passed: 1. Failed: 0. Blocked: 1.
 
 ## Evaluate the approved QA profile
 
-Review and sign the current QA profile as above. The suite digest and evaluator version are in the reviewed manifest. The QA revision pair from before evaluation support requires a fresh approval. The [QA profile source](../../src/composition/qa-report-domain.ts) contains the three conformance cases for pass, fail and blocked behavior.
+Review and sign the current QA profile as above. The suite digest and evaluator version are in the reviewed manifest. The QA revision pair from before evaluation support requires a fresh approval. The [QA profile source](../../server/src/composition/qa-report-domain.ts) contains the three conformance cases for pass, fail and blocked behavior.
 
 ```powershell
 npm run uaos -- eval

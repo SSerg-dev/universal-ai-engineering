@@ -27,7 +27,7 @@ The primary answer still contains its run ID. The optional file is named after t
 HTTP uses the same observed runtime:
 
 ```powershell
-node --input-type=module -e 'import {startServer} from "./dist/src/composition/server.js"; await startServer({iteration:7, databaseUrl:process.env.UAOS_DATABASE_URL, indexId:process.env.UAOS_INDEX_ID, journalRoot:process.env.UAOS_JOURNAL_ROOT, telemetryRoot:process.env.UAOS_TELEMETRY_ROOT});'
+node --input-type=module -e 'import {startServer} from "./dist/server/src/composition/server.js"; await startServer({iteration:7, databaseUrl:process.env.UAOS_DATABASE_URL, indexId:process.env.UAOS_INDEX_ID, journalRoot:process.env.UAOS_JOURNAL_ROOT, telemetryRoot:process.env.UAOS_TELEMETRY_ROOT});'
 ```
 
 POST /api/v1/agent-runs with the earlier JSON question contract. Inspect the returned runId through the CLI. There is no new public diagnostics HTTP endpoint or new primary response field.

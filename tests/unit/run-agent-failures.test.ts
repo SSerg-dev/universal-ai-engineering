@@ -3,20 +3,20 @@ import { describe, expect, it, vi } from "vitest";
 import {
   createRunAgentUseCase,
   type RunAgentPolicy,
-} from "../../src/application/run-agent.js";
-import type { ClockPort } from "../../src/application/ports/clock-port.js";
-import type { IdGeneratorPort } from "../../src/application/ports/id-generator-port.js";
-import type { JournalPort } from "../../src/application/ports/journal-port.js";
-import type { ModelPort, ModelRequest } from "../../src/application/ports/model-port.js";
-import type { SearchDocsPort } from "../../src/application/ports/search-docs-port.js";
+} from "../../server/src/application/run-agent.js";
+import type { ClockPort } from "../../server/src/application/ports/clock-port.js";
+import type { IdGeneratorPort } from "../../server/src/application/ports/id-generator-port.js";
+import type { JournalPort } from "../../server/src/application/ports/journal-port.js";
+import type { ModelPort, ModelRequest } from "../../server/src/application/ports/model-port.js";
+import type { SearchDocsPort } from "../../server/src/application/ports/search-docs-port.js";
 import type {
   SearchDocsInput,
   SearchDocsOutput,
-} from "../../src/domain/agent-contracts.js";
+} from "../../server/src/domain/agent-contracts.js";
 import {
   TERMINAL_EVENT_TYPES,
   type AgentEventEnvelope,
-} from "../../src/domain/agent-events.js";
+} from "../../server/src/domain/agent-events.js";
 
 const defaultPolicy: RunAgentPolicy = {
   timeoutMs: 100,

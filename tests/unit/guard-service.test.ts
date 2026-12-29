@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import policyJson from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { createGuardService } from "../../src/application/guard-service.js";
-import { GuardBoundaryError, GuardPolicyBodySchema, GuardPolicySchema, type ApprovalView, type ExportReceipt } from "../../src/domain/guard-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { createGuardService } from "../../server/src/application/guard-service.js";
+import { GuardBoundaryError, GuardPolicyBodySchema, GuardPolicySchema, type ApprovalView, type ExportReceipt } from "../../server/src/domain/guard-contracts.js";
 import { FakeApprovalStore } from "../fixtures/fake-approval-store.js";
 import { guardFixture } from "../fixtures/guard.js";
 

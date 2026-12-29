@@ -5,18 +5,18 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildHttpApp } from "../../src/adapters/inbound/http.js";
-import { PostgresApprovalStore } from "../../src/adapters/outbound/postgres-approval-store.js";
-import { createIterationRuntime } from "../../src/composition/create-iteration-runtime.js";
-import { createGuardedRuntime } from "../../src/composition/create-guarded-runtime.js";
-import { ingestFixtures } from "../../src/composition/ingest-fixtures.js";
-import { initialStreamState, reduceStream } from "../../src/application/reduce-stream.js";
-import { GuardCommandSuccessSchema, type ApprovalView } from "../../src/domain/guard-contracts.js";
+import { buildHttpApp } from "../../server/src/adapters/inbound/http.js";
+import { PostgresApprovalStore } from "../../server/src/adapters/outbound/postgres-approval-store.js";
+import { createIterationRuntime } from "../../server/src/composition/create-iteration-runtime.js";
+import { createGuardedRuntime } from "../../server/src/composition/create-guarded-runtime.js";
+import { ingestFixtures } from "../../server/src/composition/ingest-fixtures.js";
+import { initialStreamState, reduceStream } from "../../server/src/application/reduce-stream.js";
+import { GuardCommandSuccessSchema, type ApprovalView } from "../../server/src/domain/guard-contracts.js";
 import policyJson from "../../fixtures/policies/local-course.v1.json" with { type: "json" };
-import { GuardPolicyBodySchema } from "../../src/domain/guard-contracts.js";
-import { Sha256ContentIdentity } from "../../src/adapters/outbound/sha256-content-identity.js";
-import { StreamEventSchema } from "../../src/domain/stream-contracts.js";
-import type { Runtime } from "../../src/composition/create-runtime.js";
+import { GuardPolicyBodySchema } from "../../server/src/domain/guard-contracts.js";
+import { Sha256ContentIdentity } from "../../server/src/adapters/outbound/sha256-content-identity.js";
+import { StreamEventSchema } from "../../server/src/domain/stream-contracts.js";
+import type { Runtime } from "../../server/src/composition/create-runtime.js";
 import { Client } from "pg";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
@@ -144,7 +144,7 @@ describe("actual guarded iteration nine composition", () => {
       };
       const pending = await post({ operation: "prepare_export", requestId: `request-${randomUUID()}`, question: "execution journal" });
       expect(pending.state).toBe("pending"); expect(pending.payload?.result.grounding.status).toBe("answered");
-      const child = spawnSync(process.execPath, ["dist/src/adapters/inbound/cli.js", "guard", JSON.stringify({ operation: "approve",
+      const child = spawnSync(process.execPath, ["dist/server/src/adapters/inbound/cli.js", "guard", JSON.stringify({ operation: "approve",
         approvalId: pending.approvalId, expectedVersion: pending.version, proposalDigest: pending.proposalDigest })], { encoding: "utf8", timeout: 15_000,
         env: { ...process.env, UAOS_ITERATION: "9", UAOS_DATABASE_URL: databaseUrl, UAOS_INDEX_ID: options.indexId,
           UAOS_JOURNAL_ROOT: options.journalRoot, UAOS_TELEMETRY_ROOT: options.telemetryRoot, UAOS_REPORT_ROOT: options.reportRoot,

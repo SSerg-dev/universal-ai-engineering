@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { analyzeDomainCompatibility } from "../../src/application/analyze-domain-compatibility.js";
-import { CapabilityCatalog } from "../../src/application/capability-catalog.js";
-import { CompatibilityReportSchema } from "../../src/domain/compatibility-contracts.js";
+import { analyzeDomainCompatibility } from "../../server/src/application/analyze-domain-compatibility.js";
+import { CapabilityCatalog } from "../../server/src/application/capability-catalog.js";
+import { CompatibilityReportSchema } from "../../server/src/domain/compatibility-contracts.js";
 
 const descriptor = (id: string) => ({
   schemaVersion: "capability-descriptor-1.0", id, version: "1.0.0",

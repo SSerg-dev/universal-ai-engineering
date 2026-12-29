@@ -5,24 +5,24 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { runCli } from "../../src/adapters/inbound/cli.js";
+import { runCli } from "../../server/src/adapters/inbound/cli.js";
 import {
   createRunAgentUseCase,
   type RunAgentUseCase,
-} from "../../src/application/run-agent.js";
-import { createRuntime } from "../../src/composition/create-runtime.js";
-import type { RunAgentResult } from "../../src/domain/agent-contracts.js";
+} from "../../server/src/application/run-agent.js";
+import { createRuntime } from "../../server/src/composition/create-runtime.js";
+import type { RunAgentResult } from "../../server/src/domain/agent-contracts.js";
 import type {
   AgentErrorCode,
   AgentErrorStage,
-} from "../../src/domain/agent-errors.js";
-import { AgentEventEnvelopeSchema } from "../../src/domain/agent-events.js";
+} from "../../server/src/domain/agent-errors.js";
+import { AgentEventEnvelopeSchema } from "../../server/src/domain/agent-events.js";
 import {
   FakeSearchDocs,
   FixedClock,
   InMemoryJournal,
   SequenceIdGenerator,
-} from "../../src/adapters/outbound/deterministic-test-adapters.js";
+} from "../../server/src/adapters/outbound/deterministic-test-adapters.js";
 
 const temporaryPaths: string[] = [];
 
@@ -41,7 +41,7 @@ afterEach(async () => {
 });
 
 async function loadHttpAdapter() {
-  const module = await import("../../src/adapters/inbound/http.js").catch(
+  const module = await import("../../server/src/adapters/inbound/http.js").catch(
     () => undefined,
   );
 
@@ -85,7 +85,7 @@ function failureResult(
 describe("Fastify agent-runs adapter", () => {
   it("exports a bounded app builder and keeps server startup separate", async () => {
     const httpModule = await loadHttpAdapter();
-    const serverModule = await import("../../src/composition/server.js").catch(
+    const serverModule = await import("../../server/src/composition/server.js").catch(
       () => undefined,
     );
 

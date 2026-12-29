@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { McpReadDocAdapter } from "../../src/adapters/outbound/mcp-read-doc.js";
-import { MCP_CALL_META_KEY, MCP_PROTOCOL_VERSION, MCP_RUN_META_KEY } from "../../src/domain/mcp-contracts.js";
-import { ReadDocInputSchema, ReadDocOutputSchema } from "../../src/domain/tool-contracts.js";
+import { McpReadDocAdapter } from "../../server/src/adapters/outbound/mcp-read-doc.js";
+import { MCP_CALL_META_KEY, MCP_PROTOCOL_VERSION, MCP_RUN_META_KEY } from "../../server/src/domain/mcp-contracts.js";
+import { ReadDocInputSchema, ReadDocOutputSchema } from "../../server/src/domain/tool-contracts.js";
 
 const consent = { serverId: "uaos-docs", toolName: "read_doc", granted: true };
 const context = { runId: "run-1", callId: "tool-1" };

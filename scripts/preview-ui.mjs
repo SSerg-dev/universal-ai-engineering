@@ -3,9 +3,9 @@ import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildHttpApp } from "../dist/src/adapters/inbound/http.js";
-import { createStreamingRuntime } from "../dist/src/composition/create-streaming-runtime.js";
-import { ingestFixtures } from "../dist/src/composition/ingest-fixtures.js";
+import { buildHttpApp } from "../dist/server/src/adapters/inbound/http.js";
+import { createStreamingRuntime } from "../dist/server/src/composition/create-streaming-runtime.js";
+import { ingestFixtures } from "../dist/server/src/composition/ingest-fixtures.js";
 
 const databaseUrl = process.env.UAOS_TEST_DATABASE_URL;
 if (!databaseUrl || !process.env.UAOS_TEST_DATABASE_OWNER || process.versions.node.split(".")[0] !== "26") {

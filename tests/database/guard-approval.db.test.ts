@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { Client } from "pg";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { PostgresApprovalStore } from "../../src/adapters/outbound/postgres-approval-store.js";
-import { FilesystemApprovedExport } from "../../src/adapters/outbound/filesystem-approved-export.js";
-import { createGuardService } from "../../src/application/guard-service.js";
-import { ApprovalSnapshotSchema, type ApprovalSnapshot, type GuardAuditDraft, type ApprovalView } from "../../src/domain/guard-contracts.js";
+import { PostgresApprovalStore } from "../../server/src/adapters/outbound/postgres-approval-store.js";
+import { FilesystemApprovedExport } from "../../server/src/adapters/outbound/filesystem-approved-export.js";
+import { createGuardService } from "../../server/src/application/guard-service.js";
+import { ApprovalSnapshotSchema, type ApprovalSnapshot, type GuardAuditDraft, type ApprovalView } from "../../server/src/domain/guard-contracts.js";
 import { guardFixture } from "../fixtures/guard.js";
 
 const connectionString = process.env.UAOS_TEST_DATABASE_URL;

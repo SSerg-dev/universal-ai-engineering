@@ -26,7 +26,7 @@ CLI and HTTP accept the same strict operation envelope. This PowerShell helper u
 ```powershell
 function Invoke-UaosState($Command) {
   $json = ConvertTo-Json -InputObject $Command -Depth 20 -Compress
-  $raw = node ./dist/src/adapters/inbound/cli.js state $json
+  $raw = node ./dist/server/src/adapters/inbound/cli.js state $json
   if ($LASTEXITCODE -ne 0) { throw 'State command failed.' }
   $raw | ConvertFrom-Json
 }
@@ -63,7 +63,7 @@ Conversation retention is an explicit value from 60 to 604800 seconds. The guide
 ## Call the same commands over HTTP
 
 ```powershell
-node --input-type=module -e "import { startServer } from './dist/src/composition/server.js'; await startServer({ iteration: 5, databaseUrl: process.env.UAOS_DATABASE_URL, indexId: process.env.UAOS_INDEX_ID });"
+node --input-type=module -e "import { startServer } from './dist/server/src/composition/server.js'; await startServer({ iteration: 5, databaseUrl: process.env.UAOS_DATABASE_URL, indexId: process.env.UAOS_INDEX_ID });"
 ```
 
 ```powershell

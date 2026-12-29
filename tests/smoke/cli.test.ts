@@ -6,8 +6,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { AgentEventEnvelopeSchema } from "../../src/domain/agent-events.js";
-import { RegisteredAgentEventEnvelopeSchema } from "../../src/domain/tool-events.js";
+import { AgentEventEnvelopeSchema } from "../../server/src/domain/agent-events.js";
+import { RegisteredAgentEventEnvelopeSchema } from "../../server/src/domain/tool-events.js";
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 const fixtureRoot = join(repositoryRoot, "fixtures", "docs");
@@ -20,7 +20,7 @@ interface ChildResult {
 }
 
 async function loadCli() {
-  const module = await import("../../src/adapters/inbound/cli.js").catch(
+  const module = await import("../../server/src/adapters/inbound/cli.js").catch(
     () => undefined,
   );
   expect(
@@ -88,10 +88,10 @@ describe("uaos ask CLI", () => {
     };
 
     expect(packageJson.bin).toEqual({
-      uaos: "./dist/src/adapters/inbound/cli.js",
+      uaos: "./dist/server/src/adapters/inbound/cli.js",
     });
     expect(packageJson.scripts?.uaos).toBe(
-      "node ./dist/src/adapters/inbound/cli.js",
+      "node ./dist/server/src/adapters/inbound/cli.js",
     );
   });
 
@@ -103,6 +103,7 @@ describe("uaos ask CLI", () => {
       const cliPath = join(
         repositoryRoot,
         "dist",
+        "server",
         "src",
         "adapters",
         "inbound",
@@ -139,6 +140,7 @@ describe("uaos ask CLI", () => {
       const cliPath = join(
         repositoryRoot,
         "dist",
+        "server",
         "src",
         "adapters",
         "inbound",
@@ -168,7 +170,7 @@ describe("uaos ask CLI", () => {
   it("runs iteration 2 through the real CLI and persists version 1.1 evidence", async () => {
     const root = await mkdtemp(join(tmpdir(), "uaos-cli-tools-"));
     try {
-      const result = await runChild([join(repositoryRoot, "dist/src/adapters/inbound/cli.js"), "ask", "doc:execution-journal"], {
+      const result = await runChild([join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js"), "ask", "doc:execution-journal"], {
         env: { UAOS_ITERATION: "2", UAOS_FIXTURE_ROOT: fixtureRoot, UAOS_JOURNAL_ROOT: root },
       });
       expect(result.exitCode).toBe(0);
@@ -187,7 +189,7 @@ describe("uaos ask CLI", () => {
   });
 
   it("rejects an unsupported CLI iteration with sanitized startup output", async () => {
-    const result = await runChild([join(repositoryRoot, "dist/src/adapters/inbound/cli.js"), "ask", "question"], {
+    const result = await runChild([join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js"), "ask", "question"], {
       env: { UAOS_ITERATION: "unsupported secret value", UAOS_FIXTURE_ROOT: fixtureRoot },
     });
     expect(result.exitCode).toBe(1);
@@ -199,7 +201,7 @@ describe("uaos ask CLI", () => {
     const root = await mkdtemp(join(tmpdir(), "uaos-cli-mcp-"));
     const journalRoot = join(root, "journal");
     try {
-      const result = await runChild([join(repositoryRoot, "dist/src/adapters/inbound/cli.js"), "ask", "doc:execution-journal"], {
+      const result = await runChild([join(repositoryRoot, "dist/server/src/adapters/inbound/cli.js"), "ask", "doc:execution-journal"], {
         cwd: root,
         env: {
           UAOS_ITERATION: "3", UAOS_MCP_CONSENT: granted ? "read_doc" : "",
@@ -244,18 +246,19 @@ describe("uaos ask CLI", () => {
     const temporaryRoot = await mkdtemp(join(tmpdir(), "uaos-cli-sigint-"));
     const journalRoot = join(temporaryRoot, "journal");
     const cliUrl = pathToFileURL(
-      join(repositoryRoot, "dist", "src", "adapters", "inbound", "cli.js"),
+      join(repositoryRoot, "dist", "server", "src", "adapters", "inbound", "cli.js"),
     ).href;
     const runAgentUrl = pathToFileURL(
-      join(repositoryRoot, "dist", "src", "application", "run-agent.js"),
+      join(repositoryRoot, "dist", "server", "src", "application", "run-agent.js"),
     ).href;
     const journalUrl = pathToFileURL(
-      join(repositoryRoot, "dist", "src", "adapters", "outbound", "jsonl-journal.js"),
+      join(repositoryRoot, "dist", "server", "src", "adapters", "outbound", "jsonl-journal.js"),
     ).href;
     const testAdaptersUrl = pathToFileURL(
       join(
         repositoryRoot,
         "dist",
+        "server",
         "src",
         "adapters",
         "outbound",
